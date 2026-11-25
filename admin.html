@@ -135,6 +135,61 @@ input{font:inherit;color:inherit}
 .sh{font-size:19px;margin:6px 0 12px;letter-spacing:-.02em}
 .sh small{font-size:13.5px;font-weight:500;color:var(--ink3);margin-left:8px}
 .stats + .sh{margin-top:28px}
+.rfil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rfil button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--ink2)}
+.rfil button b{margin-left:4px;color:var(--ink)}
+.rfil button.on{background:var(--ink);border-color:var(--ink);color:#fff}.rfil button.on b{color:#fff}
+.rbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.rbar > span{font-size:14px;color:var(--ink3);margin-right:auto}
+.rbar select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13.5px;background:var(--paper)}
+.ibtn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.ibtn:disabled{opacity:.5}
+.rtbl td .nm2 b{display:block}.rtbl td .nm2 span{font-size:13px;color:var(--ink3)}
+.rtbl td{white-space:nowrap}.rtbl td.w{white-space:normal;min-width:170px}
+.rtbl .acts2{display:flex;gap:6px;flex-wrap:wrap}
+.rb{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.rb.over{background:#fde8e4;color:#b23b2a}.rb.soon{background:#fff1d6;color:#9a5b00}.rb.done{background:#e6f4ec;color:#1f7a52}.rb.wait{background:#eef0f5;color:var(--ink2)}.rb.none{background:#f4f5f8;color:var(--ink3)}
+.ckc{font-size:12.5px;color:var(--ink2);display:block;margin-top:2px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.tpls textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px;line-height:1.6;resize:vertical}
+.inote{font-size:13.5px;color:var(--ink3);margin:0 0 16px}
+.ibox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:26px}
+.msgbox summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:18px;font-weight:800}
+.msgbox summary::-webkit-details-marker{display:none}
+.msgbox summary small{font-size:13.5px;font-weight:600;color:var(--ink3);margin-left:6px}
+.msgbox .more{font-size:13.5px;font-weight:700;color:var(--cobalt-ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
+.msgbox[open] .more{font-size:0}.msgbox[open] .more::after{content:"접기";font-size:13.5px}
+.msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.msgs li{display:flex;gap:12px;align-items:center;background:var(--cobalt-soft);border-radius:10px;padding:10px 12px 10px 16px;font-size:16px;font-weight:600}
+.msgs li span{flex:1;min-width:0}
+.msgs button,.ibtn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ihead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ihead h2{margin:0;font-size:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:26px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:15px;font-weight:600;color:var(--ink3);margin-left:4px}
+.kpi .l{font-size:13.5px;color:var(--ink2)}
+.sb .n.p{font-size:14px}
+.lowN{font-size:13.5px;color:var(--ink3);background:#f4f5f8;border-radius:8px;padding:8px 10px}
+.specs{display:flex;flex-direction:column;gap:12px}
+.spr{display:grid;grid-template-columns:110px 1fr 110px 64px;gap:10px;align-items:center;font-size:13.5px}
+.spr .r{text-align:left}.spr .l{text-align:right}
+.spr .cells{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.spr .cells i{display:block;height:28px;border-radius:6px;background:var(--cobalt);font-style:normal;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.spr .nn{font-size:12.5px;color:var(--ink3);text-align:right}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.cmp th{font-size:12.5px;color:var(--ink3)}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp ul{margin:0;padding-left:16px}
+.quotes details{border-top:1px solid var(--line);padding:10px 0}
+.quotes summary{cursor:pointer;font-weight:700;font-size:15px}
+.quotes ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.quotes li{font-size:14.5px;background:#f7f8fb;border-radius:8px;padding:8px 12px}
+.quotes li em{font-style:normal;color:var(--ink3);font-size:12.5px;margin-left:6px}
+.quotes li .rs{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
+@media (max-width:640px){ .spr{grid-template-columns:1fr;gap:4px} .spr .l,.spr .r,.spr .nn{text-align:left} }
 .sc .qh{font-size:13.5px;font-weight:700;color:var(--ink2);margin:12px 0 6px}
 .sc .qh:first-of-type{margin-top:0}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(14,19,34,.45);display:grid;place-items:center;padding:16px}
@@ -181,7 +236,8 @@ input{font:inherit;color:inherit}
     <div class="sp"></div>
     <span class="who" id="who"></span>
     <button class="tbtn" id="btnReload">새로고침</button>
-    <button class="tbtn dark" id="btnCsv">엑셀(CSV) 내려받기</button>
+    <button class="tbtn dark" id="btnCsv" title="한 사람이 한 줄">엑셀(CSV) 사람별</button>
+    <button class="tbtn dark" id="btnCsvLong" title="답 하나가 한 줄 · 빈도 분석용">엑셀(CSV) 응답별 · 분석용</button>
     <button class="tbtn" id="btnLogout">로그아웃</button>
   </header>
   <main class="wrap">
@@ -190,7 +246,7 @@ input{font:inherit;color:inherit}
       <div class="share"><b>리더님께 보낼 링크</b><input id="shareUrl" readonly aria-label="작성 링크"><button id="btnShare">복사</button></div>
     </div>
     <div class="msg bad" id="appErr" hidden></div>
-    <div class="tabs" role="tablist"><button data-tab="list" class="on">목록</button><button data-tab="stats">많이 고른 내용 (작성 완료 기준)</button><button data-tab="guide">전사 가이드라인</button></div>
+    <div class="tabs" role="tablist"><button data-tab="list" class="on">목록</button><button data-tab="stats">인사이트 (작성 완료 기준)</button><button data-tab="remind">리마인드</button><button data-tab="guide">전사 가이드라인</button></div>
     <section id="tabList">
       <div class="bar"><input id="q" placeholder="이름·부서·팀·이메일로 찾기" aria-label="찾기">
         <select id="fs" aria-label="상태로 거르기"><option value="">모든 상태</option>
@@ -201,8 +257,9 @@ input{font:inherit;color:inherit}
       <div id="list"></div>
     </section>
     <section id="tabStats" hidden><div id="stats"></div></section>
+    <section id="tabRemind" hidden><div id="remind"></div></section>
     <section id="tabGuide" hidden>
-      <div class="gintro"><p>여기 적은 내용은 리더님들이 <b>리더 소개</b>를 쓸 때 해당 단계 맨 위에 <b>“모든 리더 공통 기준”</b>으로 보여요. 리더님들은 이 기준 안에서 자기 방식을 고르게 됩니다. <b>한 줄에 하나씩</b> 적고, 비워 두면 그 단계에는 표시되지 않아요.</p>
+      <div class="gintro"><p><b>사전 과제 기간</b>은 리더 화면 첫 페이지에 보여요. 나머지 기준은 리더님들이 <b>리더 소개</b>를 쓸 때 해당 단계 맨 위에 <b>“모든 리더 공통 기준”</b>으로 보여요. 리더님들은 이 기준 안에서 자기 방식을 고르게 됩니다. <b>한 줄에 하나씩</b> 적고, 비워 두면 그 단계에는 표시되지 않아요.</p>
         <button class="gsave" id="btnGuideSave">가이드라인 저장</button></div>
       <div class="gform" id="gform"></div>
     </section>
@@ -290,7 +347,7 @@ $("#btnLogout").addEventListener("click", ()=>{ session = null; sessionStorage.r
 async function load(){
   $("#sum").textContent = "불러오는 중…"; $("#appErr").hidden = true;
   try {
-    rows = await api("/rest/v1/gr_entries?select=owner,email,name,title,dept,data,submitted,submitted_at,created_at,updated_at&order=updated_at.desc", {headers: headers()}) || [];
+    rows = await api("/rest/v1/gr_entries?select=owner,email,name,title,dept,data,submitted,submitted_at,created_at,updated_at,view_token,checks&order=updated_at.desc", {headers: headers()}) || [];
   } catch(e){
     if(e.message==="auth"){ expired(); return; }
     $("#appErr").hidden = false; $("#appErr").textContent = e.message; rows = [];
@@ -324,7 +381,7 @@ function balance(d){
 function render(){
   const n = p => rows.filter(r=>pstatus(r,p)[0]!=="작성 전").length, d = p => rows.filter(r=>pstatus(r,p)[0]==="작성 완료").length;
   $("#sum").textContent = rows.length ? `가입 ${rows.length}명 · 리더 소개 완료 ${d("leader")}명 (시작 ${n("leader")}명) · 우리 팀 규칙 완료 ${d("team")}팀 (시작 ${n("team")}팀)` : "아직 가입한 리더님이 없어요";
-  renderList(); renderStats();
+  renderList(); renderInsights(); renderRemind();
 }
 function psCell(r, p){
   const [st, sc] = pstatus(r,p), at = subAt(r,p);
@@ -402,36 +459,298 @@ function renderStats(){
   $("#stats").innerHTML = h;
 }
 
+
+/* ===== 인사이트 (작성 완료 기준 · 전파용 메시지) ===== */
+const MIN_N = 5;
+const SPEC = [{k:"channel",l:"대면 대화",r:"메신저·문서"},{k:"detail",l:"큰 그림 위주",r:"디테일까지"},{k:"timing",l:"완성 후 보고",r:"초안부터 자주"},{k:"speed",l:"빠른 결정",r:"신중한 결정"},{k:"meet",l:"회의 최소화",r:"자주 함께 논의"}];
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+const bat = w => { const c = String(w).charCodeAt(String(w).length-1); return c>=0xAC00 && c<=0xD7A3 ? (c-0xAC00)%28 : -1; };
+const eul = w => bat(w)>0 ? "을" : "를";
+const ro = w => { const b = bat(w); return b>0 && b!==8 ? "으로" : "로"; };
+let INS_MSGS = [], insGuides = null, insLoaded = false;
+async function loadInsGuides(){ if(insLoaded) return; try { insGuides = await rpc("gr_guides", {}) || {}; insLoaded = true; renderInsights(); } catch(e){ if(e.message==="auth") expired(); } }
+function topOf(list, key){
+  const m = new Map(); let people = 0, own = 0;
+  list.forEach(d=>{ const its = lItems(d,key); if(its.length) people++; const seen = new Set();
+    its.forEach(i=>{ if(i.src){ const kw = str(i.kw)||i.src; if(!seen.has(kw)){ seen.add(kw); m.set(kw, (m.get(kw)||0)+1); } } else own++; }); });
+  return {people, own, top:[...m.entries()].sort((a,b)=>b[1]-a[1])};
+}
+function teamGroups(ts){
+  const G = [];
+  ts.forEach(d=>tRows(d).forEach(([g,s,v])=>{ let x = G.find(y=>y.g===g); if(!x){ x = {g, qs:[]}; G.push(x); }
+    let q = x.qs.find(y=>y.s===s); if(!q){ q = {s, n:0, m:new Map()}; x.qs.push(q); }
+    if(v){ q.n++; splitAns(v, d).forEach(([a])=>q.m.set(a, (q.m.get(a)||0)+1)); } }));
+  return G;
+}
+const pbars = (entries, base) => entries.map(([lb,n])=>`<div class="sb" title="${esc(lb)} · ${n}건"><span class="lb">${esc(lb)}</span><span class="n p">${pct(n,base)}%</span><span class="tr"><i style="width:${pct(n,base)}%"></i></span></div>`).join("");
+const lowN = n => `<div class="lowN">작성 완료가 ${n}건이라 아직 숫자를 보여주지 않아요. ${MIN_N}건부터 보여요.</div>`;
+function renderInsights(){
+  const ls = rows.map(r=>subPart(r,"leader")).filter(Boolean), ts = rows.map(r=>subPart(r,"team")).filter(Boolean);
+  const L = ls.length, T = ts.length, msgs = [];
+  const started = p => rows.filter(r=>pstatus(r,p)[0]!=="작성 전").length;
+  const week = Date.now() - 7*864e5, recent = rows.filter(r=>[subAt(r,"leader"), subAt(r,"team")].some(a=>a && new Date(a).getTime() > week)).length;
+  if(L || T) msgs.push(`리더 ${L}명, ${T}개 팀이 우리가 함께 일하는 방식을 직접 정했어요.`);
+  // 리더가 원하는 방식
+  const secs = LSECS.filter(([k])=>k!=="promise").map(([k,l])=>({k, l, ...topOf(ls,k)}));
+  if(L >= MIN_N) secs.filter(x=>["report","meeting","comm","delegate"].includes(x.k) && x.top.length).forEach(x=>{ const [kw,n] = x.top[0]; msgs.push(`리더 ${pct(n,L)}%가 ${x.l}에서 ‘${kw}’${eul(kw)} 골랐어요.`); });
+  // 성향
+  const specs = SPEC.map(x=>{ const c = [0,0,0,0,0]; ls.forEach(d=>{ const v = d.spectrum && +d.spectrum[x.k]; if(v>=1 && v<=5) c[v-1]++; }); const n = c.reduce((a,b)=>a+b,0);
+    const mean = n ? c.reduce((a,b,i)=>a+b*(i+1),0)/n : 0; return {...x, c, n, mean}; });
+  specs.filter(x=>x.n>=MIN_N && (x.mean<=2.4 || x.mean>=3.6)).sort((a,b)=>Math.abs(b.mean-3)-Math.abs(a.mean-3)).slice(0,2)
+    .forEach(x=>{ const side = x.mean<3 ? x.l : x.r; msgs.push(`우리 리더들은 ‘${x.l}’${bat(x.l)>0?"과":"와"} ‘${x.r}’ 중 ‘${side}’ 쪽에 가까워요.`); });
+  // 약속
+  const prom = topOf(ls,"promise"), balOk = ls.filter(d=>balance(d).ok).length;
+  if(L >= MIN_N && prom.top.length){ msgs.push(`리더들이 가장 많이 한 약속은 ‘${prom.top[0][0]}’${bat(prom.top[0][0])>0?"이에요":"예요"}. (${pct(prom.top[0][1],L)}%)`); msgs.push(`리더 ${pct(balOk,L)}%는 구성원에게 부탁한 만큼 약속도 함께 했어요.`); }
+  // 팀 규칙
+  const G = teamGroups(ts), cand = [];
+  G.forEach(x=>x.qs.forEach(q=>{ if(q.n>=MIN_N && q.m.size){ const [v,c] = [...q.m.entries()].sort((a,b)=>b[1]-a[1])[0]; cand.push({s:q.s, v, p:pct(c,q.n)}); } }));
+  cand.filter(x=>x.p>=50).sort((a,b)=>b.p-a.p).slice(0,4).forEach(x=>msgs.push(`팀 ${x.p}%가 ‘${x.s}’ 규칙을 ‘${x.v}’${ro(x.v)} 정했어요.`));
+  const rn = ts.map(d=>(d.rnr||[]).filter(x=>str(x.task).trim())), tasks = rn.flat(), withSub = tasks.filter(x=>str(x.sub).trim()).length;
+  const flexTeams = ts.filter(d=>(d.flex||[]).some(x=>str(x.name).trim())).length;
+  if(T >= MIN_N && tasks.length){ msgs.push(`팀들이 정리한 반복 업무 ${tasks.length}개 중 ${pct(withSub,tasks.length)}%에 대체자가 정해졌어요.`); }
+  // 셀프 점검 (팀별 마지막 점검 기준)
+  const lcs = rows.filter(r=>subPart(r,"team")).map(r=>lastCheck(r)).filter(Boolean), CK = new Map();
+  lcs.forEach(c=>(c.items||[]).forEach(x=>{ const k = x.s; if(!CK.has(k)) CK.set(k, {s:k, g:x.g, n:0, good:0, some:0, bad:0, change:0}); const o = CK.get(k); o.n++; if(o[x.m]!==undefined) o[x.m]++; }));
+  const ckList = [...CK.values()].filter(o=>o.n>=MIN_N);
+  const ckGood = ckList.slice().sort((a,b)=>b.good/b.n - a.good/a.n).slice(0,5), ckBad = ckList.filter(o=>o.bad+o.change).sort((a,b)=>(b.bad+b.change)/b.n - (a.bad+a.change)/a.n).slice(0,5);
+  if(lcs.length >= MIN_N){
+    if(ckGood.length) msgs.push(`셀프 점검 결과, 팀 ${pct(ckGood[0].good, ckGood[0].n)}%가 ‘${ckGood[0].s}’ 규칙을 잘 지키고 있어요.`);
+    if(ckBad.length) msgs.push(`가장 많이 바꾸고 싶거나 잘 안 된다는 규칙은 ‘${ckBad[0].s}’${bat(ckBad[0].s)>0?"이에요":"예요"}. (점검한 팀의 ${pct(ckBad[0].bad+ckBad[0].change, ckBad[0].n)}%)`);
+  }
+  INS_MSGS = msgs;
+
+  let h = `<p class="inote">‘작성 완료’한 완료본만 셉니다. 완료 후 고치는 중인 분은 마지막 완료본으로 들어가요. 응답이 ${MIN_N}건 미만인 항목은 특정 팀이 드러나지 않도록 숫자를 숨겨요.</p>`;
+  const msgBox = `<details class="ibox msgbox"><summary><span>전파용 메시지 초안 <small>${msgs.length}개</small></span><span class="more">더보기</span></summary>
+    ${msgs.length ? `<div class="ihead" style="margin-top:12px"><span class="inote" style="margin:0">위 숫자로 만든 문장이에요. 복사해서 바로 쓰세요.</span><button class="ibtn" data-copy="all">모두 복사</button></div>
+      <ul class="msgs">${msgs.map((m,i)=>`<li><span>${esc(m)}</span><button data-copy="${i}">복사</button></li>`).join("")}</ul>` : `<div class="lowN" style="margin-top:12px">작성 완료가 모이면 여기에 문장이 만들어져요.</div>`}
+    <p class="inote" style="margin:12px 0 0">숫자는 ‘사이트에서 고른 보기’ 기준이에요. “회사가 이렇다”보다 “이렇게 일하고 싶어 한다”로 쓰는 게 정확해요.</p></details>`;
+  h += `<div class="kpis">
+    <div class="kpi"><div class="v">${L}<small>/ ${rows.length}명</small></div><div class="l">리더 소개 작성 완료 (${pct(L,rows.length)}%)</div></div>
+    <div class="kpi"><div class="v">${started("leader")-L}</div><div class="l">리더 소개 작성 중</div></div>
+    <div class="kpi"><div class="v">${T}<small>팀</small></div><div class="l">우리 팀 규칙 작성 완료</div></div>
+    <div class="kpi"><div class="v">${recent}</div><div class="l">최근 7일 작성 완료</div></div></div>`;
+  // 리더 방식
+  h += `<h2 class="sh">리더들이 원하는 일하는 방식<small>작성 완료 ${L}명 · 숫자는 그 방식을 고른 리더 비율</small></h2>`;
+  h += L < MIN_N ? lowN(L) : `<div class="stats">${secs.map(x=>`<section class="sc"><h3>${x.l}</h3><div class="sub">${x.people}명 작성</div>
+      ${x.top.length ? pbars(x.top.slice(0,3), L) : `<div class="sub">예시 문장을 고른 리더가 없어요.</div>`}${x.own?`<div class="own">직접 쓴 문장 ${x.own}개</div>`:""}</section>`).join("")}</div>`;
+  // 성향
+  h += `<h2 class="sh">리더들의 성향<small>칸 안의 숫자는 그 위치를 고른 리더 수</small></h2>`;
+  h += L < MIN_N ? lowN(L) : `<div class="ibox specs">${specs.map(x=>{ const mx = Math.max(1, ...x.c);
+      return `<div class="spr"><span class="l">${x.l}</span><span class="cells">${x.c.map(v=>`<i style="opacity:${v? .18 + .82*v/mx : .08}">${v||""}</i>`).join("")}</span><span class="r">${x.r}</span><span class="nn">${x.n}명 응답</span></div>`; }).join("")}</div>`;
+  // 약속
+  h += `<h2 class="sh">리더들의 약속</h2>`;
+  h += L < MIN_N ? lowN(L) : `<div class="stats"><section class="sc"><h3>많이 한 약속</h3><div class="sub">숫자는 그 약속을 고른 리더 비율</div>${pbars(prom.top.slice(0,5), L)}${prom.own?`<div class="own">직접 쓴 약속 ${prom.own}개</div>`:""}</section>
+      <section class="sc"><h3>부탁과 약속의 균형</h3><div class="sub">부탁한 개수에 맞게 약속도 고른 리더</div>${pbars([["균형 좋음", balOk],["약속 부족", L-balOk]], L)}</section></div>`;
+  // 팀 규칙
+  h += `<h2 class="sh">우리 팀 운영 규칙<small>작성 완료 ${T}팀 · 숫자는 그 질문을 정한 팀 중 비율</small></h2>`;
+  h += T < MIN_N ? lowN(T) : `<div class="stats">${G.map(x=>`<section class="sc"><h3>${esc(x.g)}</h3>
+      ${x.qs.map(q=>`<div class="qh">${esc(q.s)} <span style="font-weight:500;color:var(--ink3)">· ${q.n}팀 정함</span></div>${q.n>=MIN_N ? pbars([...q.m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3), q.n) : `<div class="sub">${q.n ? "정한 팀이 적어 숨겼어요" : "아직 정한 팀이 없어요"}</div>`}`).join("")}</section>`).join("")}
+      <section class="sc"><h3>R&R · 시차출퇴근</h3><div class="sub">작성 완료한 팀 기준</div>
+        ${pbars([["대체자가 정해진 업무", withSub]], tasks.length || 1)}${pbars([["시차출퇴근 현황을 정리한 팀", flexTeams]], T)}
+        <div class="own">팀당 평균 반복 업무 ${(tasks.length/Math.max(1,T)).toFixed(1)}개</div></section></div>`;
+  // 셀프 점검 결과
+  h += `<h2 class="sh">셀프 점검 결과<small>팀별 마지막 점검 기준 · 점검한 팀 ${lcs.length} / 작성 완료 ${T}팀</small></h2>`;
+  h += lcs.length < MIN_N ? lowN(lcs.length) : `<div class="stats">
+      <section class="sc"><h3>잘 지켜지는 규칙</h3><div class="sub">‘잘 지키고 있어요’를 고른 팀 비율</div>${ckGood.length ? ckGood.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}팀 점검"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.good,o.n)}%</span><span class="tr"><i style="width:${pct(o.good,o.n)}%"></i></span></div>`).join("") : `<div class="sub">점검한 팀이 ${MIN_N}팀 이상인 규칙이 아직 없어요.</div>`}</section>
+      <section class="sc"><h3>잘 안 되거나 바꾸고 싶다는 규칙</h3><div class="sub">‘잘 안 돼요’+‘바꾸고 싶어요’를 고른 팀 비율</div>${ckBad.length ? ckBad.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}팀 점검"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.bad+o.change,o.n)}%</span><span class="tr"><i style="width:${pct(o.bad+o.change,o.n)}%;background:#c2410c"></i></span></div>`).join("") : `<div class="sub">아직 없어요.</div>`}</section></div>`;
+  // 가이드라인 비교
+  h += `<h2 class="sh">전사 가이드라인과 비교<small>다른 점이 있는지 직접 확인하세요</small></h2>`;
+  const gk = [["report","보고"],["meeting","회의"],["comm","연락"],["delegate","위임"],["feedback","피드백·1on1"]];
+  h += !insGuides ? `<div class="lowN">가이드라인을 불러오는 중이에요…</div>` : L < MIN_N ? lowN(L) : `<div class="ibox" style="overflow-x:auto"><table class="cmp"><thead><tr><th>구분</th><th>전사 가이드라인</th><th>리더들이 많이 고른 방식</th></tr></thead><tbody>
+      ${gk.map(([k,l])=>{ const g = (insGuides[k]||[]), t = topOf(ls,k).top.slice(0,3);
+        return `<tr><td>${l}</td><td>${g.length ? `<ul>${g.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<span style="color:var(--ink3)">입력 안 됨</span>`}</td><td>${t.length ? `<ul>${t.map(([kw,n])=>`<li>${esc(kw)} <span style="color:var(--ink3)">${pct(n,L)}%</span></li>`).join("")}</ul>` : "-"}</td></tr>`; }).join("")}</tbody></table></div>`;
+  // 직접 쓴 문장 · 이유
+  const who = r => [r.name, r.title].filter(Boolean).join(" ") || r.email;
+  const own = [], why = [];
+  rows.forEach(r=>{ const d = subPart(r,"leader"); if(!d) return; LSECS.forEach(([k,l])=>lItems(d,k).forEach(i=>{
+    if(!i.src) own.push({l, t:i.text, r:i.reason, w:who(r)}); else if(str(i.reason).trim()) why.push({l, t:str(i.kw)||i.text, r:i.reason, w:who(r)}); })); });
+  const tq = []; rows.forEach(r=>{ const d = subPart(r,"team"); if(!d) return; const tn = (d.info && d.info.name) || who(r);
+    (d.topics||[]).filter(x=>str(x.title).trim()).forEach(x=>tq.push({l:"직접 추가한 주제", t:`${x.title}: ${x.note||"미정"}`, w:tn}));
+    if(str(d.extra).trim()) tq.push({l:"우리 팀 한 줄", t:d.extra, w:tn}); });
+  const qlist = (arr, withR) => arr.length ? `<ul>${arr.map(x=>`<li><b>${esc(x.l)}</b> · ${esc(x.t)}<em>${esc(x.w)}</em>${withR && str(x.r).trim()?`<span class="rs">이유: ${esc(x.r)}</span>`:""}</li>`).join("")}</ul>` : `<p class="inote" style="margin:8px 0 0">아직 없어요.</p>`;
+  h += `<h2 class="sh">직접 쓴 문장 · 이유 모음<small>사례로 인용하기 전에 본인 동의를 받아주세요</small></h2>
+    <div class="ibox quotes">
+      <details><summary>리더가 직접 쓴 방식 (${own.length})</summary>${qlist(own, true)}</details>
+      <details><summary>리더가 적은 이유 (${why.length})</summary>${qlist(why, true)}</details>
+      <details><summary>팀이 직접 정한 주제 · 한 줄 (${tq.length})</summary>${qlist(tq, false)}</details></div>`;
+  h += msgBox;
+  $("#stats").innerHTML = h;
+}
+
+
+
+/* ===== 리마인드 ===== */
+const MARK_L = {good:"잘 지키고 있어요", some:"가끔 어긋나요", bad:"잘 안 돼요", change:"바꾸고 싶어요"};
+const addM = (iso, n) => { const d = new Date(iso); if(isNaN(d)) return null; d.setMonth(d.getMonth() + n); return d; };
+const ymd = d => d ? `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}` : "-";
+const lastCheck = r => (Array.isArray(r.checks) ? r.checks.slice() : []).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0] || null;
+function remindInfo(r){
+  const T = subPart(r,"team"); if(!T) return {key:"none", label:"팀 규칙 미완료", sort:5};
+  const at = subAt(r,"team"), months = +(T.review||3), due = addM(at, months), lc = lastCheck(r), now = Date.now();
+  const days = due ? Math.floor((due.getTime() - now)/864e5) : 0;
+  const base = {at, months, due, lc, days, T};
+  if(lc && due && new Date(lc.at).getTime() >= due.getTime() - 14*864e5) return {...base, key:"done", label:"점검 완료", sort:3};
+  if(days < 0) return {...base, key:"over", label:`점검일 지남 · ${-days}일`, sort:0};
+  if(days <= 30) return {...base, key:"soon", label:`${days}일 남음`, sort:1};
+  return {...base, key:"wait", label:"대기", sort:4};
+}
+let RF = "over", RSEP = "; ";
+const RLABEL = [["over","점검일 지남"],["soon","30일 이내"],["done","점검 완료"],["wait","대기"],["none","팀 규칙 미완료"],["all","전체"]];
+const TPL_DEF = {
+  t1: "[그라운드 룰] 우리 팀이 정한 규칙, 잘 지키고 있나요?\n\n팀장님, 안녕하세요.\n목표설정 워크샵에서 팀이 함께 정한 규칙을 점검할 때가 됐어요.\n\n이번 주 팀 미팅에서 5분만 시간을 내 주세요.\n1. 팀 메신저방에 고정해 둔 ‘우리 팀 전용 링크’를 열어요. (로그인 필요 없어요)\n2. 위쪽 [셀프 점검하기]를 눌러, 규칙마다 잘 지키고 있는지 골라요.\n3. 바꾸고 싶은 규칙이 있으면 팀장님이 사이트에 로그인해서 고치면 돼요.\n\n링크를 찾기 어려우면 이 메일에 회신해 주세요. 우리 팀 전용 링크를 다시 보내드릴게요.\n\n조직문화팀 드림",
+  t2: "[그라운드 룰] 셀프 점검, 이번 주에 5분만 내 주세요\n\n팀장님, 안녕하세요.\n지난번 안내드린 우리 팀 규칙 셀프 점검이 아직 남아 있어요.\n팀 메신저방에 고정해 둔 ‘우리 팀 전용 링크’에서 [셀프 점검하기]를 누르면 5분이면 끝나요.\n\n링크를 찾기 어려우면 이 메일에 회신해 주세요.\n\n조직문화팀 드림"};
+const tplGet = k => { try { return localStorage.getItem("gr_admin_" + k) || TPL_DEF[k]; } catch(e){ return TPL_DEF[k]; } };
+const tplSet = (k, v) => { try { localStorage.setItem("gr_admin_" + k, v); } catch(e){} };
+const teamLink = r => r.view_token ? leaderUrl() + "?t=" + r.view_token : "";
+function teamMsg(r){
+  const ri = remindInfo(r), T = ri.T || {}, tn = (T.info && str(T.info.name).trim()) || r.dept || "우리 팀", lead = [r.name, r.title].filter(Boolean).join(" ");
+  const groups = {}; tRows(T).forEach(([g,s,v])=>{ if(v) (groups[g] = groups[g] || []).push(`${s}: ${v}`); });
+  const lines = [];
+  ["출퇴근","연차·대체자"].forEach(g=>{ if(groups[g]) lines.push(`■ ${g}\n  - ${groups[g].slice(0,5).join("\n  - ")}`); });
+  const rn = (T.rnr||[]).filter(x=>str(x.task).trim());
+  if(rn.length){ const miss = rn.filter(x=>!str(x.sub).trim()).map(x=>x.task); lines.push(`■ R&R\n  - 반복 업무 ${rn.length}개 중 ${rn.length - miss.length}개에 대체자 지정${miss.length ? ` (대체자 미정: ${miss.join(", ")})` : ""}`); }
+  if(str(T.extra).trim()) lines.push(`■ 우리 팀 한 줄\n  - ${T.extra}`);
+  const link = teamLink(r);
+  return `[그라운드 룰] ${tn}, 우리가 정한 규칙 잘 지키고 있나요?\n\n${lead ? lead + "님" : "팀장님"}, 안녕하세요.\n${ri.at ? ymd(new Date(ri.at)) + "에 " : ""}${tn}${bat(tn)>0 ? "이" : "가"} 함께 정한 규칙을 다시 보내드려요.\n\n${lines.join("\n\n")}\n\n이번 주 팀 미팅에서 5분만 이야기해 보세요. 잘 안 지켜지는 규칙이 있다면, 지키기 어려운 이유가 있는지 바꿀 필요가 있는지 함께 정하면 돼요.\n\n${link ? `우리 팀 전용 링크 (로그인 없이 보기 · 셀프 점검)\n${link}` : `규칙 다시 보기 · 고치기\n${leaderUrl()}`}\n\n조직문화팀 드림`;
+}
+function checkText(c){
+  const cnt = {}; (c.items||[]).forEach(x=>{ cnt[x.m] = (cnt[x.m]||0) + 1; });
+  return `${ymd(new Date(c.at))}${c.by ? " · " + c.by : ""}\n${Object.keys(MARK_L).filter(k=>cnt[k]).map(k=>`${MARK_L[k]} ${cnt[k]}`).join(" · ")}\n\n`
+    + (c.items||[]).map(x=>`• [${x.g}] ${x.s} → ${MARK_L[x.m] || x.m}`).join("\n") + (str(c.memo).trim() ? `\n\n이야기 나온 것: ${c.memo}` : "");
+}
+function renderRemind(){
+  const all = rows.map(r=>({r, i:remindInfo(r)}));
+  const cnt = k => k==="all" ? all.length : all.filter(x=>x.i.key===k).length;
+  const list = all.filter(x=>RF==="all" || x.i.key===RF).sort((a,b)=>a.i.sort - b.i.sort || ((a.i.due ? a.i.due.getTime() : 0) - (b.i.due ? b.i.due.getTime() : 0)));
+  const emails = list.map(x=>x.r.email).filter(Boolean);
+  let h = `<p class="inote">점검 예정일 = 팀 규칙 작성 완료일 + 팀이 고른 점검 주기(1·3·6개월). 셀프 점검은 각 팀이 ‘우리 팀 전용 링크’에서 로그인 없이 남겨요.</p>
+    <div class="rfil" role="group" aria-label="상태로 거르기">${RLABEL.map(([k,l])=>`<button data-rf="${k}" class="${RF===k?"on":""}">${l}<b>${cnt(k)}</b></button>`).join("")}</div>
+    <div class="rbar"><span>${list.length}명</span>
+      <select id="rsep" aria-label="이메일 구분 기호"><option value="; " ${RSEP==="; "?"selected":""}>세미콜론(;)으로 구분</option><option value=", " ${RSEP===", "?"selected":""}>쉼표(,)로 구분</option><option value="\n" ${RSEP==="\n"?"selected":""}>줄바꿈으로 구분</option></select>
+      <button class="ibtn dark" data-remails ${emails.length?"":"disabled"}>이 목록 이메일 복사 (${emails.length})</button></div>`;
+  h += list.length ? `<div class="ibox" style="overflow-x:auto;padding:6px 14px"><table class="cmp rtbl"><thead><tr><th>팀 · 팀장</th><th>작성 완료</th><th>주기</th><th>점검 예정일</th><th>상태</th><th>마지막 셀프 점검</th><th>관리</th></tr></thead><tbody>
+    ${list.map(({r,i})=>{ const T = i.T, tn = (T && T.info && str(T.info.name).trim()) || "-", lc = i.lc;
+      const cc = lc ? (()=>{ const c = {}; (lc.items||[]).forEach(x=>{ c[x.m] = (c[x.m]||0) + 1; }); return [c.good ? `잘 지킴 ${c.good}` : "", (c.bad||0)+(c.change||0) ? `안 됨·바꾸고 싶음 ${(c.bad||0)+(c.change||0)}` : ""].filter(Boolean).join(" · "); })() : "";
+      return `<tr><td class="w"><div class="nm2"><b>${esc(tn)}</b><span>${esc([r.name, r.title].filter(Boolean).join(" ") || r.email)}</span></div></td>
+        <td>${i.at ? ymd(new Date(i.at)) : "-"}</td><td>${i.months ? i.months + "개월" : "-"}</td><td>${ymd(i.due)}</td>
+        <td><span class="rb ${i.key}">${esc(i.label)}</span></td>
+        <td class="w">${lc ? `<button class="ibtn" data-rcheck="${r.owner}">${ymd(new Date(lc.at))}${lc.by ? " · " + esc(lc.by) : ""}</button><span class="ckc">${esc(cc)}</span>` : `<span style="color:var(--ink3)">-</span>`}</td>
+        <td><div class="acts2">${r.view_token ? `<button class="ibtn" data-rlink="${r.owner}">링크 복사</button>` : `<button class="ibtn" data-rmake="${r.owner}">링크 만들기</button>`}
+          ${T ? `<button class="ibtn" data-rmsg="${r.owner}">개별 문안</button>` : ""}${r.view_token ? `<button class="ibtn" data-rnew="${r.owner}" title="이전 링크는 더 이상 열리지 않아요">새 링크</button>` : ""}</div></td></tr>`; }).join("")}
+    </tbody></table></div>` : `<div class="empty">이 상태인 팀이 없어요.</div>`;
+  h += `<h2 class="sh" style="margin-top:26px">공통 안내 문안<small>여러 팀에 한 통으로 보낼 때 · 고친 내용은 이 브라우저에 저장돼요</small></h2>
+    <div class="tpls">${[["t1","1차 리마인드"],["t2","점검 안 한 팀 재안내"]].map(([k,l])=>`<section class="ibox" style="margin:0"><div class="ihead"><h2>${l}</h2><span><button class="ibtn" data-tplreset="${k}">기본 문안으로</button> <button class="ibtn dark" data-tplcopy="${k}">복사</button></span></div>
+      <textarea id="tpl-${k}" data-tpl="${k}" aria-label="${l} 문안">${esc(tplGet(k))}</textarea></section>`).join("")}</div>
+    <p class="inote" style="margin-top:12px">보내는 순서 예) 점검일 지남 목록 → 이메일 복사 → 포털 메일 받는 사람(숨은 참조)에 붙여 넣기 → 1차 리마인드 문안 붙여 넣기 → 1주 뒤 ‘점검일 지남’에 남은 팀만 재안내.</p>`;
+  $("#remind").innerHTML = h;
+}
+document.addEventListener("change", e=>{ if(e.target.id==="rsep"){ RSEP = e.target.value; } });
+document.addEventListener("input", e=>{ const k = e.target.dataset && e.target.dataset.tpl; if(k) tplSet(k, e.target.value); });
+document.addEventListener("click", async e=>{
+  const c = sel => e.target.closest(sel), byId = id => rows.find(x=>x.owner===id);
+  const rf = c("[data-rf]"); if(rf){ RF = rf.dataset.rf; renderRemind(); return; }
+  if(c("[data-remails]")){ const all = rows.map(r=>({r, i:remindInfo(r)})).filter(x=>RF==="all" || x.i.key===RF); copy(all.map(x=>x.r.email).filter(Boolean).join(RSEP)); toast(`이메일 ${all.length}개를 복사했어요`); return; }
+  const tc = c("[data-tplcopy]"); if(tc){ copy($("#tpl-" + tc.dataset.tplcopy).value); toast("문안을 복사했어요"); return; }
+  const tr = c("[data-tplreset]"); if(tr){ const k = tr.dataset.tplreset; tplSet(k, TPL_DEF[k]); $("#tpl-" + k).value = TPL_DEF[k]; toast("기본 문안으로 되돌렸어요"); return; }
+  const rl = c("[data-rlink]"); if(rl){ copy(teamLink(byId(rl.dataset.rlink))); toast("우리 팀 전용 링크를 복사했어요"); return; }
+  const rm = c("[data-rmsg]"); if(rm){ const t = teamMsg(byId(rm.dataset.rmsg)); if(await dlg({title:"개별 문안", text:t, ok:"복사", cancel:"닫기"})){ copy(t); toast("문안을 복사했어요"); } return; }
+  const rc = c("[data-rcheck]"); if(rc){ const r = byId(rc.dataset.rcheck), t = checkText(lastCheck(r)); if(await dlg({title:"마지막 셀프 점검", text:t, ok:"복사", cancel:"닫기"})){ copy(t); toast("복사했어요"); } return; }
+  const mk = c("[data-rmake]"), nw = c("[data-rnew]");
+  if(mk || nw){ const r = byId((mk||nw).dataset.rmake || (mk||nw).dataset.rnew); if(!r) return;
+    if(nw && !await dlg({title:"새 링크로 바꾸기", text:`${r.name||r.email}님 팀의 전용 링크를 새로 만들까요?\n이전 링크는 더 이상 열리지 않아요. 새 링크를 팀장님께 다시 전달해 주세요.`, ok:"새로 만들기", danger:true})) return;
+    try { r.view_token = await rpc("gr_admin_new_token", {p_owner: r.owner}); renderRemind(); copy(teamLink(r)); toast("새 링크를 만들고 복사했어요"); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"링크를 만들지 못했어요", text:err.message, ok:"닫기", cancel:""}); }
+    return; }
+});
+
+/* ===== 답 쪼개기 · 유형 구분 (CSV와 인사이트 공통) ===== */
+// 보기 문장 안에 구분 기호(" · ")가 들어 있는 것: 쪼갤 때 하나로 지켜야 해요
+const DOT_OPTS = ["공지 · 업무 · 잡담 나누기"];
+// 팀 규칙 답 한 칸("A · B · 직접 쓴 말")을 [답, 유형] 목록으로
+function splitAns(v, d){
+  let rest = str(v).trim(); const out = [];
+  if(!rest) return out;
+  const dec = (d && d.dec) || {}, others = [];
+  Object.values(dec).forEach(x=>{ const o = str(x && x.other).trim(); if(!o) return;
+    if(x.otherOn) others.push([o, "직접 입력"]); else if(!(x.sel||[]).length) others.push([o, "서술형"]); });
+  others.sort((a,b)=>b[0].length-a[0].length);
+  for(const [o,t] of others){
+    if(rest===o){ out.push([o,t]); rest = ""; break; }
+    if(rest.endsWith(" · " + o)){ out.unshift([o,t]); rest = rest.slice(0, -(o.length+3)); break; }
+  }
+  if(rest){ let tmp = rest; DOT_OPTS.forEach((o,i)=>{ tmp = tmp.split(o).join("\u0000" + i + "\u0000"); });
+    const parts = tmp.split(" · ").map(x=>x.replace(/\u0000(\d+)\u0000/g, (_,i)=>DOT_OPTS[+i]));
+    out.unshift(...parts.map(x=>[x, "선택지"])); }
+  return out;
+}
+// 리더 소개 한 항목의 유형
+const leadType = i => !i.src ? "직접 작성" : str(i.text).trim()!==str(i.src).trim() ? "선택지 수정" : "선택지";
+const RNR_QUICK = ["취합","조사연구비 품의","원매가 변경 품의","총무·활동비","송지가","특인금","신상품·Best상품 발주 도입률","홍보물","연차 일정 관리"];
+const SPEC_ALL = [{k:"channel",l:"대면 대화",r:"메신저·문서"},{k:"detail",l:"큰 그림 위주",r:"디테일까지"},{k:"timing",l:"완성 후 보고",r:"초안부터 자주"},{k:"speed",l:"빠른 결정",r:"신중한 결정"},{k:"meet",l:"회의 최소화",r:"자주 함께 논의"}];
+function saveCsv(lines, name){
+  const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  const d = new Date(); a.download = `${name}_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+const csvq = v => `"${String(v==null?"":v).replace(/"/g,'""')}"`;
+
 /* ===== CSV ===== */
 function csv(){
-  const q = v => `"${String(v==null?"":v).replace(/"/g,'""')}"`;
   const TQ = []; rows.forEach(r=>tRows(docPart(r,"team")).forEach(([g,s])=>{ const k = g + ": " + s; if(!TQ.includes(k)) TQ.push(k); }));
+  const mark = t => t==="직접 작성" || t==="직접 입력" ? "[직접] " : t==="선택지 수정" ? "[수정] " : "";
   const head = ["이름","직책","부서","이메일","리더 소개 상태","리더 소개 완료일","리더 소개 내용 기준","일하는 철학", ...LSECS.map(s=>s[1]),
+    ...SPEC_ALL.map(x=>`성향: ${x.l}(1)↔${x.r}(5)`),
     "우리 팀 규칙 상태","팀 이름","팀 규칙 완료일","팀 규칙 내용 기준", ...TQ, "R&R (업무 | 주기 | 마감 | 담당 → 대체자)","시차출퇴근","직접 추가한 주제","우리 팀 한 줄","최근 저장"];
-  const lines = [head.map(q).join(",")].concat(rows.map(r=>{
+  const lines = [head.map(csvq).join(",")].concat(rows.map(r=>{
     const L = docPart(r,"leader") || {}, T = docPart(r,"team") || {}, tm = {};
-    tRows(T).forEach(([g,s,v])=>{ tm[g + ": " + s] = v || "미정"; });
+    tRows(T).forEach(([g,s,v])=>{ tm[g + ": " + s] = v ? splitAns(v, T).map(([a,t])=>mark(t)+a).join(" · ") : "미정"; });
     return [r.name, r.title, r.dept, r.email,
       pstatus(r,"leader")[0], fmt(subAt(r,"leader")), subPart(r,"leader") ? "완료본" : "작성 중", (L.info && L.info.intro) || "",
-      ...LSECS.map(([k])=>lItems(L,k).map(i=>str(i.text).trim() + (str(i.reason).trim() ? ` (이유: ${str(i.reason).trim()})` : "")).join("\n")),
+      ...LSECS.map(([k])=>lItems(L,k).map(i=>mark(leadType(i)) + str(i.text).trim() + (str(i.reason).trim() ? ` (이유: ${str(i.reason).trim()})` : "")).join("\n")),
+      ...SPEC_ALL.map(x=>(L.spectrum && L.spectrum[x.k]) || ""),
       pstatus(r,"team")[0], teamName(r), fmt(subAt(r,"team")), subPart(r,"team") ? "완료본" : "작성 중",
       ...TQ.map(k=>tm[k] || ""),
       (T.rnr||[]).filter(x=>str(x.task).trim()).map(x=>`${x.task} | ${x.cycle} | ${x.due||"-"} | ${x.owner||"미정"} → ${x.sub||"미정"}`).join("\n"),
       (T.flex||[]).filter(x=>str(x.name).trim()).map(x=>`${x.name} ${x.in}~${x.out}`).join("\n"),
       (T.topics||[]).filter(x=>str(x.title).trim()).map(x=>`${x.title}: ${x.note||"미정"}`).join("\n"),
-      T.extra || "", fmt(r.updated_at)].map(q).join(",");
+      T.extra || "", fmt(r.updated_at)].map(csvq).join(",");
   }));
-  const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-  const d = new Date(); a.download = `그라운드룰_작성현황_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.csv`;
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  saveCsv(lines, "그라운드룰_사람별");
+}
+/* 응답별(분석용): 답 하나가 한 줄 → 피벗·COUNTIF로 바로 빈도를 낼 수 있어요 */
+function csvLong(){
+  const head = ["이메일","이름","직책","부서","팀 이름","구분","내용 기준","항목","질문","답","답 유형","세부 설명","이유","담당","대체자","주기","마감"];
+  const out = [head.map(csvq).join(",")];
+  rows.forEach(r=>{
+    const base = [r.email, r.name, r.title, r.dept, teamName(r)];
+    const L = docPart(r,"leader"), T = docPart(r,"team");
+    if(L && !emptyPart("leader", L)){
+      const st = subPart(r,"leader") ? "완료본" : "작성 중";
+      LSECS.forEach(([k,l])=>lItems(L,k).forEach(i=>{ const t = leadType(i);
+        out.push([...base, "리더 소개", st, l, l, t==="직접 작성" ? str(i.text).trim() : (str(i.kw)||str(i.src)), t, str(i.text).trim(), str(i.reason).trim(), "","","",""].map(csvq).join(",")); }));
+      SPEC_ALL.forEach(x=>{ const v = L.spectrum && L.spectrum[x.k]; if(v) out.push([...base, "리더 소개", st, "성향", `${x.l}(1) ↔ ${x.r}(5)`, v, "척도", "", "", "","","",""].map(csvq).join(",")); });
+    }
+    if(T && !emptyPart("team", T)){
+      const st = subPart(r,"team") ? "완료본" : "작성 중";
+      tRows(T).forEach(([g,s,v])=>{ const parts = splitAns(v, T);
+        if(!parts.length) out.push([...base, "우리 팀 규칙", st, g, s, "미정", "미정", "", "", "","","",""].map(csvq).join(","));
+        parts.forEach(([a,t])=>out.push([...base, "우리 팀 규칙", st, g, s, a, t, "", "", "","","",""].map(csvq).join(","))); });
+      (T.rnr||[]).filter(x=>str(x.task).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "R&R", "반복 업무", x.task, RNR_QUICK.includes(x.task) ? "선택지" : "직접 입력", "", "", x.owner||"미정", x.sub||"미정", x.cycle, x.due||""].map(csvq).join(",")));
+      (T.flex||[]).filter(x=>str(x.name).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "시차출퇴근", "출퇴근 시간", `${x.in}~${x.out}`, "직접 입력", x.name, "", "","","",""].map(csvq).join(",")));
+      (T.topics||[]).filter(x=>str(x.title).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "직접 추가한 주제", x.title, x.note||"미정", "직접 입력", "", "", "","","",""].map(csvq).join(",")));
+      if(str(T.extra).trim()) out.push([...base, "우리 팀 규칙", st, "우리 팀 한 줄", "우리 팀 한 줄", T.extra, "직접 입력", "", "", "","","",""].map(csvq).join(","));
+    }
+  });
+  saveCsv(out, "그라운드룰_응답별");
 }
 
 /* ===== 이벤트 ===== */
 document.addEventListener("click", async e=>{
   const t = e.target;
   const tab = t.closest("[data-tab]");
-  if(tab){ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on", b===tab)); $("#tabList").hidden = tab.dataset.tab!=="list"; $("#tabStats").hidden = tab.dataset.tab!=="stats"; $("#tabGuide").hidden = tab.dataset.tab!=="guide"; if(tab.dataset.tab==="guide") loadGuides(); return; }
+  if(tab){ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on", b===tab)); $("#tabList").hidden = tab.dataset.tab!=="list"; $("#tabStats").hidden = tab.dataset.tab!=="stats"; $("#tabGuide").hidden = tab.dataset.tab!=="guide"; $("#tabRemind").hidden = tab.dataset.tab!=="remind"; if(tab.dataset.tab==="guide") loadGuides(); if(tab.dataset.tab==="stats") loadInsGuides(); return; }
+  const cp = t.closest("[data-copy]"); if(cp){ const all = cp.dataset.copy==="all"; copy(all ? INS_MSGS.join("\n") : INS_MSGS[+cp.dataset.copy]); toast(all ? "메시지를 모두 복사했어요" : "복사했어요"); return; }
   const mo = t.closest("[data-more]"); if(mo){ openId = openId===mo.dataset.more ? null : mo.dataset.more; renderList(); return; }
   const pv = t.closest("[data-pv]");
   if(pv && !pv.disabled){ const [p,id] = pv.dataset.pv.split("|"), r = rows.find(x=>x.owner===id); if(!r) return;
@@ -456,7 +775,8 @@ document.addEventListener("click", async e=>{
 });
 function tempPw(){ const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"; const a = new Uint32Array(10); crypto.getRandomValues(a); return "gr-" + [...a].map(x=>c[x%c.length]).join(""); }
 /* ===== 전사 가이드라인 ===== */
-const GKEYS = [["all","전사 공통 원칙","‘누구의 방식인가요?’ 단계에 보여요","예) 모든 회의와 보고는 목적과 기대 결과를 먼저 밝힙니다."],
+const GKEYS = [["period","사전 과제 기간","리더 화면 첫 페이지에 보여요 · 한 줄로 적어주세요","예) 12/1(화) ~ 12/4(금)"],
+  ["all","전사 공통 원칙","‘누구의 방식인가요?’ 단계에 보여요","예) 모든 회의와 보고는 목적과 기대 결과를 먼저 밝힙니다."],
   ["report","보고","‘보고’ 단계에 보여요","예) 보고서는 1페이지를 원칙으로 합니다."],
   ["meeting","회의","‘회의’ 단계에 보여요","예) 회의는 최대 1시간, 아젠다를 사전에 공유합니다."],
   ["comm","연락 · 소통","‘연락’ 단계에 보여요","예) 업무시간 외 메시지는 다음 날 답해도 됩니다."],
@@ -481,6 +801,7 @@ $("#q").addEventListener("input", renderList);
 $("#fs").addEventListener("change", renderList);
 $("#btnReload").addEventListener("click", load);
 $("#btnCsv").addEventListener("click", ()=>{ if(!rows.length){ toast("내려받을 내용이 없어요"); return; } csv(); });
+$("#btnCsvLong").addEventListener("click", ()=>{ if(!rows.length){ toast("내려받을 내용이 없어요"); return; } csvLong(); });
 $("#btnShare").addEventListener("click", ()=>{ copy($("#shareUrl").value); toast("작성 링크를 복사했어요"); });
 
 function start(){
