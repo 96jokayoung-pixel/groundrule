@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>그라운드 룰 관리자</title>
+<title>함께 일하는 법 관리자</title>
 <script src="config.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --ink:#15203B; --ink2:#4B5672; --ink3:#8A93A8;
-  --line:#DDE2EC; --bg:#F5F6F9; --paper:#FFFFFF;
-  --cobalt:#2B4BDB; --cobalt-ink:#1D36A8; --cobalt-soft:#E9EDFC; --signal:#FFC845;
-  --good:#1F7A52; --good-soft:#E6F4EC; --warn:#9A5B00; --warn-soft:#FFF1D6; --bad:#B23B2A; --bad-soft:#FBE9E6;
+  --ink:#1F1A24; --ink2:#575060; --ink3:#8C8594;
+  --line:#E4DFE9; --bg:#F7F5F9; --paper:#FFFFFF;
+  --cobalt:#652D8D; --cobalt-ink:#4E1F70; --cobalt-soft:#F2EAF7; --signal:#A8CE37;
+  --good:#4D7A0C; --good-soft:#EEF6D8; --warn:#9A5B00; --warn-soft:#FFF1D6; --bad:#B23B2A; --bad-soft:#FBE9E6;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -52,11 +53,12 @@ input{font:inherit;color:inherit}
 .head .sum{color:var(--ink2);font-size:15px;margin-top:2px}
 .share{margin-left:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
 .share b{font-size:13px;white-space:nowrap}
-.share input{border:0;background:#f4f5f8;border-radius:8px;padding:7px 9px;font-size:13px;color:var(--ink2);width:280px;min-width:0}
+.share input{border:0;background:#F4F1F7;border-radius:8px;padding:7px 9px;font-size:13px;color:var(--ink2);width:280px;min-width:0}
 .share button{border:0;background:var(--cobalt);color:#fff;border-radius:8px;padding:7px 12px;font-weight:800;font-size:13px;white-space:nowrap}
-.tabs{display:flex;gap:2px;background:#e6e9ef;border-radius:10px;padding:3px;width:max-content;margin-bottom:16px}
+.tabs{display:flex;gap:2px;background:#ECE7F0;border-radius:10px;padding:3px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.tabs button{flex:none}
 .tabs button{border:0;background:transparent;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--ink3)}
-.tabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(21,32,59,.12)}
+.tabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(31,26,36,.12)}
 .bar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .bar input{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px;width:260px;max-width:100%;outline:0;background:var(--paper)}
 .bar input:focus{border-color:var(--cobalt)}
@@ -65,7 +67,7 @@ input{font:inherit;color:inherit}
 /* table */
 .tbl{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .row{display:grid;grid-template-columns:minmax(170px,1.4fr) 112px 100px 100px 70px 104px minmax(270px,auto);gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
-.row.h{border-top:0;background:#f8f9fb;font-size:13px;font-weight:700;color:var(--ink3);padding:10px 16px}
+.row.h{border-top:0;background:#FAF8FB;font-size:13px;font-weight:700;color:var(--ink3);padding:10px 16px}
 .row .nm b{display:block;font-size:16px}
 .row .nm span{font-size:13px;color:var(--ink3)}
 .row .t{font-size:14px;color:var(--ink2)}
@@ -83,7 +85,7 @@ input{font:inherit;color:inherit}
 .acts button:hover{border-color:var(--ink3)}
 .acts .del:hover{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
 .more{border:0;background:transparent;color:var(--cobalt);font-weight:700;font-size:13px;padding:0;margin-top:2px}
-.detail{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 22px;background:#f8f9fb;border-radius:10px;padding:14px 16px;margin-top:4px}
+.detail{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 22px;background:#FAF8FB;border-radius:10px;padding:14px 16px;margin-top:4px}
 .detail h4{margin:0 0 4px;font-size:13px;color:var(--cobalt)}
 .detail ul{margin:0;padding-left:18px;font-size:14px}
 .detail li{margin:2px 0}
@@ -99,7 +101,7 @@ input{font:inherit;color:inherit}
 .sb{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:4px 10px;align-items:center;margin-bottom:9px}
 .sb .lb{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb .n{grid-row:span 2;text-align:right;font-weight:800;font-size:15px}
-.sb .tr{height:7px;background:#eef0f5;border-radius:7px;overflow:hidden}
+.sb .tr{height:7px;background:#EFEBF2;border-radius:7px;overflow:hidden}
 .sb .tr i{display:block;height:100%;background:var(--cobalt);border-radius:7px}
 .sc .own{font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
 
@@ -148,7 +150,7 @@ input{font:inherit;color:inherit}
 .rtbl td{white-space:nowrap}.rtbl td.w{white-space:normal;min-width:170px}
 .rtbl .acts2{display:flex;gap:6px;flex-wrap:wrap}
 .rb{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
-.rb.over{background:#fde8e4;color:#b23b2a}.rb.soon{background:#fff1d6;color:#9a5b00}.rb.done{background:#e6f4ec;color:#1f7a52}.rb.wait{background:#eef0f5;color:var(--ink2)}.rb.none{background:#f4f5f8;color:var(--ink3)}
+.rb.over{background:#fde8e4;color:#b23b2a}.rb.soon{background:#fff1d6;color:#9a5b00}.rb.done{background:#e6f4ec;color:#1f7a52}.rb.wait{background:#EFEBF2;color:var(--ink2)}.rb.none{background:#F4F1F7;color:var(--ink3)}
 .ckc{font-size:12.5px;color:var(--ink2);display:block;margin-top:2px}
 .tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 .tpls textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px;line-height:1.6;resize:vertical}
@@ -171,7 +173,7 @@ input{font:inherit;color:inherit}
 .kpi .v small{font-size:15px;font-weight:600;color:var(--ink3);margin-left:4px}
 .kpi .l{font-size:13.5px;color:var(--ink2)}
 .sb .n.p{font-size:14px}
-.lowN{font-size:13.5px;color:var(--ink3);background:#f4f5f8;border-radius:8px;padding:8px 10px}
+.lowN{font-size:13.5px;color:var(--ink3);background:#F4F1F7;border-radius:8px;padding:8px 10px}
 .specs{display:flex;flex-direction:column;gap:12px}
 .spr{display:grid;grid-template-columns:110px 1fr 110px 64px;gap:10px;align-items:center;font-size:13.5px}
 .spr .r{text-align:left}.spr .l{text-align:right}
@@ -186,7 +188,7 @@ input{font:inherit;color:inherit}
 .quotes details{border-top:1px solid var(--line);padding:10px 0}
 .quotes summary{cursor:pointer;font-weight:700;font-size:15px}
 .quotes ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.quotes li{font-size:14.5px;background:#f7f8fb;border-radius:8px;padding:8px 12px}
+.quotes li{font-size:14.5px;background:#F8F6FA;border-radius:8px;padding:8px 12px}
 .quotes li em{font-style:normal;color:var(--ink3);font-size:12.5px;margin-left:6px}
 .quotes li .rs{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
 @media (max-width:640px){ .spr{grid-template-columns:1fr;gap:4px} .spr .l,.spr .r,.spr .nn{text-align:left} }
@@ -196,7 +198,7 @@ input{font:inherit;color:inherit}
 .mcard{width:100%;max-width:440px;background:var(--paper);border-radius:16px;padding:22px 22px 18px;border:1px solid var(--line)}
 .mcard h2{margin:0 0 8px;font-size:19px}
 .mcard p{margin:0 0 12px;color:var(--ink2);font-size:14.5px;white-space:pre-line}
-.mcard .code{font-size:20px;font-weight:800;letter-spacing:.04em;background:#f4f5f8;border-radius:10px;padding:12px 14px;margin-bottom:12px;user-select:all;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mcard .code{font-size:20px;font-weight:800;letter-spacing:.04em;background:#F4F1F7;border-radius:10px;padding:12px 14px;margin-bottom:12px;user-select:all;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mact{display:flex;gap:8px;justify-content:flex-end}
 .mact button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 16px;font-weight:700}
 .mact .ok{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -213,6 +215,81 @@ input{font:inherit;color:inherit}
   .share{margin-left:0;width:100%}.share input{flex:1;width:auto}
   .top{padding:10px 16px}.wrap{padding:16px 16px 50px}
 }
+
+/* 접속자 관리 */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.mgrid .ibox{margin-bottom:14px}
+.mform{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.mform .w2{grid-column:1/-1}
+.mform .fld{min-width:0}.mform input,.mform select{width:100%;min-width:0}
+@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}.mform{grid-template-columns:1fr}}
+.mform select{border:1.5px solid var(--line);border-radius:10px;padding:11px 10px;font-size:16px;background:var(--paper)}
+.mbtns{display:flex;gap:8px;margin-bottom:10px}
+.mpaste{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;resize:vertical}
+.mtbl td{white-space:nowrap;vertical-align:middle}
+.mtbl select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:13.5px;background:var(--paper)}
+.mtag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.mtag.y{background:var(--good-soft);color:var(--good)}.mtag.n{background:#F4F1F7;color:var(--ink3)}.mtag.lk{background:var(--bad-soft);color:var(--bad)}
+.prebox{background:var(--cobalt-soft);border-radius:14px;padding:16px 18px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prebox b{font-size:17px}.prebox span{flex:1;min-width:220px;color:var(--ink2);font-size:14px}
+
+/* ===== 디자인: 처음 예시 화면 스타일 ===== */
+:root{--bg:#FFFFFF;--brand:#652D8D;--lime:#A8CE37}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#fff;font-size:15.5px;letter-spacing:-.01em}
+.top{background:var(--brand);border-bottom:0;color:#fff}
+.brand{color:#fff;display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--lime);flex:none}
+.brand span{color:rgba(255,255,255,.72)}
+.who{color:rgba(255,255,255,.78)}
+.tbtn{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.tbtn:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.tbtn.dark{background:#fff;border-color:#fff;color:var(--brand)}
+.tabs{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;width:auto;gap:4px;margin-bottom:22px}
+.tabs button{border-radius:0;border-bottom:3px solid transparent;padding:12px 16px;font-size:15.5px;font-weight:600;color:var(--ink3)}
+.tabs button.on{background:none;box-shadow:none;border-bottom-color:var(--brand);color:var(--ink)}
+.kpis .kpi:first-child{background:var(--brand);border-color:var(--brand);color:#fff}
+.kpis .kpi:first-child .l,.kpis .kpi:first-child .v small{color:rgba(255,255,255,.82)}
+.rfil button.on{background:var(--brand);border-color:var(--brand)}
+.mact .ok,.pbtn,.ibtn.dark{background:var(--brand);border-color:var(--brand);color:#fff}
+.sc,.ibox,.kpi,.gcard,.tbl,.share,.lcard,.empty{border-radius:16px}
+.login{background:var(--brand)}
+.lcard{border:0}
+.lcard h1::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--lime);margin-right:10px;vertical-align:2px}
+.prebox{background:#F6F2F9}
+.mailbox{border:1.5px solid var(--line);border-radius:6px;padding:16px 18px;margin:0 0 26px;background:#fff}
+.mailbox .mhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mailbox h2{font-size:18px;margin:0}
+.mstate{font-size:13px;font-weight:700;color:var(--ink3);background:#F2F0F4;border-radius:999px;padding:3px 10px;margin-right:auto}
+.mstate.on{color:#3C6A0B;background:#E3F2CF}
+.msub{font-size:15px;margin:6px 0 8px}.msub b{color:#652D8D}
+.mtable{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.mtable table{width:100%;font-size:13.5px}.mtable td,.mtable th{padding:7px 10px;text-align:left;vertical-align:middle}
+.mtable .em{color:var(--ink3);font-size:12.5px}.nw{white-space:nowrap}
+.mk{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;background:#F2EAF7;color:#4E1F70;white-space:nowrap}
+.mk.pre{background:#E8F1FB;color:#1D4E89}.mk.re{background:#FFF1C9;color:#7A5300}.mk.manual{background:#F2F0F4;color:#555}
+.ms.sent{color:#3C6A0B;font-weight:700}.ms.failed{color:#B42318;font-weight:700}.ms.cancelled{color:var(--ink3)}
+.mact{display:flex;gap:8px;margin-top:10px}
+.mnone{color:var(--ink3);font-size:14px;margin:4px 0 6px}
+.mrec{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.mrec summary{cursor:pointer;font-weight:700;font-size:14.5px}.mrec .bad{color:#B42318}
+.mset{display:grid;gap:10px;margin-top:10px}.mset label{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.mset label span{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mset input{border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:inherit;min-width:0;flex:1}
+.mset input[type=date]{flex:0 0 auto}
+.sent{display:block;font-size:12px;color:var(--ink3);margin-top:3px}
+@media (max-width:640px){ .mset label{grid-template-columns:1fr} }
+/* 업무 양식형 */
+.sc,.ibox,.kpi,.gcard,.tbl,.share,.lcard,.empty,.prebox,.mtag,.ibtn,.tbtn,.pbtn,.gsave,.rfil button{border-radius:6px}
+.rb,.pst,.mtag{background:none!important;padding:0!important;font-weight:700}
+.kpis .kpi:first-child{background:none;color:inherit;border-color:var(--line)}
+.kpis .kpi:first-child .l,.kpis .kpi:first-child .v small{color:var(--ink3)}
+
+.avcard{grid-column:1/-1}
+.avcard .avq{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.avcard .avq b{font-size:14px;font-weight:600}
+.avcard .avq div{display:flex;flex-wrap:wrap;gap:6px 14px}
+.avcard .avo{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.nm2 .nx{display:block;font-size:12.5px;color:var(--bad);font-weight:600;margin-top:2px}
+@media (max-width:640px){ .avcard .avq{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -221,7 +298,7 @@ input{font:inherit;color:inherit}
 <section class="login" id="loginView" hidden>
   <form class="lcard" id="loginForm">
     <h1>관리자 로그인</h1>
-    <p>Supabase에 만들어 둔 관리자 계정으로 로그인하세요.</p>
+    <p>관리자 권한을 받은 이메일로 로그인하세요. 비밀번호는 사이트에서 쓰는 것과 같습니다.</p>
     <div class="msg bad" id="loginErr" hidden></div>
     <div class="fld"><label for="em">이메일</label><input id="em" type="email" autocomplete="username" required></div>
     <div class="fld"><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" required></div>
@@ -232,35 +309,58 @@ input{font:inherit;color:inherit}
 <!-- 관리자 화면 -->
 <div id="appView" hidden>
   <header class="top">
-    <div class="brand">그라운드 룰<span>관리자</span></div>
+    <div class="brand">함께 일하는 법<span>관리자</span></div>
     <div class="sp"></div>
     <span class="who" id="who"></span>
     <button class="tbtn" id="btnReload">새로고침</button>
-    <button class="tbtn dark" id="btnCsv" title="한 사람이 한 줄">엑셀(CSV) 사람별</button>
-    <button class="tbtn dark" id="btnCsvLong" title="답 하나가 한 줄 · 빈도 분석용">엑셀(CSV) 응답별 · 분석용</button>
+    <button class="tbtn dark" id="btnXlsx" title="현황 · 사람별 · 응답별 · 통계 · 접속자 시트">엑셀 다운로드</button>
     <button class="tbtn" id="btnLogout">로그아웃</button>
   </header>
   <main class="wrap">
     <div class="head">
       <div><h1>작성 현황</h1><div class="sum" id="sum">불러오는 중…</div></div>
-      <div class="share"><b>리더님께 보낼 링크</b><input id="shareUrl" readonly aria-label="작성 링크"><button id="btnShare">복사</button></div>
+      <div class="share"><b>팀장님께 보낼 링크</b><input id="shareUrl" readonly aria-label="작성 링크"><button id="btnShare">복사</button></div>
     </div>
     <div class="msg bad" id="appErr" hidden></div>
-    <div class="tabs" role="tablist"><button data-tab="list" class="on">목록</button><button data-tab="stats">인사이트 (작성 완료 기준)</button><button data-tab="remind">리마인드</button><button data-tab="guide">전사 가이드라인</button></div>
+    <div class="tabs" role="tablist"><button data-tab="list" class="on">목록</button><button data-tab="stats">인사이트 (작성 완료 기준)</button><button data-tab="remind">리마인드</button><button data-tab="guide">운영 설정</button><button data-tab="members">접속자 관리</button></div>
     <section id="tabList">
       <div class="bar"><input id="q" placeholder="이름·부서·팀·이메일로 찾기" aria-label="찾기">
         <select id="fs" aria-label="상태로 거르기"><option value="">모든 상태</option>
-          <optgroup label="리더 소개"><option value="leader|작성 완료">리더 소개 · 작성 완료</option><option value="leader|완료 후 수정 중">리더 소개 · 완료 후 수정 중</option><option value="leader|작성 중">리더 소개 · 작성 중</option><option value="leader|작성 전">리더 소개 · 작성 전</option></optgroup>
+          <optgroup label="팀장 소개"><option value="leader|작성 완료">팀장 소개 · 작성 완료</option><option value="leader|완료 후 수정 중">팀장 소개 · 완료 후 수정 중</option><option value="leader|작성 중">팀장 소개 · 작성 중</option><option value="leader|작성 전">팀장 소개 · 작성 전</option></optgroup>
           <optgroup label="우리 팀 규칙"><option value="team|작성 완료">팀 규칙 · 작성 완료</option><option value="team|완료 후 수정 중">팀 규칙 · 완료 후 수정 중</option><option value="team|작성 중">팀 규칙 · 작성 중</option><option value="team|작성 전">팀 규칙 · 작성 전</option></optgroup>
         </select>
         <span class="cnt" id="cnt"></span></div>
       <div id="list"></div>
     </section>
+    <section id="tabMembers" hidden>
+      <div class="mgrid">
+        <div class="ibox"><h2 class="sh">한 명 추가</h2>
+          <div class="mform">
+            <div class="fld"><label for="mName">이름</label><input id="mName" autocomplete="off"></div>
+            <div class="fld"><label for="mTeam">팀</label><input id="mTeam" autocomplete="off"></div>
+            <div class="fld w2"><label for="mEmail">사내 이메일</label><input id="mEmail" type="email" autocomplete="off"></div>
+            <div class="fld"><label for="mPh">휴대폰 뒤 4자리</label><input id="mPh" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+            <div class="fld"><label for="mRole">권한</label><select id="mRole"><option value="leader">팀장</option><option value="admin">관리자</option></select></div>
+          </div>
+          <button class="gsave" id="mAdd">추가</button>
+          <p class="inote" style="margin:10px 0 0">이미 있는 이메일이면 채운 칸만 바뀝니다. 뒤 4자리를 다시 넣으면 잠금도 풀립니다.</p>
+        </div>
+        <div class="ibox"><h2 class="sh">여러 명 한 번에</h2>
+          <p class="inote" style="margin-bottom:10px">양식에 채워서 올리거나, 엑셀에서 4칸(이름 · 팀 · 이메일 · 뒤 4자리)을 복사해 붙여넣으세요.</p>
+          <div class="mbtns"><button class="ibtn" id="mTpl">양식 받기</button><label class="ibtn" for="mFile" style="cursor:pointer">엑셀 올리기</label><input type="file" id="mFile" accept=".xlsx,.xls,.csv" hidden></div>
+          <textarea id="mPaste" class="mpaste" aria-label="붙여넣기" placeholder="이수진&#9;재무팀&#9;lee.sj@bgf.co.kr&#9;4821"></textarea>
+          <div class="inote" id="mPrev" style="margin:8px 0 10px"></div>
+          <button class="gsave" id="mBulk" disabled>등록</button>
+        </div>
+      </div>
+      <div class="bar"><input id="mq" placeholder="이름 · 팀 · 이메일로 찾기" aria-label="찾기"><span class="cnt" id="mcnt"></span></div>
+      <div class="ibox" style="overflow-x:auto;padding:6px 14px" id="mlist"></div>
+    </section>
     <section id="tabStats" hidden><div id="stats"></div></section>
     <section id="tabRemind" hidden><div id="remind"></div></section>
     <section id="tabGuide" hidden>
-      <div class="gintro"><p><b>사전 과제 기간</b>은 리더 화면 첫 페이지에 보여요. 나머지 기준은 리더님들이 <b>리더 소개</b>를 쓸 때 해당 단계 맨 위에 <b>“모든 리더 공통 기준”</b>으로 보여요. 리더님들은 이 기준 안에서 자기 방식을 고르게 됩니다. <b>한 줄에 하나씩</b> 적고, 비워 두면 그 단계에는 표시되지 않아요.</p>
-        <button class="gsave" id="btnGuideSave">가이드라인 저장</button></div>
+      <div class="gintro"><p><b>한 줄에 하나씩</b> 적고 저장하세요. 비워 두면 표시되지 않거나 기본값이 쓰입니다.</p>
+        <button class="gsave" id="btnGuideSave">저장</button></div>
       <div class="gform" id="gform"></div>
     </section>
   </main>
@@ -275,8 +375,8 @@ input{font:inherit;color:inherit}
 const CFG = window.GR_CONFIG || {};
 const BASE = (CFG.supabaseUrl||"").replace(/\/+$/,"");
 const LSECS = [["report","보고"],["meeting","회의"],["comm","연락"],["delegate","위임"],["promise","약속"],["feedback","피드백·1on1"],["me","나에 대해"]];
-const ASK = ["report","meeting","comm","delegate","feedback"];
-const PNAME = {leader:"리더 소개", team:"우리 팀 규칙"};
+const ASK = ["report","meeting","comm","delegate"];
+const PNAME = {leader:"나는 이렇게 일해요", team:"우리는 이렇게 일해요"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const str = v => v==null ? "" : String(v);
@@ -312,20 +412,20 @@ function headers(json){
 }
 async function api(path, opt={}){
   let r;
-  try { r = await fetch(BASE + path, opt); } catch(e){ throw new Error("서버에 연결하지 못했어요. 인터넷 연결을 확인하거나, Supabase 프로젝트가 일시정지(Paused) 상태인지 확인하세요."); }
+  try { r = await fetch(BASE + path, opt); } catch(e){ throw new Error("서버에 연결하지 못했습니다. 인터넷 연결을 확인하거나, Supabase 프로젝트가 일시정지(Paused) 상태인지 확인하세요."); }
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
   if(r.status===401 || r.status===403){ const e = new Error("auth"); e.detail = j; throw e; }
   if(!r.ok) throw new Error((j && (j.msg || j.message || j.error_description)) || ("HTTP " + r.status));
   return j;
 }
 const rpc = (fn, body) => api("/rest/v1/rpc/" + fn, {method:"POST", headers: headers(true), body: JSON.stringify(body||{})});
-const expired = () => { session = null; sessionStorage.removeItem("gr_admin"); showLogin("로그인이 만료됐어요. 다시 로그인해 주세요."); };
+const expired = () => { session = null; sessionStorage.removeItem("gr_admin"); showLogin("로그인이 만료되었습니다. 다시 로그인해 주세요."); };
 
 /* ===== 로그인 ===== */
 function showLogin(msg){
   $("#appView").hidden = true; $("#loginView").hidden = false;
   const e = $("#loginErr"); e.hidden = !msg; e.textContent = msg||"";
-  if(!BASE || /YOUR/.test(BASE+CFG.supabaseKey)){ e.hidden = false; e.textContent = "config.js에 Supabase 주소와 키가 아직 없어요. 설치 안내 4단계를 먼저 해주세요."; }
+  if(!BASE || /YOUR/.test(BASE+CFG.supabaseKey)){ e.hidden = false; e.textContent = "config.js에 Supabase 주소와 키가 아직 없습니다. 설치 안내 4단계를 먼저 해주세요."; }
 }
 $("#loginForm").addEventListener("submit", async ev=>{
   ev.preventDefault();
@@ -335,9 +435,11 @@ $("#loginForm").addEventListener("submit", async ev=>{
       body: JSON.stringify({email: $("#em").value.trim(), password: $("#pw").value})});
     session = {token: j.access_token, email: (j.user && j.user.email) || $("#em").value.trim(), exp: Date.now() + (j.expires_in||3600)*1000 - 60000};
     sessionStorage.setItem("gr_admin", JSON.stringify(session));
+    let ok = false; try { ok = (await rpc("gr_is_admin", {})) === true; } catch(err){}
+    if(!ok){ session = null; sessionStorage.removeItem("gr_admin"); b.disabled = false; b.textContent = "로그인"; showLogin("관리자 권한이 없는 계정입니다. 담당자에게 권한을 요청하세요."); return; }
     $("#pw").value = ""; start();
   } catch(e){
-    showLogin(e.message==="auth" || /invalid/i.test(e.message) ? "이메일 또는 비밀번호가 맞지 않아요." : e.message);
+    showLogin(e.message==="auth" || /invalid/i.test(e.message) ? "이메일 또는 비밀번호가 맞지 않습니다." : e.message);
   }
   b.disabled = false; b.textContent = "로그인";
 });
@@ -348,6 +450,7 @@ async function load(){
   $("#sum").textContent = "불러오는 중…"; $("#appErr").hidden = true;
   try {
     rows = await api("/rest/v1/gr_entries?select=owner,email,name,title,dept,data,submitted,submitted_at,created_at,updated_at,view_token,checks&order=updated_at.desc", {headers: headers()}) || [];
+    await loadMembers();
   } catch(e){
     if(e.message==="auth"){ expired(); return; }
     $("#appErr").hidden = false; $("#appErr").textContent = e.message; rows = [];
@@ -359,7 +462,7 @@ const dataPart = (r,p) => (r.data && r.data.v===4 && r.data[p] && typeof r.data[
 const subPart = (r,p) => (r.submitted && r.submitted[p] && r.submitted[p].data) || null;
 const subAt = (r,p) => (r.submitted && r.submitted[p] && r.submitted[p].at) || "";
 const docPart = (r,p) => subPart(r,p) || dataPart(r,p);
-const lItems = (d,k) => ((d && d.picks && d.picks[k]) || []).filter(i=>i && str(i.text).trim());
+const lItems = (d,k) => ((d && d.picks && d.picks[k]) || []).filter(i=>i && (str(i.text).trim() || str(i.kw).trim()));
 const tRows = d => (d && Array.isArray(d._rows)) ? d._rows : [];
 function emptyPart(p, d){
   if(!d) return true;
@@ -380,8 +483,8 @@ function balance(d){
 
 function render(){
   const n = p => rows.filter(r=>pstatus(r,p)[0]!=="작성 전").length, d = p => rows.filter(r=>pstatus(r,p)[0]==="작성 완료").length;
-  $("#sum").textContent = rows.length ? `가입 ${rows.length}명 · 리더 소개 완료 ${d("leader")}명 (시작 ${n("leader")}명) · 우리 팀 규칙 완료 ${d("team")}팀 (시작 ${n("team")}팀)` : "아직 가입한 리더님이 없어요";
-  renderList(); renderInsights(); renderRemind();
+  $("#sum").textContent = (MEMBERS.length ? `등록 ${MEMBERS.length}명 · ` : "") + (rows.length ? `접속 ${rows.length}명 · 나는 이렇게 일해요 완료 ${d("leader")}명 (작성 중 ${n("leader") - d("leader")}명) · 우리는 이렇게 일해요 완료 ${d("team")}팀` : "아직 접속한 팀장님이 없습니다");
+  renderList(); renderInsights(); renderRemind(); if(!MAIL.cfg && !MAIL.err) loadMail();
 }
 function psCell(r, p){
   const [st, sc] = pstatus(r,p), at = subAt(r,p);
@@ -393,17 +496,16 @@ function psCell(r, p){
 function detailHtml(r){
   const L = docPart(r,"leader"), T = docPart(r,"team");
   const lw = subPart(r,"leader") ? "완료본" : "작성 중인 내용", tw = subPart(r,"team") ? "완료본" : "작성 중인 내용";
-  const lcol = !L || emptyPart("leader", L) ? `<h3>리더 소개</h3><div class="t">아직 쓴 내용이 없어요.</div>` :
-    `<h3>리더 소개<small>${lw} 기준</small></h3>${L.info && str(L.info.intro).trim() ? `<div class="blk"><b>일하는 철학</b> ${esc(L.info.intro)}</div>` : ""}
-     ${LSECS.filter(([k])=>lItems(L,k).length).map(([k,l])=>`<div class="blk"><h4>${l}</h4><ul>${lItems(L,k).map(i=>`<li>${esc(i.text)}${str(i.reason).trim()?` <span style="color:var(--ink3)">(${esc(i.reason)})</span>`:""}</li>`).join("")}</ul></div>`).join("")}`;
-  let tcol = `<h3>우리 팀 규칙</h3><div class="t">아직 쓴 내용이 없어요.</div>`;
+  const lcol = !L || emptyPart("leader", L) ? `<h3>팀장 소개</h3><div class="t">아직 쓴 내용이 없습니다.</div>` :
+    `<h3>팀장 소개<small>${lw} 기준</small></h3>${L.info && str(L.info.intro).trim() ? `<div class="blk"><b>일하는 철학</b> ${esc(L.info.intro)}</div>` : ""}
+     ${LSECS.filter(([k])=>lItems(L,k).length).map(([k,l])=>`<div class="blk"><h4>${l}</h4><ul>${lItems(L,k).map(i=>`<li>${str(i.kw).trim()?`<b>${esc(i.kw)}</b> `:""}${esc(i.text)}${str(i.reason).trim()?` <span style="color:var(--ink3)">(${esc(i.reason)})</span>`:""}</li>`).join("")}</ul></div>`).join("")}`;
+  let tcol = `<h3>우리 팀 규칙</h3><div class="t">아직 쓴 내용이 없습니다.</div>`;
   if(T && !emptyPart("team", T)){
     const groups = []; tRows(T).forEach(([g,s,v])=>{ let x = groups.find(y=>y.g===g); if(!x){ x = {g, rows:[]}; groups.push(x); } x.rows.push([s,v]); });
     const rn = (T.rnr||[]).filter(x=>str(x.task).trim()), fx = (T.flex||[]).filter(x=>str(x.name).trim()), tp = (T.topics||[]).filter(x=>str(x.title).trim());
     tcol = `<h3>우리 팀 규칙<small>${esc(teamName(r)||"팀 이름 없음")} · ${tw} 기준</small></h3>
       ${groups.map(x=>`<div class="blk"><h4>${esc(x.g)}</h4><dl>${x.rows.map(([s,v])=>`<dt>${esc(s)}</dt><dd>${v?esc(v):'<span class="miss">미정</span>'}</dd>`).join("")}</dl></div>`).join("")}
       ${rn.length ? `<div class="blk"><h4>R&R ${rn.length}개</h4><table><thead><tr><th>업무</th><th>주기</th><th>마감</th><th>담당</th><th>대체자</th></tr></thead><tbody>${rn.map(x=>`<tr><td><b>${esc(x.task)}</b></td><td>${esc(x.cycle)}</td><td>${esc(x.due)}</td><td>${esc(x.owner)||'<span class="miss">미정</span>'}</td><td>${esc(x.sub)||'<span class="miss">미정</span>'}</td></tr>`).join("")}</tbody></table></div>` : ""}
-      ${fx.length ? `<div class="blk"><h4>시차출퇴근</h4><dl>${fx.map(x=>`<dt>${esc(x.name)}</dt><dd>${esc(x.in)} ~ ${esc(x.out)}</dd>`).join("")}</dl></div>` : ""}
       ${tp.map(x=>`<div class="blk"><h4>${esc(x.title)}</h4><div>${esc(x.note)||'<span class="miss">미정</span>'}</div></div>`).join("")}
       ${str(T.extra).trim() ? `<div class="blk"><h4>우리 팀 한 줄</h4><div>${esc(T.extra)}</div></div>` : ""}`;
   }
@@ -414,19 +516,19 @@ function renderList(){
   const list = rows.filter(r => (!q || [r.name,r.title,r.dept,r.email,teamName(r)].join(" ").toLowerCase().includes(q)) && (!fs || pstatus(r,fp)[0]===fst));
   $("#cnt").textContent = (q||fs) ? `${list.length}명` : "";
   if(!rows.length){
-    $("#list").innerHTML = `<div class="empty"><b>아직 가입한 리더님이 없어요</b>위의 링크를 리더님들께 보내주세요.<br><br>
+    $("#list").innerHTML = `<div class="empty"><b>아직 가입한 팀장님이 없습니다</b>위의 링크를 팀장님들께 보내주세요.<br><br>
       <span style="font-size:13.5px;color:var(--ink3)">가입한 분이 있는데도 0명으로 보인다면, setup.sql ①의 관리자 이메일이 지금 로그인한 이메일(${esc(session&&session.email)})과 같은지 확인하세요.</span></div>`;
     return;
   }
-  if(!list.length){ $("#list").innerHTML = `<div class="empty">조건에 맞는 분이 없어요.</div>`; return; }
-  $("#list").innerHTML = `<div class="tbl"><div class="row h"><span>이름 · 부서</span><span>리더 소개</span><span>우리 팀 규칙</span><span>최근 저장</span><span style="text-align:right">관리</span></div>
+  if(!list.length){ $("#list").innerHTML = `<div class="empty">조건에 맞는 분이 없습니다.</div>`; return; }
+  $("#list").innerHTML = `<div class="tbl"><div class="row h"><span>이름 · 부서</span><span>팀장 소개</span><span>우리 팀 규칙</span><span>최근 저장</span><span style="text-align:right">관리</span></div>
     ${list.map(r=>{
       const le = emptyPart("leader", docPart(r,"leader")), te = emptyPart("team", docPart(r,"team"));
       return `<div class="row">
         <div class="nm"><b>${esc(r.name||"(이름 미입력)")} ${esc(r.title)}</b><span>${esc(r.dept||"부서 미기재")}</span><span class="em">${esc(r.email)}</span>${le && te ? "" : `<button class="more" data-more="${r.owner}">${openId===r.owner?"내용 접기":"내용 펼치기"}</button>`}</div>
         ${psCell(r,"leader")}${psCell(r,"team")}
         <span class="t c-upd">${fmt(r.updated_at)}</span>
-        <div class="acts"><button data-pv="leader|${r.owner}" ${le?"disabled":""}>리더 소개 보기</button><button data-pv="team|${r.owner}" ${te?"disabled":""}>팀 규칙 보기</button><button data-reset="${r.owner}">비밀번호 초기화</button><button class="del" data-del="${r.owner}">삭제</button></div>
+        <div class="acts"><button data-pv="leader|${r.owner}" ${le?"disabled":""}>팀장 소개 보기</button><button data-pv="team|${r.owner}" ${te?"disabled":""}>팀 규칙 보기</button><button data-reset="${r.owner}">비밀번호 초기화</button><button class="del" data-del="${r.owner}">삭제</button></div>
         ${openId===r.owner ? detailHtml(r) : ""}
       </div>`;
     }).join("")}</div>`;
@@ -434,17 +536,17 @@ function renderList(){
 const bars = (entries, max) => entries.map(([lb,n])=>`<div class="sb" title="${esc(lb)}"><span class="lb">${esc(lb)}</span><span class="n">${n}</span><span class="tr"><i style="width:${n/Math.max(1,max)*100}%"></i></span></div>`).join("");
 function renderStats(){
   const ls = rows.map(r=>subPart(r,"leader")).filter(Boolean), ts = rows.map(r=>subPart(r,"team")).filter(Boolean);
-  let h = `<h2 class="sh">리더 소개<small>작성 완료 ${ls.length}명</small></h2>`;
-  if(!ls.length) h += `<div class="empty"><b>리더 소개 작성 완료가 모이면 여기에 나와요</b></div>`;
+  let h = `<h2 class="sh">팀장 소개<small>작성 완료 ${ls.length}명</small></h2>`;
+  if(!ls.length) h += `<div class="empty"><b>팀장 소개 작성 완료가 모이면 여기에 표시됩니다</b></div>`;
   else h += `<div class="stats">${LSECS.map(([k,l])=>{
       const m = new Map(); let own = 0, people = 0;
-      ls.forEach(d=>{ const its = lItems(d,k); if(its.length) people++; its.forEach(i=>{ if(i.src){ const kw = str(i.kw)||i.src; m.set(kw, (m.get(kw)||0)+1); } else own++; }); });
+      ls.forEach(d=>{ const its = lItems(d,k); if(its.length) people++; its.forEach(i=>{ if(i.src){ const kw = str(i.okw)||str(i.kw)||i.src; m.set(kw, (m.get(kw)||0)+1); } else own++; }); });
       const top = [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6);
       return `<section class="sc"><h3>${l}</h3><div class="sub">${people}명이 작성 · 숫자는 고른 사람 수</div>
-        ${top.length ? bars(top, ls.length) : `<div class="sub">예시 문장을 고른 사람이 없어요.</div>`}
+        ${top.length ? bars(top, ls.length) : `<div class="sub">예시 문장을 고른 사람이 없습니다.</div>`}
         ${own ? `<div class="own">직접 쓴 문장 ${own}개</div>` : ""}</section>`; }).join("")}</div>`;
   h += `<h2 class="sh">우리 팀 규칙<small>작성 완료 ${ts.length}팀</small></h2>`;
-  if(!ts.length) h += `<div class="empty"><b>팀 규칙 작성 완료가 모이면 여기에 나와요</b></div>`;
+  if(!ts.length) h += `<div class="empty"><b>팀 규칙 작성 완료가 모이면 여기에 표시됩니다</b></div>`;
   else {
     const G = [];   // [{g, qs:[{s, m:Map, n}]}]
     ts.forEach(d=>tRows(d).forEach(([g,s,v])=>{ let x = G.find(y=>y.g===g); if(!x){ x = {g, qs:[]}; G.push(x); }
@@ -462,7 +564,7 @@ function renderStats(){
 
 /* ===== 인사이트 (작성 완료 기준 · 전파용 메시지) ===== */
 const MIN_N = 5;
-const SPEC = [{k:"channel",l:"대면 대화",r:"메신저·문서"},{k:"detail",l:"큰 그림 위주",r:"디테일까지"},{k:"timing",l:"완성 후 보고",r:"초안부터 자주"},{k:"speed",l:"빠른 결정",r:"신중한 결정"},{k:"meet",l:"회의 최소화",r:"자주 함께 논의"}];
+const SPEC = [{k:"detail",l:"큰 그림",r:"디테일"},{k:"speed",l:"빠른 결정",r:"신중한 결정"}];
 const pct = (a,b) => b ? Math.round(a/b*100) : 0;
 const bat = w => { const c = String(w).charCodeAt(String(w).length-1); return c>=0xAC00 && c<=0xD7A3 ? (c-0xAC00)%28 : -1; };
 const eul = w => bat(w)>0 ? "을" : "를";
@@ -472,7 +574,7 @@ async function loadInsGuides(){ if(insLoaded) return; try { insGuides = await rp
 function topOf(list, key){
   const m = new Map(); let people = 0, own = 0;
   list.forEach(d=>{ const its = lItems(d,key); if(its.length) people++; const seen = new Set();
-    its.forEach(i=>{ if(i.src){ const kw = str(i.kw)||i.src; if(!seen.has(kw)){ seen.add(kw); m.set(kw, (m.get(kw)||0)+1); } } else own++; }); });
+    its.forEach(i=>{ if(i.src){ const kw = str(i.okw)||str(i.kw)||i.src; if(!seen.has(kw)){ seen.add(kw); m.set(kw, (m.get(kw)||0)+1); } } else own++; }); });
   return {people, own, top:[...m.entries()].sort((a,b)=>b[1]-a[1])};
 }
 function teamGroups(ts){
@@ -483,95 +585,88 @@ function teamGroups(ts){
   return G;
 }
 const pbars = (entries, base) => entries.map(([lb,n])=>`<div class="sb" title="${esc(lb)} · ${n}건"><span class="lb">${esc(lb)}</span><span class="n p">${pct(n,base)}%</span><span class="tr"><i style="width:${pct(n,base)}%"></i></span></div>`).join("");
-const lowN = n => `<div class="lowN">작성 완료가 ${n}건이라 아직 숫자를 보여주지 않아요. ${MIN_N}건부터 보여요.</div>`;
+const lowN = n => `<div class="lowN">작성 완료가 ${n}건이라 아직 숫자를 보여주지 않습니다. ${MIN_N}건부터 표시됩니다.</div>`;
 function renderInsights(){
   const ls = rows.map(r=>subPart(r,"leader")).filter(Boolean), ts = rows.map(r=>subPart(r,"team")).filter(Boolean);
   const L = ls.length, T = ts.length, msgs = [];
   const started = p => rows.filter(r=>pstatus(r,p)[0]!=="작성 전").length;
   const week = Date.now() - 7*864e5, recent = rows.filter(r=>[subAt(r,"leader"), subAt(r,"team")].some(a=>a && new Date(a).getTime() > week)).length;
-  if(L || T) msgs.push(`리더 ${L}명, ${T}개 팀이 우리가 함께 일하는 방식을 직접 정했어요.`);
-  // 리더가 원하는 방식
+  if(L || T) msgs.push(`팀장 ${L}명이 일하는 방식을, ${T}개 팀이 팀 규칙을 작성했습니다.`);
+  // 팀장이 원하는 방식
   const secs = LSECS.filter(([k])=>k!=="promise").map(([k,l])=>({k, l, ...topOf(ls,k)}));
-  if(L >= MIN_N) secs.filter(x=>["report","meeting","comm","delegate"].includes(x.k) && x.top.length).forEach(x=>{ const [kw,n] = x.top[0]; msgs.push(`리더 ${pct(n,L)}%가 ${x.l}에서 ‘${kw}’${eul(kw)} 골랐어요.`); });
+  if(L >= MIN_N) secs.filter(x=>["report","meeting","comm","delegate"].includes(x.k) && x.top.length).forEach(x=>{ const [kw,n] = x.top[0]; msgs.push(`팀장 ${pct(n,L)}%가 ${x.l}에서 ‘${kw}’${eul(kw)} 골랐습니다.`); });
   // 성향
   const specs = SPEC.map(x=>{ const c = [0,0,0,0,0]; ls.forEach(d=>{ const v = d.spectrum && +d.spectrum[x.k]; if(v>=1 && v<=5) c[v-1]++; }); const n = c.reduce((a,b)=>a+b,0);
     const mean = n ? c.reduce((a,b,i)=>a+b*(i+1),0)/n : 0; return {...x, c, n, mean}; });
   specs.filter(x=>x.n>=MIN_N && (x.mean<=2.4 || x.mean>=3.6)).sort((a,b)=>Math.abs(b.mean-3)-Math.abs(a.mean-3)).slice(0,2)
-    .forEach(x=>{ const side = x.mean<3 ? x.l : x.r; msgs.push(`우리 리더들은 ‘${x.l}’${bat(x.l)>0?"과":"와"} ‘${x.r}’ 중 ‘${side}’ 쪽에 가까워요.`); });
+    .forEach(x=>{ const side = x.mean<3 ? x.l : x.r; msgs.push(`우리 팀장들은 ‘${x.l}’${bat(x.l)>0?"과":"와"} ‘${x.r}’ 중 ‘${side}’ 쪽에 가깝습니다.`); });
   // 약속
   const prom = topOf(ls,"promise"), balOk = ls.filter(d=>balance(d).ok).length;
-  if(L >= MIN_N && prom.top.length){ msgs.push(`리더들이 가장 많이 한 약속은 ‘${prom.top[0][0]}’${bat(prom.top[0][0])>0?"이에요":"예요"}. (${pct(prom.top[0][1],L)}%)`); msgs.push(`리더 ${pct(balOk,L)}%는 구성원에게 부탁한 만큼 약속도 함께 했어요.`); }
+  if(L >= MIN_N && prom.top.length){ msgs.push(`팀장들이 가장 많이 한 약속은 ‘${prom.top[0][0]}’${bat(prom.top[0][0])>0?"입니다":"입니다"}. (${pct(prom.top[0][1],L)}%)`); msgs.push(`팀장 ${pct(balOk,L)}%는 구성원에게 부탁한 만큼 약속도 함께 했습니다.`); }
   // 팀 규칙
   const G = teamGroups(ts), cand = [];
   G.forEach(x=>x.qs.forEach(q=>{ if(q.n>=MIN_N && q.m.size){ const [v,c] = [...q.m.entries()].sort((a,b)=>b[1]-a[1])[0]; cand.push({s:q.s, v, p:pct(c,q.n)}); } }));
-  cand.filter(x=>x.p>=50).sort((a,b)=>b.p-a.p).slice(0,4).forEach(x=>msgs.push(`팀 ${x.p}%가 ‘${x.s}’ 규칙을 ‘${x.v}’${ro(x.v)} 정했어요.`));
+  cand.filter(x=>x.p>=50).sort((a,b)=>b.p-a.p).slice(0,4).forEach(x=>msgs.push(`팀 ${x.p}%가 ‘${x.s}’ 규칙을 ‘${x.v}’${ro(x.v)} 정했습니다.`));
   const rn = ts.map(d=>(d.rnr||[]).filter(x=>str(x.task).trim())), tasks = rn.flat(), withSub = tasks.filter(x=>str(x.sub).trim()).length;
-  const flexTeams = ts.filter(d=>(d.flex||[]).some(x=>str(x.name).trim())).length;
-  if(T >= MIN_N && tasks.length){ msgs.push(`팀들이 정리한 반복 업무 ${tasks.length}개 중 ${pct(withSub,tasks.length)}%에 대체자가 정해졌어요.`); }
-  // 셀프 점검 (팀별 마지막 점검 기준)
-  const lcs = rows.filter(r=>subPart(r,"team")).map(r=>lastCheck(r)).filter(Boolean), CK = new Map();
+  if(T >= MIN_N && tasks.length){ msgs.push(`팀들이 정리한 반복 업무 ${tasks.length}개 중 ${pct(withSub,tasks.length)}%에 대체자가 정해졌습니다.`); }
+  // 셀프 점검 (팀원 각자 익명 응답 · 지금 규칙 기준)
+  const ckTeams = rows.filter(r=>subPart(r,"team") && roundChecks(r).length), lcs = ckTeams.flatMap(r=>roundChecks(r)), CK = new Map();
   lcs.forEach(c=>(c.items||[]).forEach(x=>{ const k = x.s; if(!CK.has(k)) CK.set(k, {s:k, g:x.g, n:0, good:0, some:0, bad:0, change:0}); const o = CK.get(k); o.n++; if(o[x.m]!==undefined) o[x.m]++; }));
   const ckList = [...CK.values()].filter(o=>o.n>=MIN_N);
   const ckGood = ckList.slice().sort((a,b)=>b.good/b.n - a.good/a.n).slice(0,5), ckBad = ckList.filter(o=>o.bad+o.change).sort((a,b)=>(b.bad+b.change)/b.n - (a.bad+a.change)/a.n).slice(0,5);
-  if(lcs.length >= MIN_N){
-    if(ckGood.length) msgs.push(`셀프 점검 결과, 팀 ${pct(ckGood[0].good, ckGood[0].n)}%가 ‘${ckGood[0].s}’ 규칙을 잘 지키고 있어요.`);
-    if(ckBad.length) msgs.push(`가장 많이 바꾸고 싶거나 잘 안 된다는 규칙은 ‘${ckBad[0].s}’${bat(ckBad[0].s)>0?"이에요":"예요"}. (점검한 팀의 ${pct(ckBad[0].bad+ckBad[0].change, ckBad[0].n)}%)`);
+  if(ckTeams.length >= MIN_N){
+    if(ckGood.length) msgs.push(`셀프 점검에서 팀원 ${pct(ckGood[0].good, ckGood[0].n)}%가 ‘${ckGood[0].s}’ 규칙을 잘 지키고 있다고 답했습니다.`);
+    if(ckBad.length) msgs.push(`가장 많이 바꾸고 싶거나 잘 안 된다는 규칙은 ‘${ckBad[0].s}’입니다. (응답의 ${pct(ckBad[0].bad+ckBad[0].change, ckBad[0].n)}%)`);
   }
   INS_MSGS = msgs;
 
-  let h = `<p class="inote">‘작성 완료’한 완료본만 셉니다. 완료 후 고치는 중인 분은 마지막 완료본으로 들어가요. 응답이 ${MIN_N}건 미만인 항목은 특정 팀이 드러나지 않도록 숫자를 숨겨요.</p>`;
+  let h = `<p class="inote">‘작성 완료’한 완료본만 셉니다. 완료 후 고치는 중인 분은 마지막 완료본으로 들어갑니다. 응답이 ${MIN_N}건 미만인 항목은 특정 팀이 드러나지 않도록 숫자를 숨깁니다.</p>`;
   const msgBox = `<details class="ibox msgbox"><summary><span>전파용 메시지 초안 <small>${msgs.length}개</small></span><span class="more">더보기</span></summary>
-    ${msgs.length ? `<div class="ihead" style="margin-top:12px"><span class="inote" style="margin:0">위 숫자로 만든 문장이에요. 복사해서 바로 쓰세요.</span><button class="ibtn" data-copy="all">모두 복사</button></div>
-      <ul class="msgs">${msgs.map((m,i)=>`<li><span>${esc(m)}</span><button data-copy="${i}">복사</button></li>`).join("")}</ul>` : `<div class="lowN" style="margin-top:12px">작성 완료가 모이면 여기에 문장이 만들어져요.</div>`}
-    <p class="inote" style="margin:12px 0 0">숫자는 ‘사이트에서 고른 보기’ 기준이에요. “회사가 이렇다”보다 “이렇게 일하고 싶어 한다”로 쓰는 게 정확해요.</p></details>`;
+    ${msgs.length ? `<div class="ihead" style="margin-top:12px"><span class="inote" style="margin:0">위 숫자로 만든 문장입니다.</span><button class="ibtn" data-copy="all">모두 복사</button></div>
+      <ul class="msgs">${msgs.map((m,i)=>`<li><span>${esc(m)}</span><button data-copy="${i}">복사</button></li>`).join("")}</ul>` : `<div class="lowN" style="margin-top:12px">작성 완료가 모이면 여기에 문장이 만들어집니다.</div>`}
+    <p class="inote" style="margin:12px 0 0">숫자는 사이트에서 고른 보기 기준입니다. 실제 운영 현황이 아니라 선호를 나타냅니다.</p></details>`;
   h += `<div class="kpis">
-    <div class="kpi"><div class="v">${L}<small>/ ${rows.length}명</small></div><div class="l">리더 소개 작성 완료 (${pct(L,rows.length)}%)</div></div>
-    <div class="kpi"><div class="v">${started("leader")-L}</div><div class="l">리더 소개 작성 중</div></div>
+    <div class="kpi"><div class="v">${L}<small>/ ${rows.length}명</small></div><div class="l">팀장 소개 작성 완료 (${pct(L,rows.length)}%)</div></div>
+    <div class="kpi"><div class="v">${started("leader")-L}</div><div class="l">팀장 소개 작성 중</div></div>
     <div class="kpi"><div class="v">${T}<small>팀</small></div><div class="l">우리 팀 규칙 작성 완료</div></div>
     <div class="kpi"><div class="v">${recent}</div><div class="l">최근 7일 작성 완료</div></div></div>`;
-  // 리더 방식
-  h += `<h2 class="sh">리더들이 원하는 일하는 방식<small>작성 완료 ${L}명 · 숫자는 그 방식을 고른 리더 비율</small></h2>`;
+  // 팀장 방식
+  h += `<h2 class="sh">팀장들이 원하는 일하는 방식<small>작성 완료 ${L}명 · 숫자는 그 방식을 고른 팀장 비율</small></h2>`;
   h += L < MIN_N ? lowN(L) : `<div class="stats">${secs.map(x=>`<section class="sc"><h3>${x.l}</h3><div class="sub">${x.people}명 작성</div>
-      ${x.top.length ? pbars(x.top.slice(0,3), L) : `<div class="sub">예시 문장을 고른 리더가 없어요.</div>`}${x.own?`<div class="own">직접 쓴 문장 ${x.own}개</div>`:""}</section>`).join("")}</div>`;
+      ${x.top.length ? pbars(x.top.slice(0,3), L) : `<div class="sub">예시 문장을 고른 팀장이 없습니다.</div>`}${x.own?`<div class="own">직접 쓴 문장 ${x.own}개</div>`:""}</section>`).join("")}</div>`;
   // 성향
-  h += `<h2 class="sh">리더들의 성향<small>칸 안의 숫자는 그 위치를 고른 리더 수</small></h2>`;
+  h += `<h2 class="sh">팀장들의 성향<small>칸 안의 숫자는 그 위치를 고른 팀장 수</small></h2>`;
   h += L < MIN_N ? lowN(L) : `<div class="ibox specs">${specs.map(x=>{ const mx = Math.max(1, ...x.c);
       return `<div class="spr"><span class="l">${x.l}</span><span class="cells">${x.c.map(v=>`<i style="opacity:${v? .18 + .82*v/mx : .08}">${v||""}</i>`).join("")}</span><span class="r">${x.r}</span><span class="nn">${x.n}명 응답</span></div>`; }).join("")}</div>`;
   // 약속
-  h += `<h2 class="sh">리더들의 약속</h2>`;
-  h += L < MIN_N ? lowN(L) : `<div class="stats"><section class="sc"><h3>많이 한 약속</h3><div class="sub">숫자는 그 약속을 고른 리더 비율</div>${pbars(prom.top.slice(0,5), L)}${prom.own?`<div class="own">직접 쓴 약속 ${prom.own}개</div>`:""}</section>
-      <section class="sc"><h3>부탁과 약속의 균형</h3><div class="sub">부탁한 개수에 맞게 약속도 고른 리더</div>${pbars([["균형 좋음", balOk],["약속 부족", L-balOk]], L)}</section></div>`;
+  h += `<h2 class="sh">팀장들의 약속</h2>`;
+  h += L < MIN_N ? lowN(L) : `<div class="stats"><section class="sc"><h3>많이 한 약속</h3><div class="sub">숫자는 그 약속을 고른 팀장 비율</div>${pbars(prom.top.slice(0,5), L)}${prom.own?`<div class="own">직접 쓴 약속 ${prom.own}개</div>`:""}</section>
+      <section class="sc"><h3>부탁과 약속의 균형</h3><div class="sub">부탁한 개수에 맞게 약속도 고른 팀장</div>${pbars([["균형 좋음", balOk],["약속 부족", L-balOk]], L)}</section></div>`;
   // 팀 규칙
   h += `<h2 class="sh">우리 팀 운영 규칙<small>작성 완료 ${T}팀 · 숫자는 그 질문을 정한 팀 중 비율</small></h2>`;
   h += T < MIN_N ? lowN(T) : `<div class="stats">${G.map(x=>`<section class="sc"><h3>${esc(x.g)}</h3>
-      ${x.qs.map(q=>`<div class="qh">${esc(q.s)} <span style="font-weight:500;color:var(--ink3)">· ${q.n}팀 정함</span></div>${q.n>=MIN_N ? pbars([...q.m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3), q.n) : `<div class="sub">${q.n ? "정한 팀이 적어 숨겼어요" : "아직 정한 팀이 없어요"}</div>`}`).join("")}</section>`).join("")}
-      <section class="sc"><h3>R&R · 시차출퇴근</h3><div class="sub">작성 완료한 팀 기준</div>
-        ${pbars([["대체자가 정해진 업무", withSub]], tasks.length || 1)}${pbars([["시차출퇴근 현황을 정리한 팀", flexTeams]], T)}
+      ${x.qs.map(q=>`<div class="qh">${esc(q.s)} <span style="font-weight:500;color:var(--ink3)">· ${q.n}팀 정함</span></div>${q.n>=MIN_N ? pbars([...q.m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3), q.n) : `<div class="sub">${q.n ? "정한 팀이 적어 숨겼습니다" : "아직 정한 팀이 없습니다"}</div>`}`).join("")}</section>`).join("")}
+      <section class="sc"><h3>R&R</h3><div class="sub">작성 완료한 팀 기준</div>
+        ${pbars([["대체자가 정해진 업무", withSub]], tasks.length || 1)}
         <div class="own">팀당 평균 반복 업무 ${(tasks.length/Math.max(1,T)).toFixed(1)}개</div></section></div>`;
   // 셀프 점검 결과
-  h += `<h2 class="sh">셀프 점검 결과<small>팀별 마지막 점검 기준 · 점검한 팀 ${lcs.length} / 작성 완료 ${T}팀</small></h2>`;
-  h += lcs.length < MIN_N ? lowN(lcs.length) : `<div class="stats">
-      <section class="sc"><h3>잘 지켜지는 규칙</h3><div class="sub">‘잘 지키고 있어요’를 고른 팀 비율</div>${ckGood.length ? ckGood.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}팀 점검"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.good,o.n)}%</span><span class="tr"><i style="width:${pct(o.good,o.n)}%"></i></span></div>`).join("") : `<div class="sub">점검한 팀이 ${MIN_N}팀 이상인 규칙이 아직 없어요.</div>`}</section>
-      <section class="sc"><h3>잘 안 되거나 바꾸고 싶다는 규칙</h3><div class="sub">‘잘 안 돼요’+‘바꾸고 싶어요’를 고른 팀 비율</div>${ckBad.length ? ckBad.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}팀 점검"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.bad+o.change,o.n)}%</span><span class="tr"><i style="width:${pct(o.bad+o.change,o.n)}%;background:#c2410c"></i></span></div>`).join("") : `<div class="sub">아직 없어요.</div>`}</section></div>`;
-  // 가이드라인 비교
-  h += `<h2 class="sh">전사 가이드라인과 비교<small>다른 점이 있는지 직접 확인하세요</small></h2>`;
-  const gk = [["report","보고"],["meeting","회의"],["comm","연락"],["delegate","위임"],["feedback","피드백·1on1"]];
-  h += !insGuides ? `<div class="lowN">가이드라인을 불러오는 중이에요…</div>` : L < MIN_N ? lowN(L) : `<div class="ibox" style="overflow-x:auto"><table class="cmp"><thead><tr><th>구분</th><th>전사 가이드라인</th><th>리더들이 많이 고른 방식</th></tr></thead><tbody>
-      ${gk.map(([k,l])=>{ const g = (insGuides[k]||[]), t = topOf(ls,k).top.slice(0,3);
-        return `<tr><td>${l}</td><td>${g.length ? `<ul>${g.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<span style="color:var(--ink3)">입력 안 됨</span>`}</td><td>${t.length ? `<ul>${t.map(([kw,n])=>`<li>${esc(kw)} <span style="color:var(--ink3)">${pct(n,L)}%</span></li>`).join("")}</ul>` : "-"}</td></tr>`; }).join("")}</tbody></table></div>`;
+  h += `<h2 class="sh">셀프 점검 결과<small>팀원 각자 익명 응답 · 지금 규칙 기준 · 참여한 팀 ${ckTeams.length} / 작성 완료 ${T}팀 · 응답 ${lcs.length}건</small></h2>`;
+  h += ckTeams.length < MIN_N ? `<div class="lowN">셀프 점검에 참여한 팀이 ${ckTeams.length}팀이라 아직 숫자를 보여주지 않습니다. ${MIN_N}팀부터 표시됩니다.</div>` : `<div class="stats">
+      <section class="sc"><h3>잘 지켜지는 규칙</h3><div class="sub">‘잘 지키고 있어요’를 고른 응답 비율</div>${ckGood.length ? ckGood.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}건 응답"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.good,o.n)}%</span><span class="tr"><i style="width:${pct(o.good,o.n)}%"></i></span></div>`).join("") : `<div class="sub">응답이 ${MIN_N}건 이상인 규칙이 아직 없습니다.</div>`}</section>
+      <section class="sc"><h3>잘 안 되거나 바꾸고 싶다는 규칙</h3><div class="sub">‘잘 안 돼요’+‘바꾸고 싶어요’를 고른 응답 비율</div>${ckBad.length ? ckBad.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}건 응답"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.bad+o.change,o.n)}%</span><span class="tr"><i style="width:${pct(o.bad+o.change,o.n)}%;background:#c2410c"></i></span></div>`).join("") : `<div class="sub">아직 없습니다.</div>`}</section></div>`;
   // 직접 쓴 문장 · 이유
   const who = r => [r.name, r.title].filter(Boolean).join(" ") || r.email;
   const own = [], why = [];
   rows.forEach(r=>{ const d = subPart(r,"leader"); if(!d) return; LSECS.forEach(([k,l])=>lItems(d,k).forEach(i=>{
-    if(!i.src) own.push({l, t:i.text, r:i.reason, w:who(r)}); else if(str(i.reason).trim()) why.push({l, t:str(i.kw)||i.text, r:i.reason, w:who(r)}); })); });
+    if(!i.src) own.push({l, t:[str(i.kw).trim(), str(i.text).trim()].filter(Boolean).join(" — "), r:i.reason, w:who(r)}); else if(str(i.reason).trim()) why.push({l, t:str(i.kw)||i.text, r:i.reason, w:who(r)}); })); });
   const tq = []; rows.forEach(r=>{ const d = subPart(r,"team"); if(!d) return; const tn = (d.info && d.info.name) || who(r);
     (d.topics||[]).filter(x=>str(x.title).trim()).forEach(x=>tq.push({l:"직접 추가한 주제", t:`${x.title}: ${x.note||"미정"}`, w:tn}));
     if(str(d.extra).trim()) tq.push({l:"우리 팀 한 줄", t:d.extra, w:tn}); });
-  const qlist = (arr, withR) => arr.length ? `<ul>${arr.map(x=>`<li><b>${esc(x.l)}</b> · ${esc(x.t)}<em>${esc(x.w)}</em>${withR && str(x.r).trim()?`<span class="rs">이유: ${esc(x.r)}</span>`:""}</li>`).join("")}</ul>` : `<p class="inote" style="margin:8px 0 0">아직 없어요.</p>`;
+  const qlist = (arr, withR) => arr.length ? `<ul>${arr.map(x=>`<li><b>${esc(x.l)}</b> · ${esc(x.t)}<em>${esc(x.w)}</em>${withR && str(x.r).trim()?`<span class="rs">이유: ${esc(x.r)}</span>`:""}</li>`).join("")}</ul>` : `<p class="inote" style="margin:8px 0 0">아직 없습니다.</p>`;
   h += `<h2 class="sh">직접 쓴 문장 · 이유 모음<small>사례로 인용하기 전에 본인 동의를 받아주세요</small></h2>
     <div class="ibox quotes">
-      <details><summary>리더가 직접 쓴 방식 (${own.length})</summary>${qlist(own, true)}</details>
-      <details><summary>리더가 적은 이유 (${why.length})</summary>${qlist(why, true)}</details>
+      <details><summary>팀장이 직접 쓴 방식 (${own.length})</summary>${qlist(own, true)}</details>
+      <details><summary>팀장이 적은 이유 (${why.length})</summary>${qlist(why, true)}</details>
       <details><summary>팀이 직접 정한 주제 · 한 줄 (${tq.length})</summary>${qlist(tq, false)}</details></div>`;
   h += msgBox;
   $("#stats").innerHTML = h;
@@ -583,13 +678,19 @@ function renderInsights(){
 const MARK_L = {good:"잘 지키고 있어요", some:"가끔 어긋나요", bad:"잘 안 돼요", change:"바꾸고 싶어요"};
 const addM = (iso, n) => { const d = new Date(iso); if(isNaN(d)) return null; d.setMonth(d.getMonth() + n); return d; };
 const ymd = d => d ? `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}` : "-";
-const lastCheck = r => (Array.isArray(r.checks) ? r.checks.slice() : []).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0] || null;
+const CHK_MIN = 3;
+const roundChecks = r => { const t0 = String(subAt(r,"team") || ""); return (Array.isArray(r.checks) ? r.checks : []).filter(c=>String(c.at) >= t0).sort((a,b)=>String(b.at).localeCompare(String(a.at))); };
+const lastCheck = r => roundChecks(r)[0] || null;
+function ckAgg(list){ const it = new Map(), tot = {good:0, some:0, bad:0, change:0};
+  list.forEach(c=>(c.items||[]).forEach(x=>{ if(!it.has(x.s)) it.set(x.s, {g:x.g, s:x.s, good:0, some:0, bad:0, change:0}); const o = it.get(x.s); if(o[x.m]!==undefined){ o[x.m]++; tot[x.m]++; } }));
+  return {items:[...it.values()], tot, memos:list.map(c=>str(c.memo).trim()).filter(Boolean)}; }
 function remindInfo(r){
   const T = subPart(r,"team"); if(!T) return {key:"none", label:"팀 규칙 미완료", sort:5};
-  const at = subAt(r,"team"), months = +(T.review||3), due = addM(at, months), lc = lastCheck(r), now = Date.now();
+  const at = subAt(r,"team"), months = +(T.review||3), due = addM(at, months), rc = roundChecks(r), lc = rc[0] || null, now = Date.now();
   const days = due ? Math.floor((due.getTime() - now)/864e5) : 0;
-  const base = {at, months, due, lc, days, T};
-  if(lc && due && new Date(lc.at).getTime() >= due.getTime() - 14*864e5) return {...base, key:"done", label:"점검 완료", sort:3};
+  const base = {at, months, due, lc, rc, days, T};
+  const d0 = due ? new Date(due.getFullYear(), due.getMonth(), due.getDate()).getTime() : 0, rcd = rc.filter(c=>new Date(c.at).getTime() >= d0);
+  if(due && rcd.length >= CHK_MIN) return {...base, key:"done", label:`점검 완료 · ${rcd.length}명`, sort:3};
   if(days < 0) return {...base, key:"over", label:`점검일 지남 · ${-days}일`, sort:0};
   if(days <= 30) return {...base, key:"soon", label:`${days}일 남음`, sort:1};
   return {...base, key:"wait", label:"대기", sort:4};
@@ -597,74 +698,79 @@ function remindInfo(r){
 let RF = "over", RSEP = "; ";
 const RLABEL = [["over","점검일 지남"],["soon","30일 이내"],["done","점검 완료"],["wait","대기"],["none","팀 규칙 미완료"],["all","전체"]];
 const TPL_DEF = {
-  t1: "[그라운드 룰] 우리 팀이 정한 규칙, 잘 지키고 있나요?\n\n팀장님, 안녕하세요.\n목표설정 워크샵에서 팀이 함께 정한 규칙을 점검할 때가 됐어요.\n\n이번 주 팀 미팅에서 5분만 시간을 내 주세요.\n1. 팀 메신저방에 고정해 둔 ‘우리 팀 전용 링크’를 열어요. (로그인 필요 없어요)\n2. 위쪽 [셀프 점검하기]를 눌러, 규칙마다 잘 지키고 있는지 골라요.\n3. 바꾸고 싶은 규칙이 있으면 팀장님이 사이트에 로그인해서 고치면 돼요.\n\n링크를 찾기 어려우면 이 메일에 회신해 주세요. 우리 팀 전용 링크를 다시 보내드릴게요.\n\n조직문화팀 드림",
-  t2: "[그라운드 룰] 셀프 점검, 이번 주에 5분만 내 주세요\n\n팀장님, 안녕하세요.\n지난번 안내드린 우리 팀 규칙 셀프 점검이 아직 남아 있어요.\n팀 메신저방에 고정해 둔 ‘우리 팀 전용 링크’에서 [셀프 점검하기]를 누르면 5분이면 끝나요.\n\n링크를 찾기 어려우면 이 메일에 회신해 주세요.\n\n조직문화팀 드림"};
-const tplGet = k => { try { return localStorage.getItem("gr_admin_" + k) || TPL_DEF[k]; } catch(e){ return TPL_DEF[k]; } };
-const tplSet = (k, v) => { try { localStorage.setItem("gr_admin_" + k, v); } catch(e){} };
+  t1: "[함께 일하는 법] {팀} 팀 규칙 점검 안내\n\n{이름} 팀장님, 안녕하세요.\n목표설정 워크샵에서 팀이 함께 정한 규칙을 점검할 때가 되었습니다.\n\n팀원들에게 셀프 점검을 요청해 주세요.\n1. 아래 ‘우리 팀 전용 링크’를 팀 메신저방에 다시 올려 주세요. (로그인 필요 없습니다)\n2. 팀원 각자 링크 아래쪽 [셀프 점검하기]에서 규칙마다 잘 지키고 있는지 고릅니다. 이름은 남지 않습니다.\n3. 3명 이상 참여하면 결과가 보입니다. 결과를 보고 다음 팀 회의에서 바꿀 규칙을 이야기해 주세요.\n\n우리 팀 전용 링크: {팀링크}\n\n조직문화팀 드림",
+  t2: "[함께 일하는 법] {팀} 팀 규칙 셀프 점검 재안내\n\n{이름} 팀장님, 안녕하세요.\n지난번 안내드린 우리 팀 규칙 셀프 점검의 응답이 아직 3명이 되지 않았습니다.\n아래 링크를 팀 메신저방에 다시 올려, 팀원 각자 [셀프 점검하기]에 참여하도록 안내해 주세요.\n\n우리 팀 전용 링크: {팀링크}\n\n조직문화팀 드림",
+  t0: "[함께 일하는 법] 사전 과제 ‘나는 이렇게 일해요’ 작성 안내\n\n{이름} 팀장님, 안녕하세요.\n목표설정 워크샵 전까지 팀장님의 일하는 방식을 정리해 주세요. 보기를 고르면 돼서 15분이면 충분합니다. (기한: 12/15(화)까지)\n\n▶ 바로가기: {링크}\n처음 접속하시면 ‘처음 접속 · 비밀번호 찾기’에서 회사 이메일과 휴대폰 번호 뒤 4자리로 비밀번호를 정하시면 됩니다.\n\n조직문화팀 드림"};
+let MAIL = {cfg:null, pending:[], recent:[], err:""}, mailSaveT = 0;
+const tplGet = k => { const v = MAIL.cfg && str(MAIL.cfg[k]).trim(); if(v) return MAIL.cfg[k]; try { return localStorage.getItem("gr_admin_" + k) || TPL_DEF[k]; } catch(e){ return TPL_DEF[k]; } };
+const tplSet = (k, v) => { if(MAIL.cfg){ MAIL.cfg[k] = v; clearTimeout(mailSaveT); mailSaveT = setTimeout(()=>mailSave({[k]: v}, true), 800); } try { localStorage.setItem("gr_admin_" + k, v); } catch(e){} };
 const teamLink = r => r.view_token ? leaderUrl() + "?t=" + r.view_token : "";
 function teamMsg(r){
   const ri = remindInfo(r), T = ri.T || {}, tn = (T.info && str(T.info.name).trim()) || r.dept || "우리 팀", lead = [r.name, r.title].filter(Boolean).join(" ");
   const groups = {}; tRows(T).forEach(([g,s,v])=>{ if(v) (groups[g] = groups[g] || []).push(`${s}: ${v}`); });
   const lines = [];
-  ["출퇴근","연차·대체자"].forEach(g=>{ if(groups[g]) lines.push(`■ ${g}\n  - ${groups[g].slice(0,5).join("\n  - ")}`); });
+  ["출퇴근·외근","근태","출퇴근","휴가","연차","연차·대체자"].forEach(g=>{ if(groups[g]) lines.push(`■ ${g}\n  - ${groups[g].slice(0,5).join("\n  - ")}`); });
   const rn = (T.rnr||[]).filter(x=>str(x.task).trim());
   if(rn.length){ const miss = rn.filter(x=>!str(x.sub).trim()).map(x=>x.task); lines.push(`■ R&R\n  - 반복 업무 ${rn.length}개 중 ${rn.length - miss.length}개에 대체자 지정${miss.length ? ` (대체자 미정: ${miss.join(", ")})` : ""}`); }
   if(str(T.extra).trim()) lines.push(`■ 우리 팀 한 줄\n  - ${T.extra}`);
   const link = teamLink(r);
-  return `[그라운드 룰] ${tn}, 우리가 정한 규칙 잘 지키고 있나요?\n\n${lead ? lead + "님" : "팀장님"}, 안녕하세요.\n${ri.at ? ymd(new Date(ri.at)) + "에 " : ""}${tn}${bat(tn)>0 ? "이" : "가"} 함께 정한 규칙을 다시 보내드려요.\n\n${lines.join("\n\n")}\n\n이번 주 팀 미팅에서 5분만 이야기해 보세요. 잘 안 지켜지는 규칙이 있다면, 지키기 어려운 이유가 있는지 바꿀 필요가 있는지 함께 정하면 돼요.\n\n${link ? `우리 팀 전용 링크 (로그인 없이 보기 · 셀프 점검)\n${link}` : `규칙 다시 보기 · 고치기\n${leaderUrl()}`}\n\n조직문화팀 드림`;
+  return `[함께 일하는 법] ${tn} 팀 규칙 점검 안내\n\n${lead ? lead + "님" : "팀장님"}, 안녕하세요.\n${ri.at ? ymd(new Date(ri.at)) + "에 " : ""}${tn}${bat(tn)>0 ? "이" : "가"} 함께 정한 규칙을 다시 보내드립니다.\n\n${lines.join("\n\n")}\n\n아래 링크를 팀 메신저방에 올려 팀원 각자 셀프 점검(익명)에 참여하도록 안내해 주세요. 3명 이상 참여하면 결과가 보이고, 잘 지켜지지 않는 규칙은 팀 회의에서 이야기해 보고 필요하면 수정해 주세요.\n\n${link ? `우리 팀 전용 링크 (로그인 없이 보기 · 셀프 점검)\n${link}` : `규칙 다시 보기 · 고치기\n${leaderUrl()}`}\n\n조직문화팀 드림`;
 }
-function checkText(c){
-  const cnt = {}; (c.items||[]).forEach(x=>{ cnt[x.m] = (cnt[x.m]||0) + 1; });
-  return `${ymd(new Date(c.at))}${c.by ? " · " + c.by : ""}\n${Object.keys(MARK_L).filter(k=>cnt[k]).map(k=>`${MARK_L[k]} ${cnt[k]}`).join(" · ")}\n\n`
-    + (c.items||[]).map(x=>`• [${x.g}] ${x.s} → ${MARK_L[x.m] || x.m}`).join("\n") + (str(c.memo).trim() ? `\n\n이야기 나온 것: ${c.memo}` : "");
+function checkText(r){
+  const rc = roundChecks(r); if(!rc.length) return "아직 응답이 없습니다.";
+  const A = ckAgg(rc), T = A.tot, n = T.good+T.some+T.bad+T.change;
+  return `셀프 점검 · 팀원 ${rc.length}명 응답 (마지막 ${ymd(new Date(rc[0].at))})\n전체: ${Object.keys(MARK_L).filter(k=>T[k]).map(k=>`${MARK_L[k]} ${pct(T[k], n)}%`).join(" · ")}\n\n`
+    + A.items.map(o=>`• [${o.g}] ${o.s} → ${Object.keys(MARK_L).filter(k=>o[k]).map(k=>`${MARK_L[k]} ${o[k]}`).join(", ")}`).join("\n")
+    + (A.memos.length ? `\n\n남긴 의견\n${A.memos.map(x=>"- " + x).join("\n")}` : "");
 }
 function renderRemind(){
   const all = rows.map(r=>({r, i:remindInfo(r)}));
   const cnt = k => k==="all" ? all.length : all.filter(x=>x.i.key===k).length;
   const list = all.filter(x=>RF==="all" || x.i.key===RF).sort((a,b)=>a.i.sort - b.i.sort || ((a.i.due ? a.i.due.getTime() : 0) - (b.i.due ? b.i.due.getTime() : 0)));
   const emails = list.map(x=>x.r.email).filter(Boolean);
-  let h = `<p class="inote">점검 예정일 = 팀 규칙 작성 완료일 + 팀이 고른 점검 주기(1·3·6개월). 셀프 점검은 각 팀이 ‘우리 팀 전용 링크’에서 로그인 없이 남겨요.</p>
+  let h = `<p class="inote">점검일 = 팀 규칙 작성 완료일 + 팀이 고른 점검 주기(1·3·6개월). 셀프 점검은 점검일부터 팀원 각자 ‘우리 팀 전용 링크’에서 로그인 없이 익명으로 남깁니다. 점검일 이후 3명 이상 응답하면 점검 완료로 봅니다. 안내 메일은 점검일 당일, 재안내는 1주 뒤 응답이 3명 미만일 때 갑니다.</p>
     <div class="rfil" role="group" aria-label="상태로 거르기">${RLABEL.map(([k,l])=>`<button data-rf="${k}" class="${RF===k?"on":""}">${l}<b>${cnt(k)}</b></button>`).join("")}</div>
     <div class="rbar"><span>${list.length}명</span>
       <select id="rsep" aria-label="이메일 구분 기호"><option value="; " ${RSEP==="; "?"selected":""}>세미콜론(;)으로 구분</option><option value=", " ${RSEP===", "?"selected":""}>쉼표(,)로 구분</option><option value="\n" ${RSEP==="\n"?"selected":""}>줄바꿈으로 구분</option></select>
       <button class="ibtn dark" data-remails ${emails.length?"":"disabled"}>이 목록 이메일 복사 (${emails.length})</button></div>`;
-  h += list.length ? `<div class="ibox" style="overflow-x:auto;padding:6px 14px"><table class="cmp rtbl"><thead><tr><th>팀 · 팀장</th><th>작성 완료</th><th>주기</th><th>점검 예정일</th><th>상태</th><th>마지막 셀프 점검</th><th>관리</th></tr></thead><tbody>
+  h += list.length ? `<div class="ibox" style="overflow-x:auto;padding:6px 14px"><table class="cmp rtbl"><thead><tr><th>팀 · 팀장</th><th>작성 완료</th><th>주기</th><th>점검일</th><th>상태</th><th>셀프 점검 (팀원 응답)</th><th>관리</th></tr></thead><tbody>
     ${list.map(({r,i})=>{ const T = i.T, tn = (T && T.info && str(T.info.name).trim()) || "-", lc = i.lc;
-      const cc = lc ? (()=>{ const c = {}; (lc.items||[]).forEach(x=>{ c[x.m] = (c[x.m]||0) + 1; }); return [c.good ? `잘 지킴 ${c.good}` : "", (c.bad||0)+(c.change||0) ? `안 됨·바꾸고 싶음 ${(c.bad||0)+(c.change||0)}` : ""].filter(Boolean).join(" · "); })() : "";
-      return `<tr><td class="w"><div class="nm2"><b>${esc(tn)}</b><span>${esc([r.name, r.title].filter(Boolean).join(" ") || r.email)}</span></div></td>
+      const cc = lc ? (()=>{ const t = ckAgg(i.rc).tot, n = t.good+t.some+t.bad+t.change; return n ? `잘 지킴 ${pct(t.good,n)}% · 안 됨·바꾸고 싶음 ${pct(t.bad+t.change,n)}%` : ""; })() : "";
+      const nx = T && Array.isArray(T._next) && T._next.length ? `다음에 정할 것 ${T._next.length}개${T.next && str(T.next.date).trim() ? " · " + str(T.next.date).trim() : ""}` : "";
+      return `<tr><td class="w"><div class="nm2"><b>${esc(tn)}</b><span>${esc([r.name, r.title].filter(Boolean).join(" ") || r.email)}</span>${nx ? `<span class="nx">${esc(nx)}</span>` : ""}</div></td>
         <td>${i.at ? ymd(new Date(i.at)) : "-"}</td><td>${i.months ? i.months + "개월" : "-"}</td><td>${ymd(i.due)}</td>
-        <td><span class="rb ${i.key}">${esc(i.label)}</span></td>
-        <td class="w">${lc ? `<button class="ibtn" data-rcheck="${r.owner}">${ymd(new Date(lc.at))}${lc.by ? " · " + esc(lc.by) : ""}</button><span class="ckc">${esc(cc)}</span>` : `<span style="color:var(--ink3)">-</span>`}</td>
+        <td><span class="rb ${i.key}">${esc(i.label)}</span>${lastSent(r.email) ? `<span class="sent">메일 ${mdt(lastSent(r.email)).split(" ")[0]} 보냄</span>` : ""}</td>
+        <td class="w">${lc ? `<button class="ibtn" data-rcheck="${r.owner}">${i.rc.length}명 응답</button><span class="ckc">${esc(cc)}</span>` : `<span style="color:var(--ink3)">-</span>`}</td>
         <td><div class="acts2">${r.view_token ? `<button class="ibtn" data-rlink="${r.owner}">링크 복사</button>` : `<button class="ibtn" data-rmake="${r.owner}">링크 만들기</button>`}
-          ${T ? `<button class="ibtn" data-rmsg="${r.owner}">개별 문안</button>` : ""}${r.view_token ? `<button class="ibtn" data-rnew="${r.owner}" title="이전 링크는 더 이상 열리지 않아요">새 링크</button>` : ""}</div></td></tr>`; }).join("")}
-    </tbody></table></div>` : `<div class="empty">이 상태인 팀이 없어요.</div>`;
-  h += `<h2 class="sh" style="margin-top:26px">공통 안내 문안<small>여러 팀에 한 통으로 보낼 때 · 고친 내용은 이 브라우저에 저장돼요</small></h2>
-    <div class="tpls">${[["t1","1차 리마인드"],["t2","점검 안 한 팀 재안내"]].map(([k,l])=>`<section class="ibox" style="margin:0"><div class="ihead"><h2>${l}</h2><span><button class="ibtn" data-tplreset="${k}">기본 문안으로</button> <button class="ibtn dark" data-tplcopy="${k}">복사</button></span></div>
+          ${T ? `<button class="ibtn" data-rmsg="${r.owner}">개별 문안</button><button class="ibtn dark" data-rsend="${r.owner}">메일 보내기</button>` : ""}${r.view_token ? `<button class="ibtn" data-rnew="${r.owner}" title="이전 링크는 더 이상 열리지 않습니다">새 링크</button>` : ""}</div></td></tr>`; }).join("")}
+    </tbody></table></div>` : `<div class="empty">이 상태인 팀이 없습니다.</div>`;
+  h += `<h2 class="sh" style="margin-top:26px">공통 안내 문안<small>자동 발송과 ‘위 목록에게 보내기’에 쓰입니다 · {이름} {팀} {팀링크}는 팀마다 바뀝니다 · 고친 내용은 자동 저장</small></h2>
+    <div class="tpls">${[["t1","1차 리마인드"],["t2","점검 안 한 팀 재안내"]].map(([k,l])=>`<section class="ibox" style="margin:0"><div class="ihead"><h2>${l}</h2><span><button class="ibtn" data-tplreset="${k}">기본 문안으로</button> <button class="ibtn" data-tplcopy="${k}">복사</button> <button class="ibtn dark" data-tplsend="${k}" ${emails.length?"":"disabled"}>위 목록 ${emails.length}명에게 보내기</button></span></div>
       <textarea id="tpl-${k}" data-tpl="${k}" aria-label="${l} 문안">${esc(tplGet(k))}</textarea></section>`).join("")}</div>
-    <p class="inote" style="margin-top:12px">보내는 순서 예) 점검일 지남 목록 → 이메일 복사 → 포털 메일 받는 사람(숨은 참조)에 붙여 넣기 → 1차 리마인드 문안 붙여 넣기 → 1주 뒤 ‘점검일 지남’에 남은 팀만 재안내.</p>`;
-  $("#remind").innerHTML = h;
+    <p class="inote" style="margin-top:12px">첫 줄이 메일 제목이 됩니다. 메일은 조직문화팀 Gmail에서 한 사람씩 따로 보내져서 받는 사람끼리 주소가 보이지 않습니다. 메일 발송을 설치하기 전에는 [이메일 복사] → 사내 메일(숨은 참조) → 문안 붙여넣기로 보내면 됩니다.</p>`;
+  $("#remind").innerHTML = mailBox() + preBox() + h;
 }
 document.addEventListener("change", e=>{ if(e.target.id==="rsep"){ RSEP = e.target.value; } });
 document.addEventListener("input", e=>{ const k = e.target.dataset && e.target.dataset.tpl; if(k) tplSet(k, e.target.value); });
 document.addEventListener("click", async e=>{
   const c = sel => e.target.closest(sel), byId = id => rows.find(x=>x.owner===id);
   const rf = c("[data-rf]"); if(rf){ RF = rf.dataset.rf; renderRemind(); return; }
-  if(c("[data-remails]")){ const all = rows.map(r=>({r, i:remindInfo(r)})).filter(x=>RF==="all" || x.i.key===RF); copy(all.map(x=>x.r.email).filter(Boolean).join(RSEP)); toast(`이메일 ${all.length}개를 복사했어요`); return; }
-  const tc = c("[data-tplcopy]"); if(tc){ copy($("#tpl-" + tc.dataset.tplcopy).value); toast("문안을 복사했어요"); return; }
-  const tr = c("[data-tplreset]"); if(tr){ const k = tr.dataset.tplreset; tplSet(k, TPL_DEF[k]); $("#tpl-" + k).value = TPL_DEF[k]; toast("기본 문안으로 되돌렸어요"); return; }
-  const rl = c("[data-rlink]"); if(rl){ copy(teamLink(byId(rl.dataset.rlink))); toast("우리 팀 전용 링크를 복사했어요"); return; }
-  const rm = c("[data-rmsg]"); if(rm){ const t = teamMsg(byId(rm.dataset.rmsg)); if(await dlg({title:"개별 문안", text:t, ok:"복사", cancel:"닫기"})){ copy(t); toast("문안을 복사했어요"); } return; }
-  const rc = c("[data-rcheck]"); if(rc){ const r = byId(rc.dataset.rcheck), t = checkText(lastCheck(r)); if(await dlg({title:"마지막 셀프 점검", text:t, ok:"복사", cancel:"닫기"})){ copy(t); toast("복사했어요"); } return; }
+  if(c("[data-remails]")){ const all = rows.map(r=>({r, i:remindInfo(r)})).filter(x=>RF==="all" || x.i.key===RF); copy(all.map(x=>x.r.email).filter(Boolean).join(RSEP)); toast(`이메일 ${all.length}개를 복사했습니다`); return; }
+  const tc = c("[data-tplcopy]"); if(tc){ copy($("#tpl-" + tc.dataset.tplcopy).value); toast("문안을 복사했습니다"); return; }
+  const tr = c("[data-tplreset]"); if(tr){ const k = tr.dataset.tplreset; tplSet(k, TPL_DEF[k]); $("#tpl-" + k).value = TPL_DEF[k]; toast("기본 문안으로 되돌렸습니다"); return; }
+  const rl = c("[data-rlink]"); if(rl){ copy(teamLink(byId(rl.dataset.rlink))); toast("우리 팀 전용 링크를 복사했습니다"); return; }
+  const rm = c("[data-rmsg]"); if(rm){ const t = teamMsg(byId(rm.dataset.rmsg)); if(await dlg({title:"개별 문안", text:t, ok:"복사", cancel:"닫기"})){ copy(t); toast("문안을 복사했습니다"); } return; }
+  const rc = c("[data-rcheck]"); if(rc){ const r = byId(rc.dataset.rcheck), t = checkText(r); if(await dlg({title:"셀프 점검 결과", text:t, ok:"복사", cancel:"닫기"})){ copy(t); toast("복사했습니다"); } return; }
   const mk = c("[data-rmake]"), nw = c("[data-rnew]");
   if(mk || nw){ const r = byId((mk||nw).dataset.rmake || (mk||nw).dataset.rnew); if(!r) return;
-    if(nw && !await dlg({title:"새 링크로 바꾸기", text:`${r.name||r.email}님 팀의 전용 링크를 새로 만들까요?\n이전 링크는 더 이상 열리지 않아요. 새 링크를 팀장님께 다시 전달해 주세요.`, ok:"새로 만들기", danger:true})) return;
-    try { r.view_token = await rpc("gr_admin_new_token", {p_owner: r.owner}); renderRemind(); copy(teamLink(r)); toast("새 링크를 만들고 복사했어요"); }
-    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"링크를 만들지 못했어요", text:err.message, ok:"닫기", cancel:""}); }
+    if(nw && !await dlg({title:"새 링크로 바꾸기", text:`${r.name||r.email}님 팀의 전용 링크를 새로 만들까요?\n이전 링크는 더 이상 열리지 않습니다. 새 링크를 팀장님께 다시 전달해 주세요.`, ok:"새로 만들기", danger:true})) return;
+    try { r.view_token = await rpc("gr_admin_new_token", {p_owner: r.owner}); renderRemind(); copy(teamLink(r)); toast("새 링크를 만들고 복사했습니다"); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"링크를 만들지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
     return; }
 });
 
 /* ===== 답 쪼개기 · 유형 구분 (CSV와 인사이트 공통) ===== */
-// 보기 문장 안에 구분 기호(" · ")가 들어 있는 것: 쪼갤 때 하나로 지켜야 해요
+// 보기 문장 안에 구분 기호(" · ")가 들어 있는 것: 쪼갤 때 하나로 지켜야 합니다
 const DOT_OPTS = ["공지 · 업무 · 잡담 나누기"];
 // 팀 규칙 답 한 칸("A · B · 직접 쓴 말")을 [답, 유형] 목록으로
 function splitAns(v, d){
@@ -683,10 +789,10 @@ function splitAns(v, d){
     out.unshift(...parts.map(x=>[x, "선택지"])); }
   return out;
 }
-// 리더 소개 한 항목의 유형
+// 팀장 소개 한 항목의 유형
 const leadType = i => !i.src ? "직접 작성" : str(i.text).trim()!==str(i.src).trim() ? "선택지 수정" : "선택지";
-const RNR_QUICK = ["취합","조사연구비 품의","원매가 변경 품의","총무·활동비","송지가","특인금","신상품·Best상품 발주 도입률","홍보물","연차 일정 관리"];
-const SPEC_ALL = [{k:"channel",l:"대면 대화",r:"메신저·문서"},{k:"detail",l:"큰 그림 위주",r:"디테일까지"},{k:"timing",l:"완성 후 보고",r:"초안부터 자주"},{k:"speed",l:"빠른 결정",r:"신중한 결정"},{k:"meet",l:"회의 최소화",r:"자주 함께 논의"}];
+const RNR_QUICK = ["주간 보고","회의록 작성","교육·행사 안내","취합","조사연구비 품의","원매가 변경 품의","총무·활동비","송지가","특인금","신상품·Best상품 발주 도입률","홍보물","연차 일정 관리"];
+const SPEC_ALL = [{k:"detail",l:"큰 그림",r:"디테일"},{k:"speed",l:"빠른 결정",r:"신중한 결정"}];
 function saveCsv(lines, name){
   const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -699,10 +805,10 @@ const csvq = v => `"${String(v==null?"":v).replace(/"/g,'""')}"`;
 function csv(){
   const TQ = []; rows.forEach(r=>tRows(docPart(r,"team")).forEach(([g,s])=>{ const k = g + ": " + s; if(!TQ.includes(k)) TQ.push(k); }));
   const mark = t => t==="직접 작성" || t==="직접 입력" ? "[직접] " : t==="선택지 수정" ? "[수정] " : "";
-  const head = ["이름","직책","부서","이메일","리더 소개 상태","리더 소개 완료일","리더 소개 내용 기준","일하는 철학", ...LSECS.map(s=>s[1]),
+  const head = ["이름","직책","부서","이메일","나는 이렇게 일해요 상태","나는 이렇게 일해요 완료일","나는 이렇게 일해요 내용 기준","일하는 철학", ...LSECS.map(s=>s[1]),
     ...SPEC_ALL.map(x=>`성향: ${x.l}(1)↔${x.r}(5)`),
-    "우리 팀 규칙 상태","팀 이름","팀 규칙 완료일","팀 규칙 내용 기준", ...TQ, "R&R (업무 | 주기 | 마감 | 담당 → 대체자)","시차출퇴근","직접 추가한 주제","우리 팀 한 줄","최근 저장"];
-  const lines = [head.map(csvq).join(",")].concat(rows.map(r=>{
+    "우리는 이렇게 일해요 상태","팀 이름","팀 규칙 완료일","팀 규칙 내용 기준", ...TQ, "R&R (업무 | 주기 | 마감 | 담당 → 대체자)","직접 추가한 주제","우리 팀 한 줄","최근 저장"];
+  const lines = [head].concat(rows.map(r=>{
     const L = docPart(r,"leader") || {}, T = docPart(r,"team") || {}, tm = {};
     tRows(T).forEach(([g,s,v])=>{ tm[g + ": " + s] = v ? splitAns(v, T).map(([a,t])=>mark(t)+a).join(" · ") : "미정"; });
     return [r.name, r.title, r.dept, r.email,
@@ -712,45 +818,45 @@ function csv(){
       pstatus(r,"team")[0], teamName(r), fmt(subAt(r,"team")), subPart(r,"team") ? "완료본" : "작성 중",
       ...TQ.map(k=>tm[k] || ""),
       (T.rnr||[]).filter(x=>str(x.task).trim()).map(x=>`${x.task} | ${x.cycle} | ${x.due||"-"} | ${x.owner||"미정"} → ${x.sub||"미정"}`).join("\n"),
-      (T.flex||[]).filter(x=>str(x.name).trim()).map(x=>`${x.name} ${x.in}~${x.out}`).join("\n"),
       (T.topics||[]).filter(x=>str(x.title).trim()).map(x=>`${x.title}: ${x.note||"미정"}`).join("\n"),
-      T.extra || "", fmt(r.updated_at)].map(csvq).join(",");
+      T.extra || "", fmt(r.updated_at)];
   }));
-  saveCsv(lines, "그라운드룰_사람별");
+  return lines;
 }
-/* 응답별(분석용): 답 하나가 한 줄 → 피벗·COUNTIF로 바로 빈도를 낼 수 있어요 */
+/* 응답별(분석용): 답 하나가 한 줄 → 피벗·COUNTIF로 바로 빈도를 낼 수 있습니다 */
 function csvLong(){
   const head = ["이메일","이름","직책","부서","팀 이름","구분","내용 기준","항목","질문","답","답 유형","세부 설명","이유","담당","대체자","주기","마감"];
-  const out = [head.map(csvq).join(",")];
+  const out = [head];
   rows.forEach(r=>{
     const base = [r.email, r.name, r.title, r.dept, teamName(r)];
     const L = docPart(r,"leader"), T = docPart(r,"team");
     if(L && !emptyPart("leader", L)){
       const st = subPart(r,"leader") ? "완료본" : "작성 중";
       LSECS.forEach(([k,l])=>lItems(L,k).forEach(i=>{ const t = leadType(i);
-        out.push([...base, "리더 소개", st, l, l, t==="직접 작성" ? str(i.text).trim() : (str(i.kw)||str(i.src)), t, str(i.text).trim(), str(i.reason).trim(), "","","",""].map(csvq).join(",")); }));
-      SPEC_ALL.forEach(x=>{ const v = L.spectrum && L.spectrum[x.k]; if(v) out.push([...base, "리더 소개", st, "성향", `${x.l}(1) ↔ ${x.r}(5)`, v, "척도", "", "", "","","",""].map(csvq).join(",")); });
+        out.push([...base, "팀장 소개", st, l, l, t==="직접 작성" ? str(i.text).trim() : (str(i.kw)||str(i.src)), t, str(i.text).trim(), str(i.reason).trim(), "","","",""]); }));
+      SPEC_ALL.forEach(x=>{ const v = L.spectrum && L.spectrum[x.k]; if(v) out.push([...base, "팀장 소개", st, "성향", `${x.l}(1) ↔ ${x.r}(5)`, v, "척도", "", "", "","","",""]); });
     }
     if(T && !emptyPart("team", T)){
       const st = subPart(r,"team") ? "완료본" : "작성 중";
       tRows(T).forEach(([g,s,v])=>{ const parts = splitAns(v, T);
-        if(!parts.length) out.push([...base, "우리 팀 규칙", st, g, s, "미정", "미정", "", "", "","","",""].map(csvq).join(","));
-        parts.forEach(([a,t])=>out.push([...base, "우리 팀 규칙", st, g, s, a, t, "", "", "","","",""].map(csvq).join(","))); });
-      (T.rnr||[]).filter(x=>str(x.task).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "R&R", "반복 업무", x.task, RNR_QUICK.includes(x.task) ? "선택지" : "직접 입력", "", "", x.owner||"미정", x.sub||"미정", x.cycle, x.due||""].map(csvq).join(",")));
-      (T.flex||[]).filter(x=>str(x.name).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "시차출퇴근", "출퇴근 시간", `${x.in}~${x.out}`, "직접 입력", x.name, "", "","","",""].map(csvq).join(",")));
-      (T.topics||[]).filter(x=>str(x.title).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "직접 추가한 주제", x.title, x.note||"미정", "직접 입력", "", "", "","","",""].map(csvq).join(",")));
-      if(str(T.extra).trim()) out.push([...base, "우리 팀 규칙", st, "우리 팀 한 줄", "우리 팀 한 줄", T.extra, "직접 입력", "", "", "","","",""].map(csvq).join(","));
+        if(!parts.length) out.push([...base, "우리 팀 규칙", st, g, s, "미정", "미정", "", "", "","","",""]);
+        parts.forEach(([a,t])=>out.push([...base, "우리 팀 규칙", st, g, s, a, t, "", "", "","","",""])); });
+      (T.rnr||[]).filter(x=>str(x.task).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "R&R", "반복 업무", x.task, RNR_QUICK.includes(x.task) ? "선택지" : "직접 입력", "", "", x.owner||"미정", x.sub||"미정", x.cycle, x.due||""]));
+      (T.topics||[]).filter(x=>str(x.title).trim()).forEach(x=>out.push([...base, "우리 팀 규칙", st, "직접 추가한 주제", x.title, x.note||"미정", "직접 입력", "", "", "","","",""]));
+      if(str(T.extra).trim()) out.push([...base, "우리 팀 규칙", st, "우리 팀 한 줄", "우리 팀 한 줄", T.extra, "직접 입력", "", "", "","","",""]);
     }
   });
-  saveCsv(out, "그라운드룰_응답별");
+  return out;
 }
 
 /* ===== 이벤트 ===== */
 document.addEventListener("click", async e=>{
   const t = e.target;
   const tab = t.closest("[data-tab]");
-  if(tab){ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on", b===tab)); $("#tabList").hidden = tab.dataset.tab!=="list"; $("#tabStats").hidden = tab.dataset.tab!=="stats"; $("#tabGuide").hidden = tab.dataset.tab!=="guide"; $("#tabRemind").hidden = tab.dataset.tab!=="remind"; if(tab.dataset.tab==="guide") loadGuides(); if(tab.dataset.tab==="stats") loadInsGuides(); return; }
-  const cp = t.closest("[data-copy]"); if(cp){ const all = cp.dataset.copy==="all"; copy(all ? INS_MSGS.join("\n") : INS_MSGS[+cp.dataset.copy]); toast(all ? "메시지를 모두 복사했어요" : "복사했어요"); return; }
+  if(tab){ const k = tab.dataset.tab; document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on", b===tab));
+    [["list","#tabList"],["stats","#tabStats"],["guide","#tabGuide"],["remind","#tabRemind"],["members","#tabMembers"]].forEach(([n,id])=>{ $(id).hidden = k!==n; });
+    if(k==="guide") loadGuides(); if(k==="stats") loadInsGuides(); if(k==="members") renderMembers(); return; }
+  const cp = t.closest("[data-copy]"); if(cp){ const all = cp.dataset.copy==="all"; copy(all ? INS_MSGS.join("\n") : INS_MSGS[+cp.dataset.copy]); toast(all ? "메시지를 모두 복사했습니다" : "복사했습니다"); return; }
   const mo = t.closest("[data-more]"); if(mo){ openId = openId===mo.dataset.more ? null : mo.dataset.more; renderList(); return; }
   const pv = t.closest("[data-pv]");
   if(pv && !pv.disabled){ const [p,id] = pv.dataset.pv.split("|"), r = rows.find(x=>x.owner===id); if(!r) return;
@@ -762,47 +868,309 @@ document.addEventListener("click", async e=>{
     if(!await dlg({title:"비밀번호 초기화", text:`${r.name||r.email}님의 비밀번호를 임시 비밀번호로 바꿀까요?\n바꾼 뒤 임시 비밀번호를 직접 전달해 주세요.`, ok:"바꾸기"})) return;
     const pw = tempPw();
     try { const ok = await rpc("gr_admin_reset_password", {p_owner: r.owner, p_password: pw});
-      if(!ok) throw new Error("계정을 찾지 못했어요.");
-      copy(pw); await dlg({title:"임시 비밀번호", text:`${r.email} 님께 전달하고, 로그인 후 ‘계정 > 비밀번호 바꾸기’를 권해주세요. (복사해 두었어요)`, code:pw, ok:"닫기", cancel:""});
-    } catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"초기화하지 못했어요", text:err.message, ok:"닫기", cancel:""}); }
+      if(!ok) throw new Error("계정을 찾지 못했습니다.");
+      copy(pw); await dlg({title:"임시 비밀번호", text:`${r.email} 님께 전달하고, 로그인 후 ‘계정 > 비밀번호 바꾸기’를 권해주세요. (복사해 두었습니다)`, code:pw, ok:"닫기", cancel:""});
+    } catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"초기화하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
     return; }
   const dl = t.closest("[data-del]");
   if(dl){ const r = rows.find(x=>x.owner===dl.dataset.del); if(!r) return;
-    if(!await dlg({title:"계정 삭제", text:`${r.name||r.email} ${r.title||""}님의 계정과 작성 내용(리더 소개·팀 규칙)을 모두 삭제할까요?\n되돌릴 수 없어요. 같은 이메일로 다시 가입하면 처음부터 작성하게 됩니다.`, ok:"삭제", danger:true})) return;
-    try { await rpc("gr_admin_delete_user", {p_owner: r.owner}); rows = rows.filter(x=>x.owner!==r.owner); render(); toast("삭제했어요"); }
-    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"삭제하지 못했어요", text:err.message, ok:"닫기", cancel:""}); }
+    if(!await dlg({title:"계정 삭제", text:`${r.name||r.email} ${r.title||""}님의 계정과 작성 내용(팀장 소개·팀 규칙)을 모두 삭제할까요?\n되돌릴 수 없습니다. 같은 이메일로 다시 가입하면 처음부터 작성하게 됩니다.`, ok:"삭제", danger:true})) return;
+    try { await rpc("gr_admin_delete_user", {p_owner: r.owner}); rows = rows.filter(x=>x.owner!==r.owner); render(); toast("삭제했습니다"); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"삭제하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
     return; }
 });
 function tempPw(){ const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"; const a = new Uint32Array(10); crypto.getRandomValues(a); return "gr-" + [...a].map(x=>c[x%c.length]).join(""); }
-/* ===== 전사 가이드라인 ===== */
-const GKEYS = [["period","사전 과제 기간","리더 화면 첫 페이지에 보여요 · 한 줄로 적어주세요","예) 12/1(화) ~ 12/4(금)"],
-  ["all","전사 공통 원칙","‘누구의 방식인가요?’ 단계에 보여요","예) 모든 회의와 보고는 목적과 기대 결과를 먼저 밝힙니다."],
-  ["report","보고","‘보고’ 단계에 보여요","예) 보고서는 1페이지를 원칙으로 합니다."],
-  ["meeting","회의","‘회의’ 단계에 보여요","예) 회의는 최대 1시간, 아젠다를 사전에 공유합니다."],
-  ["comm","연락 · 소통","‘연락’ 단계에 보여요","예) 업무시간 외 메시지는 다음 날 답해도 됩니다."],
-  ["delegate","위임 · 결재","‘위임’ 단계에 보여요","예) 전결 규정 범위 안에서는 담당자가 결정합니다."],
-  ["feedback","피드백 · 1on1","‘더 알리기 > 피드백·1on1’에 보여요","예) 1on1은 월 1회 이상 진행합니다."]];
+/* ===== 운영 설정 (사전 과제 기간 · 문의처 · R&R 예시) ===== */
+const GKEYS = [["period","사전 과제 제출 기한","팀장 화면 첫 페이지에 표시됩니다 · 한 줄로 적어주세요","예) ~12/15(화)까지"],
+  ["contact","문의처","로그인 화면과 오류 안내에 표시됩니다 · 한 줄로 적어주세요","예) 조직문화팀 서은아 (내선 1234)"],
+  ["rnr_quick","R&R 예시 업무","‘우리는 이렇게 일해요 > R&R’에 예시로 표시됩니다 · 비워 두면 기본 예시(주간업무계획서 작성, 취합, 홍보물 만들기, 송금지연가산금 관리, 총무, 활동비 점검, 조사 연구비 품의, 업무 점검 품의)가 표시됩니다","예) 취합\n주간 보고\n송지가"]];
 let guidesLoaded = false;
+
+/* 전사 기준과 다른 보기 (팀 규칙 화면에 ‘전사 기준과 다름’으로 표시) · index.html 의 질문과 같아야 합니다 */
+const AVOID_QS = [
+  ["c_in","사무실 출근",["대면 인사","팀 메신저방에 한 줄","따로 안 함"]],
+  ["c_out","사무실 퇴근",["대면 인사","팀 메신저방에 한 줄","따로 안 함"]],
+  ["c_fin","현장 출근",["출근지만 간단히","출근지와 오늘 할 일"]],
+  ["c_fout","현장 퇴근",["퇴근한다고만 알림","오늘 한 일 간단히"]],
+  ["c_late","지각·조퇴·병가",["출근 시간 전 팀장에게 메신저","출근 시간 전 팀장에게 전화","팀 메신저방에 한 줄"]],
+  ["m_focus","집중 시간",["오전 10~12시","오후 2~4시","수요일 오후","정하지 않음"]],
+  ["l_full","연차 공유",["3일 전","1주 전","2주 전"]],
+  ["l_half","반차 공유",["당일 오전","전날까지","3일 전"]],
+  ["l_where","연차 공유 위치",["팀 플로우 방","팀 프로젝트룸","주간업무계획서","결재만 올려도 됨"]],
+  ["l_call","휴가 중 연락",["하지 않기 (급한 건 대체자에게)","정말 급할 때만 메신저","정말 급할 때만 전화"]]];
+const avoidCard = () => `<div class="gcard avcard"><label>전사 기준과 다른 보기</label><span class="gsub">체크한 보기는 ‘우리는 이렇게 일해요’ 화면에 ‘전사 기준과 다름’으로 표시되고, 고르면 작성 완료 전에 한 번 더 확인합니다</span>
+  ${AVOID_QS.map(([id,l,opts])=>`<div class="avq"><b>${l}</b><div>${opts.map((o,i)=>`<label class="avo"><input type="checkbox" data-avoid="${id}|${i}"> ${esc(o)}</label>`).join("")}</div></div>`).join("")}</div>`;
 async function loadGuides(){
   if(!$("#gform").children.length) $("#gform").innerHTML = GKEYS.map(([k,l,sub,ph])=>`<div class="gcard"><label for="g-${k}">${l}</label><span class="gsub">${sub}</span><textarea id="g-${k}" placeholder="${esc(ph)}"></textarea></div>`).join("");
   if(guidesLoaded) return;
   try { const g = await rpc("gr_guides", {}) || {}; GKEYS.forEach(([k])=>{ $("#g-"+k).value = (g[k]||[]).join("\n"); }); guidesLoaded = true; }
-  catch(e){ if(e.message==="auth"){ expired(); return; } toast("가이드라인을 불러오지 못했어요"); }
+  catch(e){ if(e.message==="auth"){ expired(); return; } toast("설정을 불러오지 못했습니다"); }
 }
 $("#btnGuideSave").addEventListener("click", async ()=>{
   const g = {}; GKEYS.forEach(([k])=>{ const v = $("#g-"+k).value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>x.slice(0,200)); if(v.length) g[k] = v; });
+
   const b = $("#btnGuideSave"); b.disabled = true; b.textContent = "저장하는 중…";
-  try { await rpc("gr_admin_set_guides", {p_guides: g}); toast("저장했어요. 리더님들이 다음에 화면을 열면 보여요."); }
-  catch(e){ if(e.message==="auth") expired(); else dlg({title:"저장하지 못했어요", text:e.message, ok:"닫기", cancel:""}); }
-  b.disabled = false; b.textContent = "가이드라인 저장";
+  try { await rpc("gr_admin_set_guides", {p_guides: g}); toast("저장했습니다. 팀장님들이 다음에 화면을 열면 표시됩니다."); }
+  catch(e){ if(e.message==="auth") expired(); else dlg({title:"저장하지 못했습니다", text:e.message, ok:"닫기", cancel:""}); }
+  b.disabled = false; b.textContent = "저장";
 });
 function copy(text){ (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(()=>{ const i=document.createElement("textarea"); i.value=text; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch(e){} i.remove(); }); }
 $("#q").addEventListener("input", renderList);
 $("#fs").addEventListener("change", renderList);
 $("#btnReload").addEventListener("click", load);
-$("#btnCsv").addEventListener("click", ()=>{ if(!rows.length){ toast("내려받을 내용이 없어요"); return; } csv(); });
-$("#btnCsvLong").addEventListener("click", ()=>{ if(!rows.length){ toast("내려받을 내용이 없어요"); return; } csvLong(); });
-$("#btnShare").addEventListener("click", ()=>{ copy($("#shareUrl").value); toast("작성 링크를 복사했어요"); });
+$("#btnXlsx").addEventListener("click", ()=>{ if(!rows.length && !MEMBERS.length){ toast("내려받을 내용이 없습니다"); return; } xlsxAll(); });
+$("#btnShare").addEventListener("click", ()=>{ copy($("#shareUrl").value); toast("작성 링크를 복사했습니다"); });
+
+/* ===== 접속자 관리 (등록된 이메일만 로그인) ===== */
+let MEMBERS = [], MEM_ERR = "", PENDING = [];
+async function loadMembers(){
+  try { MEMBERS = await rpc("gr_admin_members", {}) || []; MEM_ERR = ""; }
+  catch(e){ if(e.message==="auth") throw e; MEMBERS = [];
+    MEM_ERR = /gr_admin_members|function|schema cache/i.test(e.message) ? "접속자 명단 기능이 아직 설치되지 않았습니다. 설치 안내 1단계(members.sql)를 실행해 주세요." : e.message; }
+  if($("#tabMembers") && !$("#tabMembers").hidden) renderMembers();
+}
+const rowByEmail = e => rows.find(r=>str(r.email).toLowerCase()===e);
+function renderMembers(){
+  const q = ($("#mq").value||"").trim().toLowerCase();
+  const list = MEMBERS.filter(m=>!q || [m.name,m.team,m.email].join(" ").toLowerCase().includes(q));
+  $("#mcnt").textContent = MEMBERS.length ? `${list.length}명` : "";
+  if(MEM_ERR){ $("#mlist").innerHTML = `<div class="empty" style="border:0"><b>명단을 불러오지 못했습니다</b>${esc(MEM_ERR)}</div>`; return; }
+  if(!MEMBERS.length){ $("#mlist").innerHTML = `<div class="empty" style="border:0"><b>아직 등록된 사람이 없습니다</b>위에서 한 명씩 추가하거나 엑셀로 올려주세요.</div>`; return; }
+  $("#mlist").innerHTML = `<table class="cmp mtbl"><thead><tr><th>이름</th><th>팀</th><th>이메일</th><th>뒤 4자리</th><th>접속</th><th>권한</th><th>관리</th></tr></thead><tbody>
+    ${list.map(m=>{ const r = rowByEmail(m.email);
+      return `<tr><td>${esc(m.name)||'<span style="color:var(--ink3)">-</span>'}</td><td>${esc(m.team)}</td><td>${esc(m.email)}</td>
+        <td>${m.has_phone ? '<span class="mtag y">등록</span>' : '<span class="mtag n">없음</span>'}</td>
+        <td>${m.locked ? '<span class="mtag lk">잠김</span>' : m.joined ? '<span class="mtag y">접속함</span>' : '<span class="mtag n">아직</span>'}</td>
+        <td><select data-mrole="${esc(m.email)}" aria-label="권한"><option value="leader" ${m.role!=="admin"?"selected":""}>팀장</option><option value="admin" ${m.role==="admin"?"selected":""}>관리자</option></select></td>
+        <td><div class="acts2">${m.locked ? `<button class="ibtn" data-munlock="${esc(m.email)}">잠금 해제</button>` : ""}${r ? `<button class="ibtn" data-reset="${esc(r.owner)}">비번 초기화</button>` : ""}<button class="ibtn" data-mdel="${esc(m.email)}">빼기</button></div></td></tr>`; }).join("")}
+  </tbody></table>`;
+}
+// 엑셀·붙여넣기 한 표 → [{email,name,team,phone4,role}]
+function parseAoa(aoa){
+  const A = (aoa||[]).map(r=>(r||[]).map(c=>str(c).trim())).filter(r=>r.some(Boolean));
+  const out = [], bad = [];
+  if(!A.length) return {out, bad};
+  let ix = {name:0, team:1, email:2, phone4:3, role:4}, start = 0;
+  const h = A[0].map(x=>x.replace(/\s/g,""));
+  if(h.some(x=>/이메일|email|메일/i.test(x))){
+    const f = re => h.findIndex(x=>re.test(x));
+    ix = {name:f(/이름|성명/), team:f(/팀|부서|소속/), email:f(/이메일|email|메일/i), phone4:f(/4자리|휴대폰|전화|핸드폰/), role:f(/권한|역할/)}; start = 1;
+  }
+  for(let i=start;i<A.length;i++){
+    const r = A[i], g = k => ix[k]>=0 ? (r[ix[k]]||"") : "";
+    let email = g("email").toLowerCase(); if(!email.includes("@")) email = (r.find(x=>x.includes("@"))||"").toLowerCase();
+    const dg = g("phone4").replace(/\D/g,""), ph = dg.length>=4 ? dg.slice(-4) : dg ? dg.padStart(4,"0") : "";
+    const rl = /관리/.test(g("role")) ? "admin" : /팀장|leader/i.test(g("role")) ? "leader" : "";
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ bad.push(`${i+1}번째 줄: 이메일 확인`); continue; }
+    out.push({email, name:g("name"), team:g("team"), phone4:ph, role:rl});
+  }
+  return {out, bad};
+}
+function showPending(p){
+  PENDING = p.out;
+  $("#mPrev").innerHTML = p.out.length || p.bad.length ? `<b style="color:var(--ink)">${p.out.length}명 인식</b>${p.out.filter(x=>!x.phone4).length ? ` · 뒤 4자리 없음 ${p.out.filter(x=>!x.phone4).length}명` : ""}${p.bad.length ? ` · <span style="color:var(--bad)">건너뜀 ${p.bad.length}건 (${esc(p.bad.slice(0,3).join(", "))})</span>` : ""}` : "";
+  $("#mBulk").disabled = !p.out.length;
+  $("#mBulk").textContent = p.out.length ? `${p.out.length}명 등록` : "등록";
+}
+async function upsertMembers(list){
+  const r = await rpc("gr_admin_upsert_members", {p_rows: list});
+  await loadMembers(); renderMembers(); render();
+  const sk = (r && r.skipped) || [];
+  const msg = `새로 등록 ${r.added}명 · 정보 수정 ${r.updated}명${sk.length ? `\n\n건너뜀 ${sk.length}명\n` + sk.slice(0,20).map(x=>`• ${x.email}: ${x.reason}`).join("\n") : ""}`;
+  await dlg({title:"등록했습니다", text:msg, ok:"닫기", cancel:""});
+}
+function memberTemplate(){
+  if(!window.XLSX){ toast("엑셀 도구를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요."); return; }
+  const aoa = [["이름","팀","이메일","휴대폰 뒤 4자리","권한 (팀장/관리자)"],["홍길동","영업기획팀","hong@" + (CFG.emailDomain||"bgf.co.kr"),"0123","팀장"]];
+  const ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = [{wch:10},{wch:16},{wch:28},{wch:16},{wch:18}];
+  for(let r=1;r<=500;r++){ const a = XLSX.utils.encode_cell({r, c:3}); ws[a] = ws[a] ? {...ws[a], t:"s", z:"@"} : {t:"s", v:"", z:"@"}; }
+  ws["!ref"] = "A1:E501";
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "접속자 등록"); XLSX.writeFile(wb, "함께일하는법_접속자등록양식.xlsx");
+}
+document.addEventListener("input", e=>{
+  if(e.target.id==="mq") renderMembers();
+  if(e.target.id==="mPaste"){ const t = e.target.value; showPending(parseAoa(t.split(/\r?\n/).map(l=>l.includes("\t") ? l.split("\t") : l.split(",")))); }
+});
+document.addEventListener("change", async e=>{
+  const t = e.target;
+  if(t.id==="mFile" && t.files && t.files[0]){
+    if(!window.XLSX){ toast("엑셀 도구를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요."); return; }
+    try { const wb = XLSX.read(await t.files[0].arrayBuffer(), {type:"array"}), ws = wb.Sheets[wb.SheetNames[0]];
+      $("#mPaste").value = ""; showPending(parseAoa(XLSX.utils.sheet_to_json(ws, {header:1, raw:false, defval:""}))); toast(`${t.files[0].name}을 읽었습니다. 확인 후 등록을 눌러주세요.`); }
+    catch(err){ dlg({title:"파일을 읽지 못했습니다", text:"엑셀(.xlsx) 또는 CSV 파일인지 확인해 주세요.", ok:"닫기", cancel:""}); }
+    t.value = ""; return; }
+  if(t.dataset && t.dataset.mrole){
+    const em = t.dataset.mrole, role = t.value;
+    try { await rpc("gr_admin_set_role", {p_email: em, p_role: role}); const m = MEMBERS.find(x=>x.email===em); if(m) m.role = role; toast(role==="admin" ? "관리자 권한을 주었습니다" : "팀장 권한으로 바꾸었습니다"); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } renderMembers(); dlg({title:"바꾸지 못했습니다", text: /self/.test(err.message) ? "본인의 관리자 권한은 뺄 수 없습니다." : err.message, ok:"닫기", cancel:""}); }
+  }
+});
+document.addEventListener("click", async e=>{
+  const c = sel => e.target.closest(sel);
+  if(c("#mTpl")){ memberTemplate(); return; }
+  if(c("#mAdd")){
+    const m = {email:$("#mEmail").value.trim().toLowerCase(), name:$("#mName").value.trim(), team:$("#mTeam").value.trim(), phone4:$("#mPh").value.trim(), role:$("#mRole").value};
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.email)){ toast("이메일을 확인해 주세요"); $("#mEmail").focus(); return; }
+    if(m.phone4 && !/^[0-9]{4}$/.test(m.phone4)){ toast("뒤 4자리는 숫자 4개로 넣어주세요"); $("#mPh").focus(); return; }
+    try { await upsertMembers([m]); ["#mEmail","#mName","#mTeam","#mPh"].forEach(s=>{ $(s).value = ""; }); $("#mRole").value = "leader"; }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"추가하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
+    return; }
+  if(c("#mBulk")){ if(!PENDING.length) return;
+    try { await upsertMembers(PENDING); $("#mPaste").value = ""; showPending({out:[], bad:[]}); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"등록하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
+    return; }
+  const ul = c("[data-munlock]"); if(ul){
+    try { await rpc("gr_admin_unlock", {p_email: ul.dataset.munlock}); await loadMembers(); renderMembers(); toast("잠금을 풀었습니다"); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"풀지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
+    return; }
+  const md = c("[data-mdel]"); if(md){
+    const em = md.dataset.mdel, m = MEMBERS.find(x=>x.email===em) || {email:em};
+    if(!await dlg({title:"명단에서 빼기", text:`${m.name||em}님을 명단에서 뺄까요?\n더 이상 로그인할 수 없습니다.`, ok:"빼기", danger:true})) return;
+    const withAcc = m.joined ? await dlg({title:"작성한 내용은요?", text:"계정과 작성한 내용(나는 이렇게 일해요 · 우리는 이렇게 일해요)도 함께 지울까요?\n지우면 되돌릴 수 없습니다.", ok:"함께 지우기", cancel:"내용은 남기기", danger:true}) : false;
+    try { await rpc("gr_admin_delete_member", {p_email: em, p_account: withAcc}); if(withAcc) rows = rows.filter(r=>str(r.email).toLowerCase()!==em); await loadMembers(); render(); renderMembers(); toast("명단에서 뺐습니다"); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"빼지 못했습니다", text: /self/.test(err.message) ? "본인은 뺄 수 없습니다." : err.message, ok:"닫기", cancel:""}); }
+    return; }
+});
+
+/* ===== 메일 보내기 (Gmail 자동 발송 · 관리자 승인) ===== */
+const MKIND = {pre:"사전 과제 안내", due:"점검일 안내", re:"셀프 점검 재안내", manual:"직접 보내기"};
+const MST = {pending:"승인 대기", approved:"보내는 중", sending:"보내는 중", sent:"보냄", failed:"실패", cancelled:"보내지 않음"};
+const fillTpl = (t, o) => str(t).replace(/\{팀링크\}/g, o.tlink || "").replace(/\{링크\}/g, leaderUrl()).replace(/\{이름\}/g, o.name || "팀장").replace(/\{팀\}/g, o.team || "우리 팀");
+const splitTpl = (t, o={}) => { const a = fillTpl(t, o).split("\n"); return {subject: a[0].trim(), text: a.slice(1).join("\n").replace(/^\s+/, "")}; };
+async function loadMail(){
+  try { const r = await rpc("gr_admin_mail_get", {}) || {}; MAIL.cfg = r.cfg || {}; MAIL.pending = r.pending || []; MAIL.recent = r.recent || []; MAIL.err = "";
+    if(!str(MAIL.cfg.site_url).trim() || MAIL.cfg.site_url !== leaderUrl()) mailSave({site_url: leaderUrl()}, true); }
+  catch(e){ if(e.message==="auth"){ expired(); return; } MAIL.err = /not.?found|404|function/i.test(e.message) ? "setup" : e.message; }
+  if($("#remind")) renderRemind();
+}
+async function mailSave(patch, quiet){
+  try { MAIL.cfg = await rpc("gr_admin_mail_set", {p_cfg: patch}) || MAIL.cfg; if(!quiet) toast("저장했습니다"); }
+  catch(e){ if(e.message==="auth"){ expired(); return; } if(!quiet) toast("저장하지 못했습니다: " + e.message); }
+}
+// 받는 사람마다 문안을 채워서 '승인됨'으로 넣기 → 10분 안에 Gmail로 발송
+async function mailFlow(items, label){
+  items = items.filter(x=>x.email && x.subject && x.body);
+  if(!items.length){ dlg({title:"보낼 메일이 없습니다", text:"받는 사람 또는 문안(첫 줄 제목, 둘째 줄부터 본문)을 확인해 주세요.", ok:"닫기", cancel:""}); return; }
+  if(MAIL.err==="setup"){ dlg({title:"메일 발송이 아직 설치되지 않았습니다", text:"설치 안내의 ‘메일 자동 발송’(mail.sql, Apps Script)을 먼저 진행해 주세요.\n그 전에는 [이메일 복사]와 [개별 문안] 복사로 보내 주세요.", ok:"닫기", cancel:""}); return; }
+  const names = items.map(x=>x.name || x.email);
+  if(!await dlg({title:"메일을 보낼까요?", text:`${label} · ${items.length}명\n${names.slice(0,12).join(", ")}${names.length>12?` 외 ${names.length-12}명`:""}\n\n제목(첫 번째 사람 기준): ${items[0].subject}\n\n보내기를 누르면 10분 안에 조직문화팀 Gmail에서 한 사람씩 발송됩니다.`, ok:"보내기"})) return;
+  try { const n = await rpc("gr_admin_mail_enqueue", {p_items: items}); toast(`${n}명에게 보낼 메일을 넣었습니다. 10분 안에 발송됩니다.`); await loadMail(); }
+  catch(e){ if(e.message==="auth"){ expired(); return; } dlg({title:"넣지 못했습니다", text:e.message, ok:"닫기", cancel:""}); }
+}
+const lastSent = email => { const m = MAIL.recent.find(x=>x.email===str(email).toLowerCase() && x.status==="sent"); return m ? m.sent_at : null; };
+const mdt = iso => { const d = new Date(iso); return isNaN(d) ? "-" : `${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
+let MSEL = null;
+function mailBox(){
+  if(MAIL.err==="setup") return `<div class="mailbox off"><div class="mhd"><h2>메일 발송</h2><span class="mstate">설치 전</span></div>
+    <p class="inote" style="margin:6px 0 0">Gmail 자동 발송을 쓰려면 설치 안내의 ‘메일 자동 발송’(mail.sql 실행 → Apps Script 붙여넣기)을 진행해 주세요. 그 전에는 아래 [이메일 복사], [개별 문안] 복사로 보낼 수 있습니다.</p></div>`;
+  if(!MAIL.cfg) return `<div class="mailbox"><div class="mhd"><h2>메일 발송</h2><span class="mstate">불러오는 중…</span></div></div>`;
+  const c = MAIL.cfg, on = c.on !== false && c.on !== "false", lb = c.last_build ? mdt(c.last_build) : "";
+  const P = MAIL.pending; if(!MSEL) MSEL = new Set(P.map(x=>x.id)); P.forEach(x=>{ if(!MSEL.has(x.id) && !MSEL.has(-x.id)) MSEL.add(x.id); });
+  const sel = P.filter(x=>MSEL.has(x.id));
+  const fails = MAIL.recent.filter(x=>x.status==="failed");
+  return `<div class="mailbox">
+    <div class="mhd"><h2>메일 발송</h2>
+      <span class="mstate ${on?"on":""}">${on ? `자동 발송 켜짐${lb ? ` · 마지막 확인 ${lb}` : " · 아직 연결 전"}` : "자동 발송 꺼짐"}</span>
+      <button class="ibtn" data-mtoggle>${on ? "자동 발송 끄기" : "자동 발송 켜기"}</button><button class="ibtn" data-mreload>새로고침</button></div>
+    <p class="inote" style="margin:4px 0 12px">매일 오후 1시에 보낼 메일이 ‘승인 대기’로 올라오고 승인 요청 메일이 갑니다. 확인 후 승인하면 10분 안에 조직문화팀 Gmail로 한 사람씩 발송됩니다. (사전 과제: ${esc(c.pre_start||"")} ~ ${esc(c.pre_end||"")} 매일 미완료자 · 점검일 당일 · 점검일 1주 후 응답 3명 미만 재안내)</p>
+    <h3 class="msub">승인 대기 <b>${P.length}</b>건</h3>
+    ${P.length ? `<div class="mtable"><table class="cmp"><thead><tr><th style="width:34px"><input type="checkbox" data-mall ${sel.length===P.length?"checked":""} aria-label="모두 선택"></th><th>종류</th><th>받는 사람</th><th>제목</th><th></th></tr></thead><tbody>
+      ${P.map(x=>`<tr><td><input type="checkbox" data-msel="${x.id}" ${MSEL.has(x.id)?"checked":""} aria-label="${esc(x.name||x.email)} 선택"></td><td><span class="mk ${x.kind}">${MKIND[x.kind]||x.kind}</span></td><td>${esc(x.name||"")} <span class="em">${esc(x.email)}</span></td><td>${esc(x.subject)}</td><td><button class="ibtn" data-mview="${x.id}">내용 보기</button></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="mact"><button class="ibtn dark" data-mapprove ${sel.length?"":"disabled"}>선택 ${sel.length}건 승인하고 보내기</button><button class="ibtn" data-mcancel ${sel.length?"":"disabled"}>선택 보내지 않기</button></div>`
+      : `<p class="mnone">지금 승인할 메일이 없습니다.</p>`}
+    <details class="mrec"><summary>발송 기록 (최근 60일 · ${MAIL.recent.length}건${fails.length ? ` · <span class="bad">실패 ${fails.length}건</span>` : ""})</summary>
+      ${MAIL.recent.length ? `<div class="mtable"><table class="cmp"><thead><tr><th>시각</th><th>종류</th><th>받는 사람</th><th>제목</th><th>상태</th></tr></thead><tbody>
+      ${MAIL.recent.map(x=>`<tr><td class="nw">${mdt(x.sent_at||x.approved_at||x.created_at)}</td><td><span class="mk ${x.kind}">${MKIND[x.kind]||x.kind}</span></td><td>${esc(x.name||"")} <span class="em">${esc(x.email)}</span></td><td>${esc(x.subject)}</td><td class="nw"><span class="ms ${x.status}">${MST[x.status]||x.status}</span>${x.status==="failed" ? ` <button class="ibtn" data-mretry="${x.id}" title="${esc(x.err||"")}">다시 보내기</button>` : ""}</td></tr>`).join("")}
+      </tbody></table></div>` : `<p class="mnone">아직 보낸 메일이 없습니다.</p>`}</details>
+    <details class="mrec"><summary>메일 설정</summary>
+      <div class="mset">
+        <label>사전 과제 안내 기간<span><input type="date" id="m-pre_start" value="${esc(c.pre_start||"")}"> ~ <input type="date" id="m-pre_end" value="${esc(c.pre_end||"")}"></span></label>
+        <label>승인 요청 받을 주소<span><input id="m-notify" value="${esc(c.notify||"")}" placeholder="조직문화팀 담당자 메일 (여러 명은 쉼표로)"></span></label>
+        <label>연결 키 (Apps Script에 입력)<span><input id="m-key" value="${esc(c.key||"")}" readonly><button class="ibtn" data-mkeycopy>복사</button><button class="ibtn" data-mkeynew>새 키</button></span></label>
+        <div><button class="ibtn dark" data-msave>설정 저장</button></div>
+        <p class="inote" style="margin:0">문안은 아래 ‘사전 과제 안내’와 ‘공통 안내 문안’을 고치면 자동 저장되며, 자동 발송에도 그대로 쓰입니다. {이름} {팀} {링크}(사이트 주소) {팀링크}(우리 팀 전용 링크)는 받는 사람마다 바뀝니다.</p>
+      </div></details>
+  </div>`;
+}
+document.addEventListener("change", e=>{
+  const t = e.target;
+  if(t.dataset && t.dataset.msel){ const id = +t.dataset.msel; if(t.checked){ MSEL.add(id); MSEL.delete(-id); } else { MSEL.delete(id); MSEL.add(-id); } renderRemind(); }
+  if(t.dataset && "mall" in t.dataset){ MAIL.pending.forEach(x=>{ if(t.checked){ MSEL.add(x.id); MSEL.delete(-x.id); } else { MSEL.delete(x.id); MSEL.add(-x.id); } }); renderRemind(); }
+});
+document.addEventListener("click", async e=>{
+  const c = sel => e.target.closest(sel);
+  if(c("[data-mreload]")){ await loadMail(); toast("새로 불러왔습니다"); return; }
+  if(c("[data-mtoggle]")){ const on = !(MAIL.cfg.on !== false && MAIL.cfg.on !== "false"); await mailSave({on}); renderRemind(); return; }
+  if(c("[data-msave]")){ await mailSave({pre_start:$("#m-pre_start").value, pre_end:$("#m-pre_end").value, notify:$("#m-notify").value.trim(), site_url:leaderUrl()}); renderRemind(); return; }
+  if(c("[data-mkeycopy]")){ copy(MAIL.cfg.key||""); toast("연결 키를 복사했습니다"); return; }
+  if(c("[data-mkeynew]")){ if(!await dlg({title:"새 연결 키", text:"새 키를 만들면 Apps Script의 MAIL_KEY도 새 키로 바꿔야 발송됩니다. 만들까요?", ok:"새로 만들기", danger:true})) return; await mailSave({new_key:"1"}); renderRemind(); return; }
+  const mv = c("[data-mview]"); if(mv){ const x = MAIL.pending.find(y=>y.id===+mv.dataset.mview); if(x) dlg({title:x.subject, text:`받는 사람: ${x.name||""} <${x.email}>\n\n${x.body}`, ok:"닫기", cancel:""}); return; }
+  const ap = c("[data-mapprove]"), cn = c("[data-mcancel]");
+  if(ap || cn){ const ids = MAIL.pending.filter(x=>MSEL.has(x.id)).map(x=>x.id); if(!ids.length) return;
+    if(cn && !await dlg({title:"보내지 않을까요?", text:`선택한 ${ids.length}건은 보내지 않습니다. 같은 메일은 다시 만들어지지 않습니다.`, ok:"보내지 않기", danger:true})) return;
+    try { const n = await rpc("gr_admin_mail_decide", {p_ids: ids, p_ok: !!ap}); toast(ap ? `${n}건을 승인했습니다. 10분 안에 발송됩니다.` : `${n}건을 보내지 않기로 했습니다`); MSEL = null; await loadMail(); }
+    catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"처리하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
+    return; }
+  const rt = c("[data-mretry]"); if(rt){ try { await rpc("gr_admin_mail_retry", {p_ids:[+rt.dataset.mretry]}); toast("다시 보냅니다. 10분 안에 발송됩니다."); await loadMail(); } catch(err){ dlg({title:"처리하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); } return; }
+});
+function preTargets(){ return MEMBERS.filter(m=>m.role!=="admin").filter(m=>{ const r = rowByEmail(m.email); return !r || !subPart(r,"leader"); }); }
+function preBox(){
+  if(MEM_ERR || !MEMBERS.length) return "";
+  const t = preTargets();
+  return `<h2 class="sh">사전 과제 안내<small>‘나는 이렇게 일해요’를 아직 완료하지 않은 팀장님</small></h2>
+    <div class="prebox"><b>${t.length}명</b><span>${t.slice(0,6).map(m=>esc(m.name||m.email)).join(", ")}${t.length>6?` 외 ${t.length-6}명`:""}</span>
+      <button class="ibtn" data-precopy ${t.length?"":"disabled"}>이메일 복사</button><button class="ibtn dark" data-presend ${t.length?"":"disabled"}>안내 메일 보내기</button></div>
+    <details class="ibox" style="padding:12px 18px"><summary style="cursor:pointer;font-weight:700">안내 문안 보기 · 고치기</summary>
+      <div class="ihead" style="margin-top:10px"><span class="inote" style="margin:0">첫 줄이 제목입니다. {이름}은 받는 분 이름, {링크}는 사이트 주소로 바뀝니다.</span><button class="ibtn" data-tplreset="t0">기본 문안으로</button></div>
+      <textarea id="tpl-t0" data-tpl="t0" class="mpaste" style="min-height:220px" aria-label="사전 과제 안내 문안">${esc(tplGet("t0"))}</textarea></details>
+    <h2 class="sh" style="margin-top:8px">규칙 점검 리마인드</h2>`;
+}
+document.addEventListener("click", async e=>{
+  const c = sel => e.target.closest(sel);
+  if(c("[data-precopy]")){ copy(preTargets().map(m=>m.email).join(RSEP)); toast("이메일을 복사했습니다"); return; }
+  if(c("[data-presend]")){ const tpl = $("#tpl-t0") ? $("#tpl-t0").value : tplGet("t0");
+    await mailFlow(preTargets().map(m=>{ const p = splitTpl(tpl, {name:m.name, team:m.team}); return {kind:"pre", email:m.email, name:m.name, subject:p.subject, body:p.text}; }), "사전 과제 안내"); return; }
+  const ts = c("[data-tplsend]"); if(ts){ const k = ts.dataset.tplsend, list = rows.map(r=>({r, i:remindInfo(r)})).filter(x=>RF==="all" || x.i.key===RF).map(x=>x.r).filter(r=>r.email);
+    const tpl = $("#tpl-" + k).value;
+    await mailFlow(list.map(r=>{ const T = subPart(r,"team") || {}, p = splitTpl(tpl, {name:r.name, team:(T.info && str(T.info.name).trim()) || r.dept, tlink:teamLink(r)}); return {kind:k==="t1"?"due":"re", email:r.email, name:r.name, owner:r.owner, subject:p.subject, body:p.text}; }), k==="t1" ? "점검 안내" : "점검 안 한 팀 재안내"); return; }
+  const rs = c("[data-rsend]"); if(rs){ const r = rows.find(x=>x.owner===rs.dataset.rsend); if(!r || !r.email) return;
+    const p = splitTpl(teamMsg(r)); await mailFlow([{kind:"manual", email:r.email, name:r.name, owner:r.owner, subject:p.subject, body:p.text}], `${r.name||r.email}님께 개별 문안`); return; }
+});
+
+/* ===== 엑셀 다운로드 (한 파일 · 시트 여러 개) ===== */
+function xlsxAll(){
+  if(!window.XLSX){ toast("엑셀 도구를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요."); return; }
+  const wb = XLSX.utils.book_new(), now = new Date();
+  const wch = v => String(v==null?"":v).split("\n")[0].replace(/[^\x00-\xff]/g,"aa").length;
+  const add = (aoa, name) => { const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws["!cols"] = (aoa[0]||[]).map((_,i)=>({wch: Math.min(60, Math.max(8, ...aoa.slice(0,300).map(r=>wch(r[i]))) + 2)}));
+    XLSX.utils.book_append_sheet(wb, ws, name); };
+  const st = p => rows.map(r=>pstatus(r,p)[0]), cnt = (p, ...ks) => st(p).filter(x=>ks.includes(x)).length;
+  const lDone = cnt("leader","작성 완료","완료 후 수정 중"), tDone = cnt("team","작성 완료","완료 후 수정 중");
+  const lIng = cnt("leader","작성 중"), tIng = cnt("team","작성 중");
+  add([["항목","값"],["기준 시각", `${now.getFullYear()}.${now.getMonth()+1}.${now.getDate()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`],
+    ["등록 인원", MEMBERS.length || "-"],["접속한 인원", rows.length],
+    ["나는 이렇게 일해요 · 작성 완료", lDone],["나는 이렇게 일해요 · 작성 중", lIng],["나는 이렇게 일해요 · 작성 전 (접속 안 함 포함)", Math.max(0, (MEMBERS.length || rows.length) - lDone - lIng)],
+    ["우리는 이렇게 일해요 · 작성 완료 팀", tDone],["우리는 이렇게 일해요 · 작성 중 팀", tIng]], "현황");
+  const long = csvLong();
+  // 통계: 완료본 기준, 같은 답을 고른 수
+  const H = long[0], ix = n => H.indexOf(n), m = new Map();
+  long.slice(1).filter(r=>r[ix("내용 기준")]==="완료본" && r[ix("답 유형")]!=="미정").forEach(r=>{
+    const k = [r[ix("구분")], r[ix("항목")], r[ix("질문")], str(r[ix("답")])].join("\u0001"); m.set(k, (m.get(k)||0) + 1); });
+  const base = g => g==="팀장 소개" ? lDone : tDone;
+  const stat = [...m.entries()].map(([k,n])=>{ const [g,a,q,v] = k.split("\u0001"); return [g==="팀장 소개" ? "나는 이렇게 일해요" : "우리는 이렇게 일해요", a, q, v, n, base(g) ? Math.round(n/base(g)*100) : ""]; })
+    .sort((x,y)=>x[0].localeCompare(y[0]) || x[1].localeCompare(y[1]) || x[2].localeCompare(y[2]) || y[4]-x[4]);
+  add([["구분","항목","질문","답","고른 수","비율(%)"], ...stat], "통계");
+  add(csv(), "사람별");
+  const nxRows = []; rows.forEach(r=>{ const T = subPart(r,"team"); if(!T || !Array.isArray(T._next)) return;
+    T._next.forEach(x=>nxRows.push([str(T.info && T.info.name) || r.dept, r.name, str(x), str(T.next && T.next.date), str(T.next && T.next.owner)])); });
+  if(nxRows.length) add([["팀","팀장","다음에 정할 것","다음 회의","챙길 사람"], ...nxRows], "다음에 정할 것");
+  add(long.map(r=>r.map(x=>x==="팀장 소개" ? "나는 이렇게 일해요" : x==="우리 팀 규칙" ? "우리는 이렇게 일해요" : x)), "응답별");
+  if(MEMBERS.length) add([["이름","팀","이메일","권한","뒤 4자리","접속","나는 이렇게 일해요","우리는 이렇게 일해요"],
+    ...MEMBERS.map(m=>{ const r = rowByEmail(m.email); return [m.name, m.team, m.email, m.role==="admin" ? "관리자" : "팀장", m.has_phone ? "등록" : "없음", m.joined ? "접속함" : "아직", r ? pstatus(r,"leader")[0] : "작성 전", r ? pstatus(r,"team")[0] : "작성 전"]; })], "접속자");
+  XLSX.writeFile(wb, `함께일하는법_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}.xlsx`);
+}
 
 function start(){
   $("#loginView").hidden = true; $("#appView").hidden = false;
