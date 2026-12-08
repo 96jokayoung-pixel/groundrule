@@ -1111,6 +1111,8 @@ html.big body{zoom:1.15}
   .path .go{margin:0!important;align-self:center!important;flex:none}
 }
 .homewhy-x{margin-bottom:28px}
+.subbox .st span button{border:0;background:transparent;color:var(--accent-ink);font-weight:700;padding:0;text-decoration:underline;cursor:pointer;font:inherit}
+.tint{margin:6px 0 22px;padding:16px 20px 16px 38px;background:var(--soft);border-radius:var(--r);display:grid;gap:8px;font-size:16px;line-height:1.6}
 .whyb{color:var(--accent-ink);font-weight:700}
 .whymore{margin:4px 0 22px;max-width:760px}
 .whymore summary{cursor:pointer;color:var(--accent-ink);font-weight:600;font-size:15px;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
@@ -1249,7 +1251,7 @@ const TEAM_STEPS = [
        Q("l_where","공유 위치","휴가는 어디에 공유할까요?","many",["팀 플로우 방","팀 프로젝트룸","주간업무계획서","결재만 올려도 됨"]),
        Q("l_hand","인수인계","휴가 시 인수인계는 어떻게 할까요?","one",["1일 휴가는 별도 인수인계 없음","전날 대체자에게 인수인계 내용 메모","인수인계 프로젝트룸 개설·활용","구두로 인수인계"]),
        Q("l_call","휴가 중 연락","휴가 중 연락은 어떻게 할까요?","one",["하지 않기 (급한 건 대체자에게)","정말 급할 때만 메신저","정말 급할 때만 전화"])]},
-  {type:"decide", key:"meeting", label:"회의", min:3, sum:"정기 회의, 집중 시간", q:"회의",
+  {type:"decide", key:"meeting", label:"회의", min:5, sum:"정기 회의, 집중 시간", q:"회의",
    lead:"",
    talk:["지금 우리 팀 회의에서 가장 아깝다고 느끼는 시간은 언제인가요?"],
    qs:[Q("m_reg","정기 회의","정기 회의는 언제 할까요?","one",["월요일 오전","월요일 오후","금요일 오후","격주로","따로 안 함"]),
@@ -1260,7 +1262,7 @@ const TEAM_STEPS = [
    talk:["누가 할지 애매해서 눈치 보고 있는 업무는 무엇이 있나요?"],
    quick:["주간업무계획서 작성","취합","홍보물 만들기","송금지연가산금 관리","총무","활동비 점검","조사 연구비 품의","업무 점검 품의"],
    qs:[Q("r_sub","그 밖의 대체자","표에 없는 업무는 누가 대신하나요?","one",["쉴 때마다 본인이 지정","팀장이 지정"])]},
-  {type:"textra", label:"추가 주제", opt:true, min:10},
+  {type:"textra", label:"추가 주제", opt:true, min:5},
   {type:"finish"}
 ];
 const TEXTRA = {
@@ -1464,8 +1466,8 @@ function subBoxHtml(){
     if(m.length){
       const links = m.map(x=>`<button data-goto-step="${x.i}">${x.label}</button>`).join(", ");
       miss = `<div class="miss">${s ? "비어 있는 단계가 있어 수정 내용이 반영되지 않았습니다" : "모든 질문에 답해야 작성 완료할 수 있습니다"}. 남은 단계: ${links}</div>`;
-      if(!s) return `${lastErr?`<div class="err">${esc(lastErr)}</div>`:""}${miss}
-        <div class="subbox"><div class="st"><b>${m.length}개 단계 미작성</b><span>기본 정보와 다섯 가지 질문을 모두 채워주세요.</span></div>
+      if(!s) return `${lastErr?`<div class="err">${esc(lastErr)}</div>`:""}
+        <div class="subbox"><div class="st"><b>${m.length}개 단계가 비어 있습니다</b><span>남은 단계: ${links}</span></div>
         <button class="sbtn" disabled>작성 완료</button></div>`;
     } }
   else { const n = [...stepByKey("commute").qs, ...stepByKey("leave").qs].filter(q=>!MORE.has(q.id) && !decText(q)).length;
@@ -1716,16 +1718,17 @@ function renderHome(m){
   const dday = !P || P.left===null ? "" : P.left > 0 ? `마감까지 ${P.left}일` : P.left===0 ? "오늘 마감" : "마감일이 지났습니다";
   m.innerHTML = `
     <h1 class="q hq">2027년, 우리 팀의 기준을 먼저 세워 봅시다</h1>
-    ${allDone ? `<details class="whymore homewhy-x"><summary>이 활동의 취지 보기</summary>` : ""}
+    ${SUB.leader ? `<details class="whymore homewhy-x"><summary>이 활동의 취지 보기</summary>` : ""}
     <div class="why4 whyfull homewhy">
       <p>2027년 본격적인 팀 운영을 앞두고, 우리 팀만의 기준을 먼저 세워보려 합니다.</p>
       <p>세계 유수의 기업들이 자랑하는 멋진 조직문화나 운영 방식이 과연 우리 현장에도 그대로 정답일까요?<br><b class="whyb">거창한 외부의 성공 사례보다 중요한 것은, 지금 우리가 일하는 방식에 대해 사전에 명확히 약속하고 이를 끝까지 지키려는 모습입니다.</b></p>
       <p>조직이 새 판을 짜고 함께 달리다 보면 서로의 일하는 스타일을 파악하는 데 적지 않은 시간과 시행착오가 발생합니다. 그 시간을 줄이는 가장 빠른 방법은 직책자께서 먼저 “나는 이렇게 팀을 운영하고 일합니다”라는 기준을 투명하게 꺼내 보이는 것입니다.</p>
       <p>본 툴은 직책자님만의 운영 원칙과 보고·회의 기준을 정리하고, 이를 팀원들과 함께 논의해 우리 팀만의 공식적인 약속으로 합의할 수 있도록 돕기 위해 마련되었습니다. 2027년 출발선에 서기 전, 팀원들과 호흡을 맞추는 가장 든든한 준비의 시간으로 활용해 주시기 바랍니다.</p>
     </div>
-    ${allDone ? `</details>` : ""}
+    ${SUB.leader ? `</details>` : ""}
   ${allDone ? `<div class="homelink" id="homelink">${homeLinkHtml()}</div>` : P ? (SUB.leader ? `<div class="period ok"><b>✓ 사전 과제 제출 완료</b><span class="pdue">제출 기한 : ${esc(P.t)}</span></div>`
         : `<div class="period"><b>사전 과제 제출 기한</b><span>${esc(P.t)}</span>${dday?`<span class="dday ${P.left!==null && P.left<=3?"soon":""}">${dday}</span>`:""}</div>`) : ""}
+  ${!allDone && SUB.leader ? `<div class="homelink" id="homelink">${homeLinkHtml()}</div>` : ""}
   ${carryNote()}
   <div class="paths">
     ${(SUB.leader ? ["leader","team"] : ["leader"]).map((k,i)=>{ const f = FLOWS[k], st = partState(k);
@@ -1736,8 +1739,8 @@ function renderHome(m){
   </div>
   ${!SUB.leader ? `<p class="lock">사전 과제를 작성 완료하면 <b>2단계 ‘우리는 이렇게 일해요’</b>가 열립니다. 목표설정 워크샵 날 팀원들과 함께 진행합니다.</p>` : ""}
   <p class="helplink">처음이세요? <button data-help>이용 안내 보기</button> · <a href="manual.pdf" target="_blank" rel="noopener" style="color:var(--accent-ink);font-weight:700">작성 설명서(PDF)</a></p>
-  ${cur ? `<p class="note" style="margin-top:18px">입력한 내용은 자동 저장됩니다. 작성을 마치면 마지막 화면에서 <b>작성 완료</b>를 눌러 주세요.</p>` : ""}`;
-  if(SUB.team) loadMyToken();
+`;
+  if(SUB.leader) loadMyToken();
 }
 /* 홈 · 모두 완료 후: 우리 팀 전용 링크 + 셀프 점검 상태 */
 let HLV = null, HLV_BUSY = false;
@@ -1755,7 +1758,7 @@ function homeLinkHtml(){
     st = `<div class="hlst"><span>${C.n >= CHK_MIN ? `<b>셀프 점검 ${C.k}회차 결과 공개</b> · 응답 ${C.n}명` : `<b>셀프 점검 ${C.k}회차 진행 중</b> · 점검일 ${ymd(C.cur)} · 응답 ${C.n}명 <small>(${CHK_MIN}명부터 결과 공개)</small>`}${C.next ? ` <small>· 다음 점검일 ${ymd(C.next)}</small>` : ""}</span>
       <button class="nbtn ghost sm" data-homeres ${MYTOK?"":"disabled"}>결과 보기</button></div>`;
   } else if(C && C.next) st = `<div class="hlst muted"><span>첫 셀프 점검일 <b>${ymd(C.next)}</b> · 그날부터 팀원이 이 링크에서 익명으로 점검합니다</span></div>`;
-  return `<div class="hlh"><b>우리 팀 전용 링크</b><span>팀원에게 공유하세요. 로그인 없이 팀 규칙과 팀장 소개를 보고, 셀프 점검도 이 링크에서 합니다.</span></div>
+  return `<div class="hlh"><b>우리 팀 전용 링크</b><span>${SUB.team ? "팀원에게 공유하세요. 로그인 없이 팀 규칙과 팀장 소개를 보고, 셀프 점검도 이 링크에서 합니다." : "워크샵 전에 팀원에게 보내 주세요. 로그인 없이 팀장 소개를 미리 읽고 올 수 있습니다. 워크샵 뒤에는 같은 링크에 팀 규칙이 더해집니다."}</span></div>
     ${MYTOK ? `<div class="lrow"><input readonly value="${esc(u)}" aria-label="우리 팀 전용 링크"><button class="pbtn" data-linkcopy>링크 복사</button><button class="nbtn ghost" data-linkopen>팀원 화면으로 열기</button></div>`
       : MYTOK_ERR ? `<div class="err">${esc(MYTOK_ERR)}</div>` : `<p class="lnote">링크를 불러오는 중…</p>`}
     ${st}`;
@@ -1773,21 +1776,6 @@ function renderIntro(m){
       <p>팀장님이 먼저 <b>“나는 이렇게 일합니다.”</b>를 보여 주시면, 서로를 파악하는 시간과 시행착오가 줄어듭니다.</p>
       <p>정리한 내용은 목표설정 워크샵에서 팀원들과 논의해 <b>우리 팀의 공식 약속</b>이 됩니다.</p>
     </div>
-    <div class="flow2">
-      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="0" width="200" height="120" rx="14" fill="#F4F0F8"/>
-<circle cx="62" cy="44" r="13" fill="#652D8D"/><path d="M38 98c0-15 11-27 24-27s24 12 24 27z" fill="#652D8D"/>
-<rect x="104" y="26" width="62" height="74" rx="8" fill="#fff" stroke="#D9CFE5"/>
-<rect x="114" y="40" width="34" height="5" rx="2.5" fill="#652D8D"/><rect x="114" y="54" width="42" height="4" rx="2" fill="#D9CFE5"/><rect x="114" y="65" width="38" height="4" rx="2" fill="#D9CFE5"/><rect x="114" y="76" width="30" height="4" rx="2" fill="#D9CFE5"/>
-<circle cx="160" cy="30" r="11" fill="#A8CE37"/><path d="M155 30l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption><span><em>Step 1</em> 지금</span><b>팀장님이 편한 보고·회의·연락 방식 적기</b></figcaption></figure>
-      <div class="farr" aria-hidden="true">→</div>
-      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="0" width="200" height="120" rx="14" fill="#F4F0F8"/>
-<rect x="56" y="58" width="88" height="34" rx="10" fill="#fff" stroke="#D9CFE5"/>
-<rect x="84" y="66" width="32" height="18" rx="3" fill="#A8CE37"/>
-<circle cx="40" cy="52" r="10" fill="#652D8D"/><path d="M22 92c0-12 8-21 18-21s18 9 18 21z" fill="#652D8D"/>
-<circle cx="160" cy="52" r="10" fill="#8E6BB0"/><path d="M142 92c0-12 8-21 18-21s18 9 18 21z" fill="#8E6BB0"/>
-<circle cx="82" cy="28" r="9" fill="#B49CCB"/><path d="M66 56c0-10 7-18 16-18s16 8 16 18z" fill="#B49CCB"/>
-<circle cx="118" cy="28" r="9" fill="#8E6BB0"/><path d="M102 56c0-10 7-18 16-18s16 8 16 18z" fill="#8E6BB0"/></svg></div><figcaption><span><em>Step 2</em> 목표설정 워크샵</span><b>팀원들과 이야기 나누며 우리 팀 방식 정하기</b></figcaption></figure>
-    </div>
     ${carryNote()}
     <div class="ready">
       <p class="rq">우리 팀만의 문화를 만들 준비되셨나요?</p>
@@ -1797,16 +1785,12 @@ function renderIntro(m){
   } else {
     m.innerHTML = `<div class="eyebrow">2단계 · 우리 팀 규칙</div>
     <h1 class="q">오늘 30분, 우리 팀이 일하는 방식을 정합니다</h1>
-    <div class="why4"><p><b>진행자 한 분</b>과 <b>서기 한 분</b>을 정해 주세요. 진행은 팀장님이 아니어도 됩니다. 입력은 서기가 팀장님 PC로 합니다. 정답은 없습니다. <b>팀원 의견을 먼저 듣고, 팀장님 의견은 마지막에</b> 말씀해 주세요.</p></div>
-    <div class="flow3">
-      ${SUB.leader ? `<figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" rx="14" fill="#F4F0F8"/><circle cx="58" cy="42" r="13" fill="#652D8D"/><path d="M34 98c0-15 11-27 24-27s24 12 24 27z" fill="#652D8D"/><rect x="96" y="30" width="72" height="40" rx="10" fill="#fff" stroke="#D9CFE5"/><rect x="106" y="42" width="44" height="5" rx="2.5" fill="#652D8D"/><rect x="106" y="54" width="34" height="4" rx="2" fill="#D9CFE5"/><path d="M104 70l-8 12 18-12z" fill="#fff" stroke="#D9CFE5"/><circle cx="130" cy="96" r="7" fill="#B49CCB"/><circle cx="150" cy="96" r="7" fill="#8E6BB0"/><circle cx="170" cy="96" r="7" fill="#B49CCB"/></svg></div><figcaption><span><em>Step 1</em></span><b>팀장님 소개 듣기</b></figcaption></figure><div class="farr" aria-hidden="true">→</div>` : ""}
-      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" rx="14" fill="#F4F0F8"/><rect x="56" y="58" width="88" height="34" rx="10" fill="#fff" stroke="#D9CFE5"/><rect x="84" y="66" width="32" height="18" rx="3" fill="#A8CE37"/><circle cx="40" cy="52" r="10" fill="#652D8D"/><path d="M22 92c0-12 8-21 18-21s18 9 18 21z" fill="#652D8D"/><circle cx="160" cy="52" r="10" fill="#8E6BB0"/><path d="M142 92c0-12 8-21 18-21s18 9 18 21z" fill="#8E6BB0"/><circle cx="82" cy="28" r="9" fill="#B49CCB"/><path d="M66 56c0-10 7-18 16-18s16 8 16 18z" fill="#B49CCB"/><circle cx="118" cy="28" r="9" fill="#8E6BB0"/><path d="M102 56c0-10 7-18 16-18s16 8 16 18z" fill="#8E6BB0"/></svg></div><figcaption><span><em>Step ${SUB.leader ? 2 : 1}</em></span><b>함께 정하기</b></figcaption></figure><div class="farr" aria-hidden="true">→</div>
-      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" rx="14" fill="#F4F0F8"/><rect x="62" y="16" width="76" height="92" rx="8" fill="#fff" stroke="#D9CFE5"/><rect x="74" y="30" width="40" height="6" rx="3" fill="#652D8D"/><rect x="74" y="46" width="52" height="4" rx="2" fill="#D9CFE5"/><rect x="74" y="56" width="46" height="4" rx="2" fill="#D9CFE5"/><rect x="74" y="66" width="50" height="4" rx="2" fill="#D9CFE5"/><rect x="74" y="76" width="38" height="4" rx="2" fill="#D9CFE5"/><circle cx="136" cy="96" r="14" fill="#A8CE37"/><path d="M129 96l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption><span><em>Step ${SUB.leader ? 3 : 2}</em></span><b>결과 확인</b></figcaption></figure>
-    </div>
-    <p class="order3"><b>순서</b>${["팀 정보", ...(SUB.leader ? ["팀장 소개"] : [])].join(" · ")} <span class="o30">→ 30분</span> ${TEAM_STEPS.filter(s=>s.key).map(s=>s.label).join(" · ")} · <span>추가 주제는 시간이 남으면</span></p>
-    ${S.team.ws ? `<div class="wsrow"><button class="nbtn ghost sm" data-wsstart>남은 시간 다시 재기</button></div>` : ""}
-    <p class="why3">결론이 나지 않은 질문은 ‘다음에 정할 것’에 자동으로 모입니다. 오늘 논의하지 못한 내용은 다음 회의 때 마무리해 보아요.</p>
-    <p class="gostart">준비되셨으면 오른쪽 아래 <b>[시작하기]</b>를 눌러 주세요. 팀장 소개까지 보고 넘어가면 30분 타이머가 시작됩니다.</p>`;
+    <ul class="tint">
+      <li><b>진행자 한 분, 서기 한 분</b>을 정해 주세요. 진행은 팀장님이 아니어도 되고, 서기는 팀장님 ID로 로그인한 화면에 입력합니다.</li>
+      <li>단계마다 <b>팀원 의견을 먼저</b> 듣고, 팀장님 의견은 마지막에 말씀해 주세요.</li>
+      <li>결론이 나지 않은 질문은 비워 두면 <b>‘다음에 정할 것’</b>에 모입니다.</li>
+    </ul>
+    ${S.team.ws ? `<div class="wsrow"><button class="nbtn ghost sm" data-wsstart>남은 시간 다시 재기</button></div>` : ""}`;
   }
 }
 function renderBrief(m){
@@ -1848,7 +1832,6 @@ function renderPick(m, st){
 }
 function renderLextra(m){
   m.innerHTML = `<div class="eyebrow">추가로 공유할 내용 (선택)</div><h1 class="q">추가로 알려주고 싶은 내용이 있나요?</h1>
-    <p class="lead">부탁과 약속은 앞에서 정했습니다. 여기서는 팀원이 알아두면 좋은 내용만 고르세요.</p>
     ${["feedback","me"].map(k=>fold(k, isOpen(S.leader.open, k, S.leader.picks[k].length), PICKS[k].q, PICKS[k].lead, guide(k) + pickBody(k), "L")).join("")}`;
 }
 function renderDecide(m, st){
@@ -1865,7 +1848,7 @@ function renderRnr(m, st){
   const rows = S.team.rnr, have = new Set(rows.map(r=>r.task.trim()));
   m.innerHTML = `<div class="eyebrow">${st.label}<span class="min">· 약 ${st.min}분</span></div><h1 class="q">${st.q}</h1>
     ${talkBox(st.talk)}
-    <p class="rex"><b>예시</b>${rnrQuick().map(esc).join(", ")} 등</p>
+    <p class="rex"><b>예시</b>${rnrQuick().slice(0,3).map(esc).join(", ")} 등</p>
     <div class="sec-t"><span>우리 팀</span><span class="cnt">${rows.length}개 업무</span></div>
     <div class="rnr">
       <div class="rr h"><span>업무</span><span>주기</span><span>마감</span><span>담당</span><span>대체자</span><span></span></div>
@@ -1878,8 +1861,7 @@ function renderRnr(m, st){
         <button class="x" data-rrdel="${r.id}" aria-label="삭제">삭제</button></div>`).join("") : `<div class="empty">업무 추가를 눌러 한 줄씩 입력하세요.</div>`}
     </div>
     <button class="add" data-rradd>+ 업무 추가</button>
-    <p class="note" style="margin-top:10px">담당·대체자 칸을 누르면 참석자 이름이 나타납니다. 이름을 눌러 넣으세요.</p>
-    <p class="note" style="margin-top:16px">오늘은 업무, 담당자, 대체자까지만 정하고 주기와 마감 일정은 다음 회의 후 입력해도 됩니다.</p>
+    <p class="note" style="margin-top:10px">담당 · 대체자 칸을 누르면 나오는 이름을 눌러 넣으세요. 주기와 마감은 나중에 입력해도 됩니다.</p>
     <div class="dqs" style="margin-top:22px">${st.qs.map(qHtml).join("")}</div>`;
 }
 function renderTextra(m){
@@ -1889,7 +1871,7 @@ function renderTextra(m){
       <button class="x" data-tpdel="${t.id}" aria-label="삭제">삭제</button>
       <textarea data-tp="${t.id}|note" placeholder="정한 내용" aria-label="정한 것">${esc(t.note)}</textarea></div>`).join("") : `<div class="empty">추가한 주제 없음</div>`}</div>
     <button class="add" data-tpadd>+ 주제 추가</button>`;
-  m.innerHTML = `<div class="eyebrow">더 정할 것 · 선택<span class="min">· 약 10분</span></div>
+  m.innerHTML = `<div class="eyebrow">추가 주제 · 선택<span class="min">· 약 5분</span></div>
     <h1 class="q">추가 주제</h1>
     <p class="lead">필요한 항목만 펼쳐서 정하세요.</p>
     ${["channel","culture"].map(k=>{ const X = TEXTRA[k], n = X.qs.filter(q=>decText(q)).length;
