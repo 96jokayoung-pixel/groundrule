@@ -149,6 +149,8 @@ input{font:inherit;color:inherit}
 .rtbl td .nm2 b{display:block}.rtbl td .nm2 span{font-size:13px;color:var(--ink3)}
 .rtbl td{white-space:nowrap}.rtbl td.w{white-space:normal;min-width:170px}
 .rtbl .acts2{display:flex;gap:6px;flex-wrap:wrap}
+.rtbl tr.off td:not(:first-child):not(:last-child){opacity:.4}
+.rtbl input[type=checkbox],.mtable input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand)}
 .rb{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
 .rb.over{background:#fde8e4;color:#b23b2a}.rb.soon{background:#fff1d6;color:#9a5b00}.rb.done{background:#e6f4ec;color:#1f7a52}.rb.wait{background:#EFEBF2;color:var(--ink2)}.rb.none{background:#F4F1F7;color:var(--ink3)}
 .ckc{font-size:12.5px;color:var(--ink2);display:block;margin-top:2px}
@@ -195,7 +197,7 @@ input{font:inherit;color:inherit}
 .sc .qh{font-size:13.5px;font-weight:700;color:var(--ink2);margin:12px 0 6px}
 .sc .qh:first-of-type{margin-top:0}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(14,19,34,.45);display:grid;place-items:center;padding:16px}
-.mcard{width:100%;max-width:440px;background:var(--paper);border-radius:16px;padding:22px 22px 18px;border:1px solid var(--line)}
+.mcard{width:100%;max-width:480px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border-radius:16px;padding:22px 22px 18px;border:1px solid var(--line)}
 .mcard h2{margin:0 0 8px;font-size:19px}
 .mcard p{margin:0 0 12px;color:var(--ink2);font-size:14.5px;white-space:pre-line}
 .mcard .code{font-size:20px;font-weight:800;letter-spacing:.04em;background:#F4F1F7;border-radius:10px;padding:12px 14px;margin-bottom:12px;user-select:all;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -231,6 +233,17 @@ input{font:inherit;color:inherit}
 .mtag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
 .mtag.y{background:var(--good-soft);color:var(--good)}.mtag.n{background:#F4F1F7;color:var(--ink3)}.mtag.lk{background:var(--bad-soft);color:var(--bad)}
 .prebox{background:var(--cobalt-soft);border-radius:14px;padding:16px 18px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mq{margin:0 0 12px;font-size:14px;color:var(--ink2);background:#F6F2F9;border-radius:8px;padding:8px 12px}.mq.warn{background:#FFF5F4;color:#9F1F18}
+.mchk{display:flex;align-items:center;gap:8px;font-size:14.5px}.mchk input{width:17px;height:17px;accent-color:var(--brand)}
+.rsearch{flex:1;min-width:200px;max-width:320px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px}
+.btbl td{white-space:nowrap;vertical-align:top}.btbl td.w{white-space:normal;min-width:150px}.btbl .nm2 b{display:block}.btbl .nm2 span{font-size:13px;color:var(--ink3)}
+.btbl .bg{font-size:18px}.btbl .acts2{max-width:180px}.btbl .ckc{display:block;font-size:12.5px;color:var(--ink3)}.btbl .up{color:#4E7A0C}.btbl .dn{color:#C8342F}
+.star{border:0;background:none;font-size:22px;line-height:1;color:#B9B2C2;cursor:pointer;padding:2px}.star.on{color:#E0A100}
+.bmemo{width:100%;min-width:160px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13.5px}
+.ybar{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-size:14.5px}.ybar label{font-weight:700}.ybar select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}.ybar span{color:var(--bad);font-weight:600}
+body.pastyear [data-reset],body.pastyear [data-del],body.pastyear [data-rcheck].x{display:none}
+.ycard{margin-top:18px}.ylist{margin:6px 0 10px 18px;font-size:14.5px;line-height:1.7;color:var(--ink2)}.yact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.yact label{font-weight:600;font-size:14px}.yact input{width:90px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.ibtn.danger{background:#C8342F;color:#fff;border-color:#C8342F}
 .prebox b{font-size:17px}.prebox span{flex:1;min-width:220px;color:var(--ink2);font-size:14px}
 
 /* ===== 디자인: 처음 예시 화면 스타일 ===== */
@@ -275,6 +288,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .mset{display:grid;gap:10px;margin-top:10px}.mset label{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;font-weight:600;font-size:14px}
 .mset label span{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mset input{border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:inherit;min-width:0;flex:1}
 .mset input[type=date]{flex:0 0 auto}
+.mset .mchk{justify-content:flex-start;font-weight:500}.mset .mchk input{flex:0 0 auto;width:17px;height:17px;padding:0}
 .sent{display:block;font-size:12px;color:var(--ink3);margin-top:3px}
 @media (max-width:640px){ .mset label{grid-template-columns:1fr} }
 /* 업무 양식형 */
@@ -283,13 +297,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .kpis .kpi:first-child{background:none;color:inherit;border-color:var(--line)}
 .kpis .kpi:first-child .l,.kpis .kpi:first-child .v small{color:var(--ink3)}
 
-.avcard{grid-column:1/-1}
-.avcard .avq{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.avcard .avq b{font-size:14px;font-weight:600}
-.avcard .avq div{display:flex;flex-wrap:wrap;gap:6px 14px}
-.avcard .avo{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
 .nm2 .nx{display:block;font-size:12.5px;color:var(--bad);font-weight:600;margin-top:2px}
-@media (max-width:640px){ .avcard .avq{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -322,13 +330,15 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
       <div class="share"><b>팀장님께 보낼 링크</b><input id="shareUrl" readonly aria-label="작성 링크"><button id="btnShare">복사</button></div>
     </div>
     <div class="msg bad" id="appErr" hidden></div>
-    <div class="tabs" role="tablist"><button data-tab="list" class="on">목록</button><button data-tab="stats">인사이트 (작성 완료 기준)</button><button data-tab="remind">리마인드</button><button data-tab="guide">운영 설정</button><button data-tab="members">접속자 관리</button></div>
+    <div class="ybar" id="ybar" hidden><label for="yearSel">보는 연도</label><select id="yearSel"></select><span id="ynote"></span></div>
+    <div class="tabs" role="tablist"><button data-tab="list" class="on">목록</button><button data-tab="stats">인사이트 (작성 완료 기준)</button><button data-tab="remind">리마인드</button><button data-tab="best">우수 사례</button><button data-tab="guide">운영 설정</button><button data-tab="members">접속자 관리</button></div>
     <section id="tabList">
       <div class="bar"><input id="q" placeholder="이름·부서·팀·이메일로 찾기" aria-label="찾기">
         <select id="fs" aria-label="상태로 거르기"><option value="">모든 상태</option>
           <optgroup label="팀장 소개"><option value="leader|작성 완료">팀장 소개 · 작성 완료</option><option value="leader|완료 후 수정 중">팀장 소개 · 완료 후 수정 중</option><option value="leader|작성 중">팀장 소개 · 작성 중</option><option value="leader|작성 전">팀장 소개 · 작성 전</option></optgroup>
           <optgroup label="우리 팀 규칙"><option value="team|작성 완료">팀 규칙 · 작성 완료</option><option value="team|완료 후 수정 중">팀 규칙 · 완료 후 수정 중</option><option value="team|작성 중">팀 규칙 · 작성 중</option><option value="team|작성 전">팀 규칙 · 작성 전</option></optgroup>
         </select>
+        <select id="fdiv" aria-label="본부로 거르기" hidden><option value="">모든 본부</option></select>
         <span class="cnt" id="cnt"></span></div>
       <div id="list"></div>
     </section>
@@ -337,6 +347,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
         <div class="ibox"><h2 class="sh">한 명 추가</h2>
           <div class="mform">
             <div class="fld"><label for="mName">이름</label><input id="mName" autocomplete="off"></div>
+            <div class="fld"><label for="mDiv">본부</label><input id="mDiv" autocomplete="off" placeholder="예) 영업본부"></div>
             <div class="fld"><label for="mTeam">팀</label><input id="mTeam" autocomplete="off"></div>
             <div class="fld w2"><label for="mEmail">사내 이메일</label><input id="mEmail" type="email" autocomplete="off"></div>
             <div class="fld"><label for="mPh">휴대폰 뒤 4자리</label><input id="mPh" inputmode="numeric" maxlength="4" autocomplete="off"></div>
@@ -346,7 +357,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
           <p class="inote" style="margin:10px 0 0">이미 있는 이메일이면 채운 칸만 바뀝니다. 뒤 4자리를 다시 넣으면 잠금도 풀립니다.</p>
         </div>
         <div class="ibox"><h2 class="sh">여러 명 한 번에</h2>
-          <p class="inote" style="margin-bottom:10px">양식에 채워서 올리거나, 엑셀에서 4칸(이름 · 팀 · 이메일 · 뒤 4자리)을 복사해 붙여넣으세요.</p>
+          <p class="inote" style="margin-bottom:10px">양식에 채워서 올리거나, 엑셀에서 이름 · 팀 · 이메일 · 뒤 4자리 (· 권한 · 본부) 순서로 복사해 붙여넣으세요.</p>
           <div class="mbtns"><button class="ibtn" id="mTpl">양식 받기</button><label class="ibtn" for="mFile" style="cursor:pointer">엑셀 올리기</label><input type="file" id="mFile" accept=".xlsx,.xls,.csv" hidden></div>
           <textarea id="mPaste" class="mpaste" aria-label="붙여넣기" placeholder="이수진&#9;재무팀&#9;lee.sj@bgf.co.kr&#9;4821"></textarea>
           <div class="inote" id="mPrev" style="margin:8px 0 10px"></div>
@@ -358,10 +369,12 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
     </section>
     <section id="tabStats" hidden><div id="stats"></div></section>
     <section id="tabRemind" hidden><div id="remind"></div></section>
+    <section id="tabBest" hidden><div id="best"></div></section>
     <section id="tabGuide" hidden>
       <div class="gintro"><p><b>한 줄에 하나씩</b> 적고 저장하세요. 비워 두면 표시되지 않거나 기본값이 쓰입니다.</p>
         <button class="gsave" id="btnGuideSave">저장</button></div>
       <div class="gform" id="gform"></div>
+      <div class="ibox ycard" id="ycard"></div>
     </section>
   </main>
 </div>
@@ -450,7 +463,8 @@ async function load(){
   $("#sum").textContent = "불러오는 중…"; $("#appErr").hidden = true;
   try {
     rows = await api("/rest/v1/gr_entries?select=owner,email,name,title,dept,data,submitted,submitted_at,created_at,updated_at,view_token,checks&order=updated_at.desc", {headers: headers()}) || [];
-    await loadMembers();
+    await loadMembers(); await loadNotes(); await loadHist();
+    CUR_ROWS = rows; if(VIEW_YEAR) rows = histRows(VIEW_YEAR);
   } catch(e){
     if(e.message==="auth"){ expired(); return; }
     $("#appErr").hidden = false; $("#appErr").textContent = e.message; rows = [];
@@ -484,12 +498,12 @@ function balance(d){
 function render(){
   const n = p => rows.filter(r=>pstatus(r,p)[0]!=="작성 전").length, d = p => rows.filter(r=>pstatus(r,p)[0]==="작성 완료").length;
   $("#sum").textContent = (MEMBERS.length ? `등록 ${MEMBERS.length}명 · ` : "") + (rows.length ? `접속 ${rows.length}명 · 나는 이렇게 일해요 완료 ${d("leader")}명 (작성 중 ${n("leader") - d("leader")}명) · 우리는 이렇게 일해요 완료 ${d("team")}팀` : "아직 접속한 팀장님이 없습니다");
-  renderList(); renderInsights(); renderRemind(); if(!MAIL.cfg && !MAIL.err) loadMail();
+  renderList(); renderInsights(); renderRemind(); renderBest(); if(!MAIL.cfg && !MAIL.err) loadMail();
 }
 function psCell(r, p){
   const [st, sc] = pstatus(r,p), at = subAt(r,p);
   let extra = "";
-  if(p==="leader"){ const dd = docPart(r,"leader"); if(dd && !emptyPart("leader", dd)){ const b = balance(dd); extra = `<span class="bd ${b.ok?"ok":"low"}" title="부탁 ${b.asks}개 · 약속 ${b.prom}개">${b.ok?"약속 균형 좋음":"약속 부족"} ${b.asks}·${b.prom}</span>`; } }
+  if(p==="leader"){ const dd = docPart(r,"leader"); if(dd && !emptyPart("leader", dd)){ const b = balance(dd); extra = `<span class="bd ${b.ok?"ok":"low"}" title="부탁 ${b.asks}개 · 약속 ${b.prom}개">${b.ok?"약속 균형 좋음":"약속 부족"} · 부탁 ${b.asks}개 · 약속 ${b.prom}개</span>`; } }
   else { const tn = teamName(r); if(tn) extra = `<span class="tn">${esc(tn)}</span>`; }
   return `<div class="ps"><span class="st ${sc}">${st}</span>${extra}${at?`<span class="t">완료 ${fmt(at)}</span>`:""}</div>`;
 }
@@ -513,8 +527,10 @@ function detailHtml(r){
 }
 function renderList(){
   const q = $("#q").value.trim().toLowerCase(), fs = $("#fs").value, [fp, fst] = fs.split("|");
-  const list = rows.filter(r => (!q || [r.name,r.title,r.dept,r.email,teamName(r)].join(" ").toLowerCase().includes(q)) && (!fs || pstatus(r,fp)[0]===fst));
-  $("#cnt").textContent = (q||fs) ? `${list.length}명` : "";
+  const dsel = $("#fdiv"), dv = DIVS(); if(dsel){ const cur = dsel.value; dsel.hidden = !dv.length; dsel.innerHTML = `<option value="">모든 본부</option>` + dv.map(d=>`<option ${cur===d?"selected":""}>${esc(d)}</option>`).join(""); }
+  const fd = dsel ? dsel.value : "";
+  const list = rows.filter(r => (!q || [r.name,r.title,r.dept,r.email,teamName(r),divOf(r)].join(" ").toLowerCase().includes(q)) && (!fs || pstatus(r,fp)[0]===fst) && (!fd || divOf(r)===fd));
+  $("#cnt").textContent = (q||fs||fd) ? `${list.length}명` : "";
   if(!rows.length){
     $("#list").innerHTML = `<div class="empty"><b>아직 가입한 팀장님이 없습니다</b>위의 링크를 팀장님들께 보내주세요.<br><br>
       <span style="font-size:13.5px;color:var(--ink3)">가입한 분이 있는데도 0명으로 보인다면, setup.sql ①의 관리자 이메일이 지금 로그인한 이메일(${esc(session&&session.email)})과 같은지 확인하세요.</span></div>`;
@@ -586,7 +602,15 @@ function teamGroups(ts){
 }
 const pbars = (entries, base) => entries.map(([lb,n])=>`<div class="sb" title="${esc(lb)} · ${n}건"><span class="lb">${esc(lb)}</span><span class="n p">${pct(n,base)}%</span><span class="tr"><i style="width:${pct(n,base)}%"></i></span></div>`).join("");
 const lowN = n => `<div class="lowN">작성 완료가 ${n}건이라 아직 숫자를 보여주지 않습니다. ${MIN_N}건부터 표시됩니다.</div>`;
+let INS_DIV = "";
 function renderInsights(){
+  const ALL = rows; if(INS_DIV) rows = ALL.filter(r=>divOf(r)===INS_DIV);
+  try { renderInsights0(); } finally { rows = ALL; }
+  const dv = DIVS(), el = $("#stats"); if(!dv.length || !el) return;
+  el.insertAdjacentHTML("afterbegin", `<div class="rbar"><select id="insdiv" aria-label="본부로 보기"><option value="">전체 본부</option>${dv.map(d=>`<option ${INS_DIV===d?"selected":""}>${esc(d)}</option>`).join("")}</select><span>${INS_DIV ? esc(INS_DIV) + "만 보는 중" : "본부를 고르면 그 본부 팀장님만 셉니다"}</span></div>`);
+}
+document.addEventListener("change", e=>{ if(e.target.id==="insdiv"){ INS_DIV = e.target.value; renderInsights(); } });
+function renderInsights0(){
   const ls = rows.map(r=>subPart(r,"leader")).filter(Boolean), ts = rows.map(r=>subPart(r,"team")).filter(Boolean);
   const L = ls.length, T = ts.length, msgs = [];
   const started = p => rows.filter(r=>pstatus(r,p)[0]!=="작성 전").length;
@@ -650,7 +674,7 @@ function renderInsights(){
         ${pbars([["대체자가 정해진 업무", withSub]], tasks.length || 1)}
         <div class="own">팀당 평균 반복 업무 ${(tasks.length/Math.max(1,T)).toFixed(1)}개</div></section></div>`;
   // 셀프 점검 결과
-  h += `<h2 class="sh">셀프 점검 결과<small>팀원 각자 익명 응답 · 지금 규칙 기준 · 참여한 팀 ${ckTeams.length} / 작성 완료 ${T}팀 · 응답 ${lcs.length}건</small></h2>`;
+  h += `<h2 class="sh">셀프 점검 결과<small>팀원 각자 익명 응답 · 팀마다 이번 회차 기준 · 참여한 팀 ${ckTeams.length} / 작성 완료 ${T}팀 · 응답 ${lcs.length}건</small></h2>`;
   h += ckTeams.length < MIN_N ? `<div class="lowN">셀프 점검에 참여한 팀이 ${ckTeams.length}팀이라 아직 숫자를 보여주지 않습니다. ${MIN_N}팀부터 표시됩니다.</div>` : `<div class="stats">
       <section class="sc"><h3>잘 지켜지는 규칙</h3><div class="sub">‘잘 지키고 있어요’를 고른 응답 비율</div>${ckGood.length ? ckGood.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}건 응답"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.good,o.n)}%</span><span class="tr"><i style="width:${pct(o.good,o.n)}%"></i></span></div>`).join("") : `<div class="sub">응답이 ${MIN_N}건 이상인 규칙이 아직 없습니다.</div>`}</section>
       <section class="sc"><h3>잘 안 되거나 바꾸고 싶다는 규칙</h3><div class="sub">‘잘 안 돼요’+‘바꾸고 싶어요’를 고른 응답 비율</div>${ckBad.length ? ckBad.map(o=>`<div class="sb" title="${esc(o.s)} · ${o.n}건 응답"><span class="lb">${esc(o.s)}</span><span class="n p">${pct(o.bad+o.change,o.n)}%</span><span class="tr"><i style="width:${pct(o.bad+o.change,o.n)}%;background:#c2410c"></i></span></div>`).join("") : `<div class="sub">아직 없습니다.</div>`}</section></div>`;
@@ -679,23 +703,41 @@ const MARK_L = {good:"잘 지키고 있어요", some:"가끔 어긋나요", bad:
 const addM = (iso, n) => { const d = new Date(iso); if(isNaN(d)) return null; d.setMonth(d.getMonth() + n); return d; };
 const ymd = d => d ? `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}` : "-";
 const CHK_MIN = 3;
-const roundChecks = r => { const t0 = String(subAt(r,"team") || ""); return (Array.isArray(r.checks) ? r.checks : []).filter(c=>String(c.at) >= t0).sort((a,b)=>String(b.at).localeCompare(String(a.at))); };
+/* 반복 점검: 점검일 = 처음 작성 완료일 + k × 주기. k회차 = 그 점검일부터 다음 점검일 전까지 */
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const subFirst = r => (r.submitted && r.submitted.team && (r.submitted.team.first || r.submitted.team.at)) || "";
+const allChecks = r => (Array.isArray(r.checks) ? r.checks : []).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+function cycles(r){
+  const T = subPart(r,"team"); if(!T) return null;
+  const a = subFirst(r), months = +(T.review||3) || 3, now = r._until ? new Date(r._until).getTime() : Date.now(), dues = [];
+  let next = null;
+  for(let i=1;i<=60;i++){ const d = addM(a, months*i); if(!d) break; const d0 = day0(d); if(d0.getTime() > now){ next = d0; break; } dues.push(d0); }
+  const ck = allChecks(r);
+  const rounds = dues.map((d,i)=>{ const t0 = d.getTime(), t1 = dues[i+1] ? dues[i+1].getTime() : Infinity;
+    const list = ck.filter(c=>{ const t = new Date(c.at).getTime(); return t >= t0 && t < t1; });
+    const A = ckAgg(list), n = A.tot.good+A.tot.some+A.tot.bad+A.tot.change;
+    return {k:i+1, due:d, list, n:list.length, good: n ? Math.round(A.tot.good*100/n) : null, keep: n ? Math.round((A.tot.good+A.tot.some)*100/n) : null}; });
+  return {months, first:a, k:dues.length, cur:dues[dues.length-1]||null, next, rounds};
+}
+const roundChecks = r => { const C = cycles(r); return C && C.k ? C.rounds[C.k-1].list : []; };
 const lastCheck = r => roundChecks(r)[0] || null;
 function ckAgg(list){ const it = new Map(), tot = {good:0, some:0, bad:0, change:0};
   list.forEach(c=>(c.items||[]).forEach(x=>{ if(!it.has(x.s)) it.set(x.s, {g:x.g, s:x.s, good:0, some:0, bad:0, change:0}); const o = it.get(x.s); if(o[x.m]!==undefined){ o[x.m]++; tot[x.m]++; } }));
   return {items:[...it.values()], tot, memos:list.map(c=>str(c.memo).trim()).filter(Boolean)}; }
+/* 회차별 잘 지킴 흐름: "1회차 58% → 2회차 71%" (응답 3명 이상인 회차만) */
+function trendTxt(C){ if(!C) return ""; const ok = C.rounds.filter(x=>x.n >= CHK_MIN && x.good!=null); return ok.length >= 2 ? "잘 지킴 " + ok.map(x=>`${x.k}회차 ${x.good}%`).join(" → ") : ""; }
 function remindInfo(r){
   const T = subPart(r,"team"); if(!T) return {key:"none", label:"팀 규칙 미완료", sort:5};
-  const at = subAt(r,"team"), months = +(T.review||3), due = addM(at, months), rc = roundChecks(r), lc = rc[0] || null, now = Date.now();
-  const days = due ? Math.floor((due.getTime() - now)/864e5) : 0;
-  const base = {at, months, due, lc, rc, days, T};
-  const d0 = due ? new Date(due.getFullYear(), due.getMonth(), due.getDate()).getTime() : 0, rcd = rc.filter(c=>new Date(c.at).getTime() >= d0);
-  if(due && rcd.length >= CHK_MIN) return {...base, key:"done", label:`점검 완료 · ${rcd.length}명`, sort:3};
-  if(days < 0) return {...base, key:"over", label:`점검일 지남 · ${-days}일`, sort:0};
-  if(days <= 30) return {...base, key:"soon", label:`${days}일 남음`, sort:1};
+  const C = cycles(r), now = Date.now(), at = C.first, months = C.months, k = C.k;
+  const rc = k ? C.rounds[k-1].list : [], lc = rc[0] || null;
+  const toNext = C.next ? Math.ceil((C.next.getTime() - now)/864e5) : 999;
+  const base = {at, months, due: k ? C.cur : C.next, next: C.next, k, lc, rc, C, days: toNext, T};
+  if(k && rc.length < CHK_MIN){ const ago = Math.floor((now - C.cur.getTime())/864e5); return {...base, key:"over", label:`${k}회차 · 점검일 지남 ${ago}일`, sort:0}; }
+  if(toNext <= 30) return {...base, key:"soon", label:`${k+1}회차까지 ${toNext}일`, sort:1};
+  if(k) return {...base, key:"done", label:`${k}회차 점검 완료 · ${rc.length}명`, sort:3};
   return {...base, key:"wait", label:"대기", sort:4};
 }
-let RF = "over", RSEP = "; ";
+let RF = "over", RSEP = "; ", RX = new Set(), RQ = "";
 const RLABEL = [["over","점검일 지남"],["soon","30일 이내"],["done","점검 완료"],["wait","대기"],["none","팀 규칙 미완료"],["all","전체"]];
 const TPL_DEF = {
   t1: "[함께 일하는 법] {팀} 팀 규칙 점검 안내\n\n{이름} 팀장님, 안녕하세요.\n목표설정 워크샵에서 팀이 함께 정한 규칙을 점검할 때가 되었습니다.\n\n팀원들에게 셀프 점검을 요청해 주세요.\n1. 아래 ‘우리 팀 전용 링크’를 팀 메신저방에 다시 올려 주세요. (로그인 필요 없습니다)\n2. 팀원 각자 링크 아래쪽 [셀프 점검하기]에서 규칙마다 잘 지키고 있는지 고릅니다. 이름은 남지 않습니다.\n3. 3명 이상 참여하면 결과가 보입니다. 결과를 보고 다음 팀 회의에서 바꿀 규칙을 이야기해 주세요.\n\n우리 팀 전용 링크: {팀링크}\n\n조직문화팀 드림",
@@ -717,45 +759,61 @@ function teamMsg(r){
   return `[함께 일하는 법] ${tn} 팀 규칙 점검 안내\n\n${lead ? lead + "님" : "팀장님"}, 안녕하세요.\n${ri.at ? ymd(new Date(ri.at)) + "에 " : ""}${tn}${bat(tn)>0 ? "이" : "가"} 함께 정한 규칙을 다시 보내드립니다.\n\n${lines.join("\n\n")}\n\n아래 링크를 팀 메신저방에 올려 팀원 각자 셀프 점검(익명)에 참여하도록 안내해 주세요. 3명 이상 참여하면 결과가 보이고, 잘 지켜지지 않는 규칙은 팀 회의에서 이야기해 보고 필요하면 수정해 주세요.\n\n${link ? `우리 팀 전용 링크 (로그인 없이 보기 · 셀프 점검)\n${link}` : `규칙 다시 보기 · 고치기\n${leaderUrl()}`}\n\n조직문화팀 드림`;
 }
 function checkText(r){
-  const rc = roundChecks(r); if(!rc.length) return "아직 응답이 없습니다.";
+  const C = cycles(r); if(!C || !C.k) return "아직 점검일 전입니다.";
+  const withN = C.rounds.filter(x=>x.n), R = withN[withN.length-1];
+  if(!R) return "아직 응답이 없습니다.";
+  const hist = C.rounds.length > 1 ? "회차별: " + C.rounds.map(x=>`${x.k}회차 ${x.n}명${x.n >= CHK_MIN && x.good!=null ? ` 잘 지킴 ${x.good}%` : ""}`).join(" / ") + "\n\n" : "";
+  const rc = R.list;
+  return hist + `[${R.k}회차 · 점검일 ${ymd(R.due)}]\n` + checkText0(rc);
+}
+function checkText0(rc){
   const A = ckAgg(rc), T = A.tot, n = T.good+T.some+T.bad+T.change;
   return `셀프 점검 · 팀원 ${rc.length}명 응답 (마지막 ${ymd(new Date(rc[0].at))})\n전체: ${Object.keys(MARK_L).filter(k=>T[k]).map(k=>`${MARK_L[k]} ${pct(T[k], n)}%`).join(" · ")}\n\n`
     + A.items.map(o=>`• [${o.g}] ${o.s} → ${Object.keys(MARK_L).filter(k=>o[k]).map(k=>`${MARK_L[k]} ${o[k]}`).join(", ")}`).join("\n")
     + (A.memos.length ? `\n\n남긴 의견\n${A.memos.map(x=>"- " + x).join("\n")}` : "");
 }
 function renderRemind(){
+  if(VIEW_YEAR){ $("#remind").innerHTML = `<div class="empty"><b>${esc(VIEW_YEAR)}년 기록을 보는 중입니다</b>리마인드와 메일은 올해 기록에서만 쓸 수 있습니다. 위의 ‘보는 연도’를 올해로 바꿔 주세요.</div>`; return; }
   const all = rows.map(r=>({r, i:remindInfo(r)}));
   const cnt = k => k==="all" ? all.length : all.filter(x=>x.i.key===k).length;
-  const list = all.filter(x=>RF==="all" || x.i.key===RF).sort((a,b)=>a.i.sort - b.i.sort || ((a.i.due ? a.i.due.getTime() : 0) - (b.i.due ? b.i.due.getTime() : 0)));
-  const emails = list.map(x=>x.r.email).filter(Boolean);
-  let h = `<p class="inote">점검일 = 팀 규칙 작성 완료일 + 팀이 고른 점검 주기(1·3·6개월). 셀프 점검은 점검일부터 팀원 각자 ‘우리 팀 전용 링크’에서 로그인 없이 익명으로 남깁니다. 점검일 이후 3명 이상 응답하면 점검 완료로 봅니다. 안내 메일은 점검일 당일, 재안내는 1주 뒤 응답이 3명 미만일 때 갑니다.</p>
+  const list = all.filter(x=>(RF==="all" || x.i.key===RF) && remMatch(x)).sort((a,b)=>a.i.sort - b.i.sort || ((a.i.due ? a.i.due.getTime() : 0) - (b.i.due ? b.i.due.getTime() : 0)));
+  const picked = list.filter(x=>!RX.has(x.r.owner)), emails = picked.map(x=>x.r.email).filter(Boolean), sendable = picked.filter(x=>x.r.email && x.i.T && x.r.view_token).length;
+  let h = `<p class="inote">점검은 <b>반복</b>됩니다. 점검일 = 처음 작성 완료일 + 팀이 고른 주기 × 회차 (3개월이면 1년에 4번). 회차마다 팀원 각자 ‘우리 팀 전용 링크’에서 익명으로 남기고, 3명 이상 응답하면 그 회차 점검 완료입니다. 안내 메일은 점검일 당일, 재안내는 1주 뒤 응답이 3명 미만일 때 갑니다.</p>
     <div class="rfil" role="group" aria-label="상태로 거르기">${RLABEL.map(([k,l])=>`<button data-rf="${k}" class="${RF===k?"on":""}">${l}<b>${cnt(k)}</b></button>`).join("")}</div>
-    <div class="rbar"><span>${list.length}명</span>
+    <div class="rbar"><input type="search" class="rsearch" id="rq" value="${esc(RQ)}" placeholder="팀·팀장·본부로 찾기" aria-label="팀·팀장·본부로 찾기"><span><b>${picked.length}</b> / ${list.length}팀 선택</span>
       <select id="rsep" aria-label="이메일 구분 기호"><option value="; " ${RSEP==="; "?"selected":""}>세미콜론(;)으로 구분</option><option value=", " ${RSEP===", "?"selected":""}>쉼표(,)로 구분</option><option value="\n" ${RSEP==="\n"?"selected":""}>줄바꿈으로 구분</option></select>
-      <button class="ibtn dark" data-remails ${emails.length?"":"disabled"}>이 목록 이메일 복사 (${emails.length})</button></div>`;
-  h += list.length ? `<div class="ibox" style="overflow-x:auto;padding:6px 14px"><table class="cmp rtbl"><thead><tr><th>팀 · 팀장</th><th>작성 완료</th><th>주기</th><th>점검일</th><th>상태</th><th>셀프 점검 (팀원 응답)</th><th>관리</th></tr></thead><tbody>
+      <button class="ibtn dark" data-remails ${emails.length?"":"disabled"}>선택한 팀장님 이메일 복사 (${emails.length})</button></div>`;
+  h += list.length ? `<div class="ibox" style="overflow-x:auto;padding:6px 14px"><table class="cmp rtbl"><thead><tr><th style="width:34px"><input type="checkbox" data-rall ${list.length && !picked.length ? "" : (picked.length===list.length ? "checked" : "")} aria-label="모두 선택"></th><th>팀 · 팀장</th><th>작성 완료</th><th>주기</th><th>점검일</th><th>상태</th><th>셀프 점검 (이번 회차 · 지난 회차)</th><th>관리</th></tr></thead><tbody>
     ${list.map(({r,i})=>{ const T = i.T, tn = (T && T.info && str(T.info.name).trim()) || "-", lc = i.lc;
       const cc = lc ? (()=>{ const t = ckAgg(i.rc).tot, n = t.good+t.some+t.bad+t.change; return n ? `잘 지킴 ${pct(t.good,n)}% · 안 됨·바꾸고 싶음 ${pct(t.bad+t.change,n)}%` : ""; })() : "";
       const nx = T && Array.isArray(T._next) && T._next.length ? `다음에 정할 것 ${T._next.length}개${T.next && str(T.next.date).trim() ? " · " + str(T.next.date).trim() : ""}` : "";
-      return `<tr><td class="w"><div class="nm2"><b>${esc(tn)}</b><span>${esc([r.name, r.title].filter(Boolean).join(" ") || r.email)}</span>${nx ? `<span class="nx">${esc(nx)}</span>` : ""}</div></td>
-        <td>${i.at ? ymd(new Date(i.at)) : "-"}</td><td>${i.months ? i.months + "개월" : "-"}</td><td>${ymd(i.due)}</td>
+      return `<tr class="${RX.has(r.owner)?"off":""}"><td><input type="checkbox" data-rsel="${r.owner}" ${RX.has(r.owner)?"":"checked"} aria-label="${esc(tn)} 선택"></td><td class="w"><div class="nm2"><b>${esc(tn)}</b><span>${esc([r.name, r.title].filter(Boolean).join(" ") || r.email)}</span>${nx ? `<span class="nx">${esc(nx)}</span>` : ""}</div></td>
+        <td>${i.at ? ymd(new Date(i.at)) : "-"}</td><td>${i.months ? i.months + "개월" : "-"}</td><td>${!i.C ? "-" : i.k ? `<b>${i.k}회차</b> ${ymd(i.C.cur)}${i.next ? `<span class="sent">다음 ${ymd(i.next)}</span>` : ""}` : `첫 점검 ${ymd(i.next)}`}</td>
         <td><span class="rb ${i.key}">${esc(i.label)}</span>${lastSent(r.email) ? `<span class="sent">메일 ${mdt(lastSent(r.email)).split(" ")[0]} 보냄</span>` : ""}</td>
-        <td class="w">${lc ? `<button class="ibtn" data-rcheck="${r.owner}">${i.rc.length}명 응답</button><span class="ckc">${esc(cc)}</span>` : `<span style="color:var(--ink3)">-</span>`}</td>
+        <td class="w">${lc ? `<button class="ibtn" data-rcheck="${r.owner}">${i.rc.length}명 응답</button><span class="ckc">${esc(cc)}</span>` : `<span style="color:var(--ink3)">${i.k ? "이번 회차 응답 없음" : "-"}</span>`}${trendTxt(i.C) ? `<span class="ckc">${esc(trendTxt(i.C))}</span>` : ""}</td>
         <td><div class="acts2">${r.view_token ? `<button class="ibtn" data-rlink="${r.owner}">링크 복사</button>` : `<button class="ibtn" data-rmake="${r.owner}">링크 만들기</button>`}
           ${T ? `<button class="ibtn" data-rmsg="${r.owner}">개별 문안</button><button class="ibtn dark" data-rsend="${r.owner}">메일 보내기</button>` : ""}${r.view_token ? `<button class="ibtn" data-rnew="${r.owner}" title="이전 링크는 더 이상 열리지 않습니다">새 링크</button>` : ""}</div></td></tr>`; }).join("")}
     </tbody></table></div>` : `<div class="empty">이 상태인 팀이 없습니다.</div>`;
-  h += `<h2 class="sh" style="margin-top:26px">공통 안내 문안<small>자동 발송과 ‘위 목록에게 보내기’에 쓰입니다 · {이름} {팀} {팀링크}는 팀마다 바뀝니다 · 고친 내용은 자동 저장</small></h2>
-    <div class="tpls">${[["t1","1차 리마인드"],["t2","점검 안 한 팀 재안내"]].map(([k,l])=>`<section class="ibox" style="margin:0"><div class="ihead"><h2>${l}</h2><span><button class="ibtn" data-tplreset="${k}">기본 문안으로</button> <button class="ibtn" data-tplcopy="${k}">복사</button> <button class="ibtn dark" data-tplsend="${k}" ${emails.length?"":"disabled"}>위 목록 ${emails.length}명에게 보내기</button></span></div>
+  h += `<h2 class="sh" style="margin-top:26px">공통 안내 문안<small>자동 발송과 ‘선택한 ○명에게 보내기’에 쓰입니다 · {이름} {팀} {팀링크}는 팀마다 바뀝니다 · 고친 내용은 자동 저장</small></h2>
+    <div class="tpls">${[["t1","점검일 안내"],["t2","셀프 점검 재안내"]].map(([k,l])=>`<section class="ibox" style="margin:0"><div class="ihead"><h2>${l}</h2><span><button class="ibtn" data-tplreset="${k}">기본 문안으로</button> <button class="ibtn" data-tplcopy="${k}">복사</button> <button class="ibtn dark" data-tplsend="${k}" ${sendable?"":"disabled"}>선택한 ${sendable}명에게 보내기</button></span></div>
       <textarea id="tpl-${k}" data-tpl="${k}" aria-label="${l} 문안">${esc(tplGet(k))}</textarea></section>`).join("")}</div>
     <p class="inote" style="margin-top:12px">첫 줄이 메일 제목이 됩니다. 메일은 조직문화팀 Gmail에서 한 사람씩 따로 보내져서 받는 사람끼리 주소가 보이지 않습니다. 메일 발송을 설치하기 전에는 [이메일 복사] → 사내 메일(숨은 참조) → 문안 붙여넣기로 보내면 됩니다.</p>`;
   $("#remind").innerHTML = mailBox() + preBox() + h;
 }
-document.addEventListener("change", e=>{ if(e.target.id==="rsep"){ RSEP = e.target.value; } });
-document.addEventListener("input", e=>{ const k = e.target.dataset && e.target.dataset.tpl; if(k) tplSet(k, e.target.value); });
+function remMatch(x){ const q = RQ.trim().toLowerCase(); if(!q) return true; const T = x.i.T, tn = (T && T.info && str(T.info.name)) || "";
+  return [tn, x.r.name, x.r.dept, x.r.email, divOf(x.r)].some(v=>str(v).toLowerCase().includes(q)); }
+const remPicked = () => rows.map(r=>({r, i:remindInfo(r)})).filter(x=>(RF==="all" || x.i.key===RF) && remMatch(x) && !RX.has(x.r.owner)).map(x=>x.r);
+document.addEventListener("change", e=>{ const t = e.target;
+  if(t.id==="rsep"){ RSEP = t.value; return; }
+  if(t.dataset && t.dataset.rsel){ if(t.checked) RX.delete(t.dataset.rsel); else RX.add(t.dataset.rsel); renderRemind(); return; }
+  if(t.dataset && "rall" in t.dataset){ rows.map(r=>({r, i:remindInfo(r)})).filter(x=>(RF==="all" || x.i.key===RF) && remMatch(x)).forEach(x=>{ if(t.checked) RX.delete(x.r.owner); else RX.add(x.r.owner); }); renderRemind(); return; }
+});
+document.addEventListener("input", e=>{ const k = e.target.dataset && e.target.dataset.tpl; if(k) tplSet(k, e.target.value);
+  if(e.target.id==="rq"){ RQ = e.target.value; const pos = e.target.selectionStart; renderRemind(); const q = $("#rq"); if(q){ q.focus(); try { q.setSelectionRange(pos, pos); } catch(x){} } } });
 document.addEventListener("click", async e=>{
   const c = sel => e.target.closest(sel), byId = id => rows.find(x=>x.owner===id);
-  const rf = c("[data-rf]"); if(rf){ RF = rf.dataset.rf; renderRemind(); return; }
-  if(c("[data-remails]")){ const all = rows.map(r=>({r, i:remindInfo(r)})).filter(x=>RF==="all" || x.i.key===RF); copy(all.map(x=>x.r.email).filter(Boolean).join(RSEP)); toast(`이메일 ${all.length}개를 복사했습니다`); return; }
+  const rf = c("[data-rf]"); if(rf){ RF = rf.dataset.rf; RX = new Set(); renderRemind(); return; }
+  if(c("[data-remails]")){ const em = remPicked().map(r=>r.email).filter(Boolean); copy(em.join(RSEP)); toast(`이메일 ${em.length}개를 복사했습니다`); return; }
   const tc = c("[data-tplcopy]"); if(tc){ copy($("#tpl-" + tc.dataset.tplcopy).value); toast("문안을 복사했습니다"); return; }
   const tr = c("[data-tplreset]"); if(tr){ const k = tr.dataset.tplreset; tplSet(k, TPL_DEF[k]); $("#tpl-" + k).value = TPL_DEF[k]; toast("기본 문안으로 되돌렸습니다"); return; }
   const rl = c("[data-rlink]"); if(rl){ copy(teamLink(byId(rl.dataset.rlink))); toast("우리 팀 전용 링크를 복사했습니다"); return; }
@@ -854,8 +912,8 @@ document.addEventListener("click", async e=>{
   const t = e.target;
   const tab = t.closest("[data-tab]");
   if(tab){ const k = tab.dataset.tab; document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on", b===tab));
-    [["list","#tabList"],["stats","#tabStats"],["guide","#tabGuide"],["remind","#tabRemind"],["members","#tabMembers"]].forEach(([n,id])=>{ $(id).hidden = k!==n; });
-    if(k==="guide") loadGuides(); if(k==="stats") loadInsGuides(); if(k==="members") renderMembers(); return; }
+    [["list","#tabList"],["stats","#tabStats"],["guide","#tabGuide"],["remind","#tabRemind"],["best","#tabBest"],["members","#tabMembers"]].forEach(([n,id])=>{ $(id).hidden = k!==n; });
+    if(k==="guide") loadGuides(); if(k==="stats") loadInsGuides(); if(k==="members") renderMembers(); if(k==="best") renderBest(); return; }
   const cp = t.closest("[data-copy]"); if(cp){ const all = cp.dataset.copy==="all"; copy(all ? INS_MSGS.join("\n") : INS_MSGS[+cp.dataset.copy]); toast(all ? "메시지를 모두 복사했습니다" : "복사했습니다"); return; }
   const mo = t.closest("[data-more]"); if(mo){ openId = openId===mo.dataset.more ? null : mo.dataset.more; renderList(); return; }
   const pv = t.closest("[data-pv]");
@@ -881,25 +939,11 @@ document.addEventListener("click", async e=>{
 });
 function tempPw(){ const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"; const a = new Uint32Array(10); crypto.getRandomValues(a); return "gr-" + [...a].map(x=>c[x%c.length]).join(""); }
 /* ===== 운영 설정 (사전 과제 기간 · 문의처 · R&R 예시) ===== */
-const GKEYS = [["period","사전 과제 제출 기한","팀장 화면 첫 페이지에 표시됩니다 · 한 줄로 적어주세요","예) ~12/15(화)까지"],
+const GKEYS = [["period","사전 과제 제출 기한","팀장 화면 첫 페이지에 표시됩니다 · 한 줄로 적어주세요 · 날짜를 바꾸면 안내 메일 기간도 함께 바꿀지 묻습니다","예) ~12/15(화)까지"],
   ["contact","문의처","로그인 화면과 오류 안내에 표시됩니다 · 한 줄로 적어주세요","예) 조직문화팀 서은아 (내선 1234)"],
   ["rnr_quick","R&R 예시 업무","‘우리는 이렇게 일해요 > R&R’에 예시로 표시됩니다 · 비워 두면 기본 예시(주간업무계획서 작성, 취합, 홍보물 만들기, 송금지연가산금 관리, 총무, 활동비 점검, 조사 연구비 품의, 업무 점검 품의)가 표시됩니다","예) 취합\n주간 보고\n송지가"]];
 let guidesLoaded = false;
 
-/* 전사 기준과 다른 보기 (팀 규칙 화면에 ‘전사 기준과 다름’으로 표시) · index.html 의 질문과 같아야 합니다 */
-const AVOID_QS = [
-  ["c_in","사무실 출근",["대면 인사","팀 메신저방에 한 줄","따로 안 함"]],
-  ["c_out","사무실 퇴근",["대면 인사","팀 메신저방에 한 줄","따로 안 함"]],
-  ["c_fin","현장 출근",["출근지만 간단히","출근지와 오늘 할 일"]],
-  ["c_fout","현장 퇴근",["퇴근한다고만 알림","오늘 한 일 간단히"]],
-  ["c_late","지각·조퇴·병가",["출근 시간 전 팀장에게 메신저","출근 시간 전 팀장에게 전화","팀 메신저방에 한 줄"]],
-  ["m_focus","집중 시간",["오전 10~12시","오후 2~4시","수요일 오후","정하지 않음"]],
-  ["l_full","연차 공유",["3일 전","1주 전","2주 전"]],
-  ["l_half","반차 공유",["당일 오전","전날까지","3일 전"]],
-  ["l_where","연차 공유 위치",["팀 플로우 방","팀 프로젝트룸","주간업무계획서","결재만 올려도 됨"]],
-  ["l_call","휴가 중 연락",["하지 않기 (급한 건 대체자에게)","정말 급할 때만 메신저","정말 급할 때만 전화"]]];
-const avoidCard = () => `<div class="gcard avcard"><label>전사 기준과 다른 보기</label><span class="gsub">체크한 보기는 ‘우리는 이렇게 일해요’ 화면에 ‘전사 기준과 다름’으로 표시되고, 고르면 작성 완료 전에 한 번 더 확인합니다</span>
-  ${AVOID_QS.map(([id,l,opts])=>`<div class="avq"><b>${l}</b><div>${opts.map((o,i)=>`<label class="avo"><input type="checkbox" data-avoid="${id}|${i}"> ${esc(o)}</label>`).join("")}</div></div>`).join("")}</div>`;
 async function loadGuides(){
   if(!$("#gform").children.length) $("#gform").innerHTML = GKEYS.map(([k,l,sub,ph])=>`<div class="gcard"><label for="g-${k}">${l}</label><span class="gsub">${sub}</span><textarea id="g-${k}" placeholder="${esc(ph)}"></textarea></div>`).join("");
   if(guidesLoaded) return;
@@ -910,13 +954,21 @@ $("#btnGuideSave").addEventListener("click", async ()=>{
   const g = {}; GKEYS.forEach(([k])=>{ const v = $("#g-"+k).value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>x.slice(0,200)); if(v.length) g[k] = v; });
 
   const b = $("#btnGuideSave"); b.disabled = true; b.textContent = "저장하는 중…";
-  try { await rpc("gr_admin_set_guides", {p_guides: g}); toast("저장했습니다. 팀장님들이 다음에 화면을 열면 표시됩니다."); }
+  let ok = false;
+  try { await rpc("gr_admin_set_guides", {p_guides: g}); ok = true; toast("저장했습니다. 팀장님들이 다음에 화면을 열면 표시됩니다."); }
   catch(e){ if(e.message==="auth") expired(); else dlg({title:"저장하지 못했습니다", text:e.message, ok:"닫기", cancel:""}); }
   b.disabled = false; b.textContent = "저장";
+  // 제출 기한(화면 문구)과 사전 과제 안내 메일 기간을 맞춥니다
+  if(ok && g.period && MAIL.cfg){ const m = g.period.join(" ").match(/(\d{1,2})\s*(?:\/|월)\s*(\d{1,2})/);
+    if(m){ const pe = str(MAIL.cfg.pre_end), y = pe ? +pe.slice(0,4) : new Date().getFullYear();
+      const nd = `${y}-${String(+m[1]).padStart(2,"0")}-${String(+m[2]).padStart(2,"0")}`;
+      if(nd !== pe && await dlg({title:"안내 메일 기간도 바꿀까요?", text:`제출 기한을 ${+m[1]}/${+m[2]}로 적으셨습니다.\n사전 과제 안내 메일은 지금 ${pe || "(비어 있음)"}까지 보내도록 되어 있습니다.\n\n메일 보내는 마지막 날도 ${nd}로 바꿀까요?`, ok:"함께 바꾸기", cancel:"그대로 두기"})){
+        await mailSave({pre_end: nd}); renderRemind(); toast("안내 메일 기간도 바꿨습니다"); } } }
 });
 function copy(text){ (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(()=>{ const i=document.createElement("textarea"); i.value=text; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch(e){} i.remove(); }); }
 $("#q").addEventListener("input", renderList);
 $("#fs").addEventListener("change", renderList);
+$("#fdiv").addEventListener("change", renderList);
 $("#btnReload").addEventListener("click", load);
 $("#btnXlsx").addEventListener("click", ()=>{ if(!rows.length && !MEMBERS.length){ toast("내려받을 내용이 없습니다"); return; } xlsxAll(); });
 $("#btnShare").addEventListener("click", ()=>{ copy($("#shareUrl").value); toast("작성 링크를 복사했습니다"); });
@@ -932,13 +984,13 @@ async function loadMembers(){
 const rowByEmail = e => rows.find(r=>str(r.email).toLowerCase()===e);
 function renderMembers(){
   const q = ($("#mq").value||"").trim().toLowerCase();
-  const list = MEMBERS.filter(m=>!q || [m.name,m.team,m.email].join(" ").toLowerCase().includes(q));
+  const list = MEMBERS.filter(m=>!q || [m.name,m.team,m.email,m.division].join(" ").toLowerCase().includes(q));
   $("#mcnt").textContent = MEMBERS.length ? `${list.length}명` : "";
   if(MEM_ERR){ $("#mlist").innerHTML = `<div class="empty" style="border:0"><b>명단을 불러오지 못했습니다</b>${esc(MEM_ERR)}</div>`; return; }
   if(!MEMBERS.length){ $("#mlist").innerHTML = `<div class="empty" style="border:0"><b>아직 등록된 사람이 없습니다</b>위에서 한 명씩 추가하거나 엑셀로 올려주세요.</div>`; return; }
-  $("#mlist").innerHTML = `<table class="cmp mtbl"><thead><tr><th>이름</th><th>팀</th><th>이메일</th><th>뒤 4자리</th><th>접속</th><th>권한</th><th>관리</th></tr></thead><tbody>
+  $("#mlist").innerHTML = `<table class="cmp mtbl"><thead><tr><th>이름</th><th>본부</th><th>팀</th><th>이메일</th><th>뒤 4자리</th><th>접속</th><th>권한</th><th>관리</th></tr></thead><tbody>
     ${list.map(m=>{ const r = rowByEmail(m.email);
-      return `<tr><td>${esc(m.name)||'<span style="color:var(--ink3)">-</span>'}</td><td>${esc(m.team)}</td><td>${esc(m.email)}</td>
+      return `<tr><td>${esc(m.name)||'<span style="color:var(--ink3)">-</span>'}</td><td>${esc(m.division||"")}</td><td>${esc(m.team)}</td><td>${esc(m.email)}</td>
         <td>${m.has_phone ? '<span class="mtag y">등록</span>' : '<span class="mtag n">없음</span>'}</td>
         <td>${m.locked ? '<span class="mtag lk">잠김</span>' : m.joined ? '<span class="mtag y">접속함</span>' : '<span class="mtag n">아직</span>'}</td>
         <td><select data-mrole="${esc(m.email)}" aria-label="권한"><option value="leader" ${m.role!=="admin"?"selected":""}>팀장</option><option value="admin" ${m.role==="admin"?"selected":""}>관리자</option></select></td>
@@ -950,11 +1002,11 @@ function parseAoa(aoa){
   const A = (aoa||[]).map(r=>(r||[]).map(c=>str(c).trim())).filter(r=>r.some(Boolean));
   const out = [], bad = [];
   if(!A.length) return {out, bad};
-  let ix = {name:0, team:1, email:2, phone4:3, role:4}, start = 0;
+  let ix = {name:0, team:1, email:2, phone4:3, role:4, division:5}, start = 0;
   const h = A[0].map(x=>x.replace(/\s/g,""));
   if(h.some(x=>/이메일|email|메일/i.test(x))){
     const f = re => h.findIndex(x=>re.test(x));
-    ix = {name:f(/이름|성명/), team:f(/팀|부서|소속/), email:f(/이메일|email|메일/i), phone4:f(/4자리|휴대폰|전화|핸드폰/), role:f(/권한|역할/)}; start = 1;
+    ix = {name:f(/이름|성명/), team:f(/^팀|팀명|부서/), email:f(/이메일|email|메일/i), phone4:f(/4자리|휴대폰|전화|핸드폰/), role:f(/권한|역할/), division:f(/본부|부문|division/i)}; start = 1;
   }
   for(let i=start;i<A.length;i++){
     const r = A[i], g = k => ix[k]>=0 ? (r[ix[k]]||"") : "";
@@ -962,7 +1014,7 @@ function parseAoa(aoa){
     const dg = g("phone4").replace(/\D/g,""), ph = dg.length>=4 ? dg.slice(-4) : dg ? dg.padStart(4,"0") : "";
     const rl = /관리/.test(g("role")) ? "admin" : /팀장|leader/i.test(g("role")) ? "leader" : "";
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ bad.push(`${i+1}번째 줄: 이메일 확인`); continue; }
-    out.push({email, name:g("name"), team:g("team"), phone4:ph, role:rl});
+    out.push({email, name:g("name"), team:g("team"), division:g("division"), phone4:ph, role:rl});
   }
   return {out, bad};
 }
@@ -981,10 +1033,10 @@ async function upsertMembers(list){
 }
 function memberTemplate(){
   if(!window.XLSX){ toast("엑셀 도구를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요."); return; }
-  const aoa = [["이름","팀","이메일","휴대폰 뒤 4자리","권한 (팀장/관리자)"],["홍길동","영업기획팀","hong@" + (CFG.emailDomain||"bgf.co.kr"),"0123","팀장"]];
-  const ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = [{wch:10},{wch:16},{wch:28},{wch:16},{wch:18}];
+  const aoa = [["이름","팀","이메일","휴대폰 뒤 4자리","권한 (팀장/관리자)","본부"],["홍길동","영업기획팀","hong@" + (CFG.emailDomain||"bgf.co.kr"),"0123","팀장","영업본부"]];
+  const ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = [{wch:10},{wch:16},{wch:28},{wch:16},{wch:18},{wch:14}];
   for(let r=1;r<=500;r++){ const a = XLSX.utils.encode_cell({r, c:3}); ws[a] = ws[a] ? {...ws[a], t:"s", z:"@"} : {t:"s", v:"", z:"@"}; }
-  ws["!ref"] = "A1:E501";
+  ws["!ref"] = "A1:F501";
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "접속자 등록"); XLSX.writeFile(wb, "함께일하는법_접속자등록양식.xlsx");
 }
 document.addEventListener("input", e=>{
@@ -1009,10 +1061,10 @@ document.addEventListener("click", async e=>{
   const c = sel => e.target.closest(sel);
   if(c("#mTpl")){ memberTemplate(); return; }
   if(c("#mAdd")){
-    const m = {email:$("#mEmail").value.trim().toLowerCase(), name:$("#mName").value.trim(), team:$("#mTeam").value.trim(), phone4:$("#mPh").value.trim(), role:$("#mRole").value};
+    const m = {email:$("#mEmail").value.trim().toLowerCase(), name:$("#mName").value.trim(), team:$("#mTeam").value.trim(), division:$("#mDiv").value.trim(), phone4:$("#mPh").value.trim(), role:$("#mRole").value};
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.email)){ toast("이메일을 확인해 주세요"); $("#mEmail").focus(); return; }
     if(m.phone4 && !/^[0-9]{4}$/.test(m.phone4)){ toast("뒤 4자리는 숫자 4개로 넣어주세요"); $("#mPh").focus(); return; }
-    try { await upsertMembers([m]); ["#mEmail","#mName","#mTeam","#mPh"].forEach(s=>{ $(s).value = ""; }); $("#mRole").value = "leader"; }
+    try { await upsertMembers([m]); ["#mEmail","#mName","#mTeam","#mDiv","#mPh"].forEach(s=>{ $(s).value = ""; }); $("#mRole").value = "leader"; }
     catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"추가하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); }
     return; }
   if(c("#mBulk")){ if(!PENDING.length) return;
@@ -1048,12 +1100,18 @@ async function mailSave(patch, quiet){
   catch(e){ if(e.message==="auth"){ expired(); return; } if(!quiet) toast("저장하지 못했습니다: " + e.message); }
 }
 // 받는 사람마다 문안을 채워서 '승인됨'으로 넣기 → 10분 안에 Gmail로 발송
-async function mailFlow(items, label){
+async function mailFlow(items, label, note){
   items = items.filter(x=>x.email && x.subject && x.body);
   if(!items.length){ dlg({title:"보낼 메일이 없습니다", text:"받는 사람 또는 문안(첫 줄 제목, 둘째 줄부터 본문)을 확인해 주세요.", ok:"닫기", cancel:""}); return; }
   if(MAIL.err==="setup"){ dlg({title:"메일 발송이 아직 설치되지 않았습니다", text:"설치 안내의 ‘메일 자동 발송’(mail.sql, Apps Script)을 먼저 진행해 주세요.\n그 전에는 [이메일 복사]와 [개별 문안] 복사로 보내 주세요.", ok:"닫기", cancel:""}); return; }
   const names = items.map(x=>x.name || x.email);
-  if(!await dlg({title:"메일을 보낼까요?", text:`${label} · ${items.length}명\n${names.slice(0,12).join(", ")}${names.length>12?` 외 ${names.length-12}명`:""}\n\n제목(첫 번째 사람 기준): ${items[0].subject}\n\n보내기를 누르면 10분 안에 조직문화팀 Gmail에서 한 사람씩 발송됩니다.`, ok:"보내기"})) return;
+  const recent = items.filter(x=>{ const t = lastSent(x.email); return t && Date.now() - new Date(t).getTime() < 3*864e5; }).map(x=>x.name || x.email);
+  const pend = items.filter(x=>MAIL.pending.some(y=>y.email===str(x.email).toLowerCase())).map(x=>x.name || x.email);
+  const body = str(items[0].body); 
+  if(!await dlg({title:"메일을 보낼까요?", text:`${label} · ${items.length}명\n${names.slice(0,12).join(", ")}${names.length>12?` 외 ${names.length-12}명`:""}` + (note ? `\n${note}` : "")
+      + (recent.length ? `\n\n※ 최근 3일 안에 메일을 받은 분: ${recent.slice(0,8).join(", ")}${recent.length>8?` 외 ${recent.length-8}명`:""}` : "")
+      + (pend.length ? `\n※ 승인 대기에 이미 메일이 있는 분: ${pend.slice(0,8).join(", ")}${pend.length>8?` 외 ${pend.length-8}명`:""}` : "")
+      + `\n\n── ${items[0].name || items[0].email}님께 가는 메일 ──\n제목: ${items[0].subject}\n\n${body.length > 600 ? body.slice(0,600) + "…" : body}\n──────────\n\n보내기를 누르면 10분 안에 조직문화팀 Gmail에서 한 사람씩 발송됩니다.`, ok:"보내기"})) return;
   try { const n = await rpc("gr_admin_mail_enqueue", {p_items: items}); toast(`${n}명에게 보낼 메일을 넣었습니다. 10분 안에 발송됩니다.`); await loadMail(); }
   catch(e){ if(e.message==="auth"){ expired(); return; } dlg({title:"넣지 못했습니다", text:e.message, ok:"닫기", cancel:""}); }
 }
@@ -1068,11 +1126,14 @@ function mailBox(){
   const P = MAIL.pending; if(!MSEL) MSEL = new Set(P.map(x=>x.id)); P.forEach(x=>{ if(!MSEL.has(x.id) && !MSEL.has(-x.id)) MSEL.add(x.id); });
   const sel = P.filter(x=>MSEL.has(x.id));
   const fails = MAIL.recent.filter(x=>x.status==="failed");
+  const pauto = c.pre_auto !== false && c.pre_auto !== "false";
+  const qd = MAIL.recent.filter(x=>x.status==="approved" || x.status==="sending"), queued = qd.length, queuedPre = qd.filter(x=>x.kind==="pre").length;
   return `<div class="mailbox">
     <div class="mhd"><h2>메일 발송</h2>
       <span class="mstate ${on?"on":""}">${on ? `자동 발송 켜짐${lb ? ` · 마지막 확인 ${lb}` : " · 아직 연결 전"}` : "자동 발송 꺼짐"}</span>
       <button class="ibtn" data-mtoggle>${on ? "자동 발송 끄기" : "자동 발송 켜기"}</button><button class="ibtn" data-mreload>새로고침</button></div>
-    <p class="inote" style="margin:4px 0 12px">매일 오후 1시에 보낼 메일이 ‘승인 대기’로 올라오고 승인 요청 메일이 갑니다. 확인 후 승인하면 10분 안에 조직문화팀 Gmail로 한 사람씩 발송됩니다. (사전 과제: ${esc(c.pre_start||"")} ~ ${esc(c.pre_end||"")} 매일 미완료자 · 점검일 당일 · 점검일 1주 후 응답 3명 미만 재안내)</p>
+    <p class="inote" style="margin:4px 0 12px">매일 오후 1시에 보낼 메일을 만듭니다. ${pauto ? `<b>사전 과제 안내</b>(${esc(c.pre_start||"")} ~ ${esc(c.pre_end||"")} 매일 미완료자)는 <b>승인 없이 바로</b> 보내고, ` : `사전 과제 안내(${esc(c.pre_start||"")} ~ ${esc(c.pre_end||"")} 매일 미완료자), `}점검일 안내·재안내는 ‘승인 대기’로 올라와 승인 요청 메일이 갑니다. 승인하면 10분 안에 조직문화팀 Gmail로 한 사람씩 발송됩니다.</p>
+    ${queued ? `<p class="mq${queued > 100 ? " warn" : ""}">발송 대기 <b>${queued}</b>건${queuedPre ? ` (사전 과제 안내 ${queuedPre}건)` : ""}${queued > 100 ? ` · Gmail은 하루 약 100통까지 보낼 수 있어 나머지는 다음 날 먼저 보냅니다. 오늘 모두에게 알려야 하면 아래 사전 과제 안내의 [이메일 복사] → 사내 메일(숨은 참조)로 보내 주세요.` : ""}</p>` : ""}
     <h3 class="msub">승인 대기 <b>${P.length}</b>건</h3>
     ${P.length ? `<div class="mtable"><table class="cmp"><thead><tr><th style="width:34px"><input type="checkbox" data-mall ${sel.length===P.length?"checked":""} aria-label="모두 선택"></th><th>종류</th><th>받는 사람</th><th>제목</th><th></th></tr></thead><tbody>
       ${P.map(x=>`<tr><td><input type="checkbox" data-msel="${x.id}" ${MSEL.has(x.id)?"checked":""} aria-label="${esc(x.name||x.email)} 선택"></td><td><span class="mk ${x.kind}">${MKIND[x.kind]||x.kind}</span></td><td>${esc(x.name||"")} <span class="em">${esc(x.email)}</span></td><td>${esc(x.subject)}</td><td><button class="ibtn" data-mview="${x.id}">내용 보기</button></td></tr>`).join("")}
@@ -1086,6 +1147,7 @@ function mailBox(){
     <details class="mrec"><summary>메일 설정</summary>
       <div class="mset">
         <label>사전 과제 안내 기간<span><input type="date" id="m-pre_start" value="${esc(c.pre_start||"")}"> ~ <input type="date" id="m-pre_end" value="${esc(c.pre_end||"")}"></span></label>
+        <label>사전 과제 안내 승인<span class="mchk"><input type="checkbox" id="m-pre_auto" ${pauto?"checked":""}> 승인 없이 바로 보내기 (점검 안내는 계속 승인 후 발송)</span></label>
         <label>승인 요청 받을 주소<span><input id="m-notify" value="${esc(c.notify||"")}" placeholder="조직문화팀 담당자 메일 (여러 명은 쉼표로)"></span></label>
         <label>연결 키 (Apps Script에 입력)<span><input id="m-key" value="${esc(c.key||"")}" readonly><button class="ibtn" data-mkeycopy>복사</button><button class="ibtn" data-mkeynew>새 키</button></span></label>
         <div><button class="ibtn dark" data-msave>설정 저장</button></div>
@@ -1102,7 +1164,7 @@ document.addEventListener("click", async e=>{
   const c = sel => e.target.closest(sel);
   if(c("[data-mreload]")){ await loadMail(); toast("새로 불러왔습니다"); return; }
   if(c("[data-mtoggle]")){ const on = !(MAIL.cfg.on !== false && MAIL.cfg.on !== "false"); await mailSave({on}); renderRemind(); return; }
-  if(c("[data-msave]")){ await mailSave({pre_start:$("#m-pre_start").value, pre_end:$("#m-pre_end").value, notify:$("#m-notify").value.trim(), site_url:leaderUrl()}); renderRemind(); return; }
+  if(c("[data-msave]")){ await mailSave({pre_start:$("#m-pre_start").value, pre_end:$("#m-pre_end").value, pre_auto:$("#m-pre_auto").checked, notify:$("#m-notify").value.trim(), site_url:leaderUrl()}); renderRemind(); return; }
   if(c("[data-mkeycopy]")){ copy(MAIL.cfg.key||""); toast("연결 키를 복사했습니다"); return; }
   if(c("[data-mkeynew]")){ if(!await dlg({title:"새 연결 키", text:"새 키를 만들면 Apps Script의 MAIL_KEY도 새 키로 바꿔야 발송됩니다. 만들까요?", ok:"새로 만들기", danger:true})) return; await mailSave({new_key:"1"}); renderRemind(); return; }
   const mv = c("[data-mview]"); if(mv){ const x = MAIL.pending.find(y=>y.id===+mv.dataset.mview); if(x) dlg({title:x.subject, text:`받는 사람: ${x.name||""} <${x.email}>\n\n${x.body}`, ok:"닫기", cancel:""}); return; }
@@ -1114,29 +1176,147 @@ document.addEventListener("click", async e=>{
     return; }
   const rt = c("[data-mretry]"); if(rt){ try { await rpc("gr_admin_mail_retry", {p_ids:[+rt.dataset.mretry]}); toast("다시 보냅니다. 10분 안에 발송됩니다."); await loadMail(); } catch(err){ dlg({title:"처리하지 못했습니다", text:err.message, ok:"닫기", cancel:""}); } return; }
 });
+const ymdKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function preTargets(){ return MEMBERS.filter(m=>m.role!=="admin").filter(m=>{ const r = rowByEmail(m.email); return !r || !subPart(r,"leader"); }); }
 function preBox(){
   if(MEM_ERR || !MEMBERS.length) return "";
-  const t = preTargets();
-  return `<h2 class="sh">사전 과제 안내<small>‘나는 이렇게 일해요’를 아직 완료하지 않은 팀장님</small></h2>
-    <div class="prebox"><b>${t.length}명</b><span>${t.slice(0,6).map(m=>esc(m.name||m.email)).join(", ")}${t.length>6?` 외 ${t.length-6}명`:""}</span>
-      <button class="ibtn" data-precopy ${t.length?"":"disabled"}>이메일 복사</button><button class="ibtn dark" data-presend ${t.length?"":"disabled"}>안내 메일 보내기</button></div>
+  const t = preTargets(), pe = MAIL.cfg && str(MAIL.cfg.pre_end).trim();
+  const ended = pe && ymdKey(new Date()) > pe;
+  const inner = `<div class="prebox"><b>${t.length}명</b><span>${t.slice(0,6).map(m=>esc(m.name||m.email)).join(", ")}${t.length>6?` 외 ${t.length-6}명`:""}</span>
+      <button class="ibtn" data-precopy ${t.length?"":"disabled"}>이메일 복사</button><button class="ibtn dark" data-presend ${t.length?"":"disabled"}>안내 메일 보내기</button>
+      ${t.length > 100 ? `<p class="mq warn" style="flex-basis:100%;margin:2px 0 0">Gmail은 하루 약 100통까지 보낼 수 있어 ${t.length}명은 2~3일에 나눠 나갑니다. 오늘 모두에게 알려야 하면 [이메일 복사] → 사내 메일(숨은 참조)로 보내 주세요.</p>` : ""}</div>
     <details class="ibox" style="padding:12px 18px"><summary style="cursor:pointer;font-weight:700">안내 문안 보기 · 고치기</summary>
       <div class="ihead" style="margin-top:10px"><span class="inote" style="margin:0">첫 줄이 제목입니다. {이름}은 받는 분 이름, {링크}는 사이트 주소로 바뀝니다.</span><button class="ibtn" data-tplreset="t0">기본 문안으로</button></div>
-      <textarea id="tpl-t0" data-tpl="t0" class="mpaste" style="min-height:220px" aria-label="사전 과제 안내 문안">${esc(tplGet("t0"))}</textarea></details>
-    <h2 class="sh" style="margin-top:8px">규칙 점검 리마인드</h2>`;
+      <textarea id="tpl-t0" data-tpl="t0" class="mpaste" style="min-height:220px" aria-label="사전 과제 안내 문안">${esc(tplGet("t0"))}</textarea></details>`;
+  const head = `<h2 class="sh" style="margin-top:8px">규칙 점검 리마인드</h2>`;
+  if(ended) return `<details class="ibox preend" style="padding:12px 18px;margin-bottom:22px"><summary style="cursor:pointer;font-weight:700">사전 과제 안내 <span style="font-weight:500;color:var(--ink3);font-size:14px">· 안내 기간 끝남 (~${esc(pe)}) · 미완료 ${t.length}명</span></summary><div style="margin-top:12px">${inner}</div></details>` + head;
+  return `<h2 class="sh">사전 과제 안내<small>‘나는 이렇게 일해요’를 아직 완료하지 않은 팀장님</small></h2>${inner}` + head;
 }
 document.addEventListener("click", async e=>{
   const c = sel => e.target.closest(sel);
   if(c("[data-precopy]")){ copy(preTargets().map(m=>m.email).join(RSEP)); toast("이메일을 복사했습니다"); return; }
   if(c("[data-presend]")){ const tpl = $("#tpl-t0") ? $("#tpl-t0").value : tplGet("t0");
     await mailFlow(preTargets().map(m=>{ const p = splitTpl(tpl, {name:m.name, team:m.team}); return {kind:"pre", email:m.email, name:m.name, subject:p.subject, body:p.text}; }), "사전 과제 안내"); return; }
-  const ts = c("[data-tplsend]"); if(ts){ const k = ts.dataset.tplsend, list = rows.map(r=>({r, i:remindInfo(r)})).filter(x=>RF==="all" || x.i.key===RF).map(x=>x.r).filter(r=>r.email);
+  const ts = c("[data-tplsend]"); if(ts){ const k = ts.dataset.tplsend, all = remPicked().filter(r=>r.email), list = all.filter(r=>subPart(r,"team") && r.view_token), skip = all.length - list.length;
+    if(!list.length){ dlg({title:"보낼 팀이 없습니다", text:"선택한 팀 중 팀 규칙을 완료해 ‘우리 팀 전용 링크’가 있는 팀이 없습니다.\n팀 규칙 미완료 팀은 [사전 과제 안내] 또는 개별 연락으로 챙겨 주세요.", ok:"닫기", cancel:""}); return; }
     const tpl = $("#tpl-" + k).value;
-    await mailFlow(list.map(r=>{ const T = subPart(r,"team") || {}, p = splitTpl(tpl, {name:r.name, team:(T.info && str(T.info.name).trim()) || r.dept, tlink:teamLink(r)}); return {kind:k==="t1"?"due":"re", email:r.email, name:r.name, owner:r.owner, subject:p.subject, body:p.text}; }), k==="t1" ? "점검 안내" : "점검 안 한 팀 재안내"); return; }
+    await mailFlow(list.map(r=>{ const T = subPart(r,"team") || {}, p = splitTpl(tpl, {name:r.name, team:(T.info && str(T.info.name).trim()) || r.dept, tlink:teamLink(r)}); return {kind:k==="t1"?"due":"re", email:r.email, name:r.name, owner:r.owner, subject:p.subject, body:p.text}; }), (k==="t1" ? "점검일 안내" : "셀프 점검 재안내"), skip ? `※ 팀 규칙 미완료·링크 없음 ${skip}명은 빼고 보냅니다.` : ""); return; }
   const rs = c("[data-rsend]"); if(rs){ const r = rows.find(x=>x.owner===rs.dataset.rsend); if(!r || !r.email) return;
     const p = splitTpl(teamMsg(r)); await mailFlow([{kind:"manual", email:r.email, name:r.name, owner:r.owner, subject:p.subject, body:p.text}], `${r.name||r.email}님께 개별 문안`); return; }
 });
+
+/* ===== 연도별 보관 · 보는 연도 ===== */
+let HIST = [], HIST_ERR = "", VIEW_YEAR = "", CUR_ROWS = [];
+async function loadHist(){
+  try { HIST = await rpc("gr_admin_history", {}) || []; HIST_ERR = ""; }
+  catch(e){ if(e.message==="auth") throw e; HIST = []; HIST_ERR = "setup"; }
+  renderYearBar(); renderYearCard();
+}
+const YEARS = () => [...new Set(HIST.map(h=>h.year))].sort().reverse();
+function histRows(y){ return HIST.filter(h=>h.year===y).map(h=>{ const sub = {}; if(h.leader) sub.leader = h.leader; if(h.team) sub.team = h.team;
+  return {owner:h.owner, email:h.email, name:h.name, title:h.title, dept:h.dept, data:{v:4, leader: h.leader && h.leader.data, team: h.team && h.team.data},
+    submitted: sub, submitted_at:h.archived_at, created_at:h.archived_at, updated_at:h.archived_at, view_token:null, checks:h.checks||[],
+    _until:h.archived_at, _div:h.division, _star:h.star, _memo:h.memo}; }); }
+function pastOf(owner){ return HIST.filter(h=>h.owner===owner && h.year!==VIEW_YEAR).sort((a,b)=>a.year.localeCompare(b.year)).map(h=>{
+  const r = histRows(h.year).find(x=>x.owner===owner), C = r ? cycles(r) : null, ok = C ? C.rounds.filter(x=>x.n >= CHK_MIN) : [], L = ok[ok.length-1];
+  return {year:h.year, tn: h.team_name || h.dept || "-", good: L ? L.good : null}; }); }
+function renderYearBar(){
+  const bar = $("#ybar"), ys = YEARS(); if(!bar) return;
+  bar.hidden = !ys.length;
+  $("#yearSel").innerHTML = `<option value="">올해 (진행 중)</option>` + ys.map(y=>`<option value="${esc(y)}" ${VIEW_YEAR===y?"selected":""}>${esc(y)}년 기록</option>`).join("");
+  $("#ynote").textContent = VIEW_YEAR ? `${VIEW_YEAR}년 보관본을 보는 중 · 읽기 전용` : "";
+  document.body.classList.toggle("pastyear", !!VIEW_YEAR);
+}
+document.addEventListener("change", e=>{ if(e.target.id==="yearSel"){ VIEW_YEAR = e.target.value; rows = VIEW_YEAR ? histRows(VIEW_YEAR) : CUR_ROWS; openId = null; renderYearBar(); render(); } });
+function renderYearCard(){
+  const el = $("#ycard"); if(!el) return; const ys = YEARS();
+  el.innerHTML = `<h2 class="sh">연도 마감 · 새 해 시작<small>1년에 한 번, 다음 해 목표설정 워크샵 사전 과제를 열기 전에 누릅니다</small></h2>
+    ${HIST_ERR ? `<div class="msg bad">이 기능을 쓰려면 Supabase에서 최신 members.sql을 한 번 더 실행해 주세요.</div>` : ""}
+    <ul class="ylist">
+      <li>그해 팀장 소개 · 팀 규칙 · 셀프 점검 · ★/메모를 <b>연도별로 그대로 보관</b>합니다. 위쪽 ‘보는 연도’에서 언제든 다시 볼 수 있습니다.</li>
+      <li>새 해의 ‘나는 이렇게 일해요’는 <b>작년 내용을 채워 둡니다.</b> 팀장님은 바뀐 부분만 고쳐 다시 [작성 완료]를 누르면 됩니다.</li>
+      <li>‘우리는 이렇게 일해요’는 <b>비우고 새 팀과 새로</b> 정합니다. <b>작년 팀 링크는 닫힙니다.</b></li>
+      <li>누르기 전에 접속자 관리에서 <b>새 해 팀·본부</b>를 고쳐 두세요. 팀장 소개의 팀 이름이 새 팀으로 바뀝니다.</li>
+    </ul>
+    ${ys.length ? `<p class="inote">보관된 연도: ${ys.map(y=>`<b>${esc(y)}</b> (${HIST.filter(h=>h.year===y).length}명)`).join(" · ")}</p>` : ""}
+    <p class="inote">예) 2026년 12월 워크샵에서 정한 규칙은 <b>2027</b>년 기록입니다. 2027년 말, 2028년 사전 과제를 열기 전에 <b>2027</b>을 적고 누르세요.</p>
+    <div class="yact"><label for="yClose">마감할 연도</label><input id="yClose" inputmode="numeric" maxlength="4" placeholder="예) 2027"><button class="ibtn danger" data-yclose ${HIST_ERR?"disabled":""}>이 연도 마감하고 새 해 시작</button></div>`;
+}
+document.addEventListener("click", async e=>{
+  if(!e.target.closest("[data-yclose]")) return;
+  const y = ($("#yClose").value||"").trim();
+  if(!/^\d{4}$/.test(y)){ dlg({title:"연도를 확인해 주세요", text:"네 자리 연도로 적어 주세요. 예) 2027", ok:"닫기", cancel:""}); return; }
+  const n = CUR_ROWS.filter(r=>r.submitted && (r.submitted.leader || r.submitted.team)).length;
+  if(!await dlg({title:`${y}년을 마감할까요?`, text:`작성 완료 기록이 있는 ${n}명의 ${y}년 내용을 보관하고 새 해를 시작합니다.\n\n· 팀장 소개: 작년 내용을 채워 두고 다시 작성 완료를 받습니다\n· 팀 규칙·셀프 점검: 비웁니다 (보관본에서 볼 수 있음)\n· 작년 팀 링크: 닫힙니다\n· 아직 안 나간 점검 메일: 보내지 않습니다\n\n되돌릴 수 없습니다. 엑셀을 먼저 받아 두시길 권합니다.`, ok:`${y}년 마감하기`, danger:true})) return;
+  try { const r = await rpc("gr_admin_year_close", {p_year: y}); toast(`${y}년 ${r && r.archived || 0}명을 보관했습니다`); VIEW_YEAR = ""; await load(); }
+  catch(err){ if(err.message==="auth"){ expired(); return; } dlg({title:"마감하지 못했습니다", text: err.message==="already_closed" ? `${y}년은 이미 마감했습니다.` : err.message, ok:"닫기", cancel:""}); }
+});
+
+/* ===== 우수 사례 후보 (셀프 점검 결과로 비교 · ★ 표시 · 관리자 메모) ===== */
+let NOTES = new Map(), NOTE_ERR = "", BQ = "", BDIV = "", BSTAR = false, BSORT = "good";
+async function loadNotes(){
+  try { const a = await rpc("gr_admin_notes", {}) || []; NOTES = new Map(a.map(x=>[x.owner, x])); NOTE_ERR = ""; }
+  catch(e){ if(e.message==="auth") throw e; NOTES = new Map(); NOTE_ERR = "setup"; }
+}
+const memberOf = r => MEMBERS.find(m=>m.email===str(r.email).toLowerCase()) || null;
+const divOfCur = r => { const m = memberOf(r); return (m && str(m.division).trim()) || ""; };
+const divOf = r => { if(r._until) return str(r._div).trim(); const m = memberOf(r); return (m && str(m.division).trim()) || ""; };
+const DIVS = () => [...new Set(MEMBERS.map(m=>str(m.division).trim()).filter(Boolean))].sort();
+function bestRow(r){
+  const T = subPart(r,"team"); if(!T) return null;
+  const C = cycles(r), ok = C.rounds.filter(x=>x.n >= CHK_MIN), last = ok[ok.length-1] || null, prev = ok[ok.length-2] || null;
+  const nRules = tRows(T).filter(x=>x[2]).length + (T.rnr||[]).filter(x=>str(x.task).trim()).length + (T.topics||[]).filter(x=>str(x.title).trim()).length;
+  const own = (T.topics||[]).filter(x=>str(x.title).trim()).map(x=>str(x.title).trim());
+  const nt = r._until ? {star: r._star, memo: r._memo} : (NOTES.get(r.owner) || {});
+  return {r, T, C, tn: teamName(r) || r.dept || "-", div: divOf(r), last, prev, delta: last && prev ? last.good - prev.good : null,
+    resp: C.rounds.reduce((a,x)=>a+x.n, 0), nRules, own, extra: str(T.extra).trim(), star: !!nt.star, memo: str(nt.memo), past: pastOf(r.owner)};
+}
+function bestList(){
+  const q = BQ.trim().toLowerCase();
+  let L = rows.map(bestRow).filter(Boolean)
+    .filter(x=>!BDIV || x.div===BDIV).filter(x=>!BSTAR || x.star)
+    .filter(x=>!q || [x.tn, x.r.name, x.r.dept, x.r.email, x.div].some(v=>str(v).toLowerCase().includes(q)));
+  const v = (x,k) => k==="good" ? (x.last ? x.last.good : -1) : k==="delta" ? (x.delta==null ? -999 : x.delta) : k==="resp" ? x.resp : x.nRules;
+  return L.sort((a,b)=> (b.star - a.star) || (v(b,BSORT) - v(a,BSORT)) || a.tn.localeCompare(b.tn));
+}
+function renderBest(){
+  const el = $("#best"); if(!el) return;
+  const L = bestList(), divs = DIVS(), nStar = rows.filter(r=>(NOTES.get(r.owner)||{}).star).length;
+  let h = `<p class="inote">팀 규칙을 완료한 팀을 셀프 점검 결과로 비교합니다. <b>셀프 점검은 팀원이 스스로 매긴 결과</b>라 성과 지표가 아니라 후보를 고르는 참고 자료입니다. 응답 3명 이상인 회차만 셉니다. ★와 메모는 관리자만 봅니다.</p>
+    ${NOTE_ERR ? `<div class="msg bad" style="margin-bottom:12px">★ 표시와 메모를 쓰려면 Supabase에서 최신 members.sql을 한 번 더 실행해 주세요.</div>` : ""}
+    <div class="rbar"><input type="search" class="rsearch" id="bq" value="${esc(BQ)}" placeholder="팀·팀장·본부로 찾기" aria-label="찾기">
+      ${divs.length ? `<select id="bdiv" aria-label="본부"><option value="">모든 본부</option>${divs.map(d=>`<option ${BDIV===d?"selected":""}>${esc(d)}</option>`).join("")}</select>` : ""}
+      <select id="bsort" aria-label="정렬"><option value="good" ${BSORT==="good"?"selected":""}>잘 지킴 높은 순</option><option value="delta" ${BSORT==="delta"?"selected":""}>지난 회차보다 좋아진 순</option><option value="resp" ${BSORT==="resp"?"selected":""}>응답 많은 순</option><option value="rules" ${BSORT==="rules"?"selected":""}>규칙 많은 순</option></select>
+      <button class="ibtn ${BSTAR?"dark":""}" data-bstar>★ 후보만 (${nStar})</button><span>${L.length}팀</span></div>`;
+  h += L.length ? `<div class="ibox" style="overflow-x:auto;padding:6px 14px"><table class="cmp btbl"><thead><tr><th style="width:36px">후보</th><th>팀 · 팀장</th><th>최근 회차 잘 지킴</th><th>지난 회차 대비</th><th>규칙</th><th>다른 해</th><th>직접 정한 주제 · 한 줄</th><th>관리자 메모</th><th>보기</th></tr></thead><tbody>
+    ${L.map(x=>`<tr><td><button class="star ${x.star?"on":""}" data-bstarset="${x.r.owner}" aria-pressed="${x.star}" title="우수 사례 후보 표시">${x.star?"★":"☆"}</button></td>
+      <td class="w"><div class="nm2"><b>${esc(x.tn)}</b><span>${esc([x.r.name, x.r.title].filter(Boolean).join(" "))}${x.div ? " · " + esc(x.div) : ""}</span></div></td>
+      <td>${x.last ? `<b class="bg">${x.last.good}%</b><span class="ckc">${x.last.k}회차 · ${x.last.n}명 · 지킴(잘+가끔) ${x.last.keep}%</span>` : `<span style="color:var(--ink3)">${x.C.k ? "응답 3명 미만" : "첫 점검 전"}</span>`}</td>
+      <td>${x.delta==null ? `<span style="color:var(--ink3)">-</span>` : `<b class="${x.delta>0?"up":x.delta<0?"dn":""}">${x.delta>0?"+":""}${x.delta}%p</b>`}</td>
+      <td>${x.nRules}개</td>
+      <td class="w">${x.past.length ? x.past.map(p=>`<span class="ckc">${esc(p.year)} · ${esc(p.tn)} · ${p.good==null ? "점검 결과 없음" : "잘 지킴 " + p.good + "%"}</span>`).join("") : `<span style="color:var(--ink3)">-</span>`}</td>
+      <td class="w"><span class="ckc">${esc([...x.own, x.extra ? "“" + x.extra + "”" : ""].filter(Boolean).join(" · ") || "-")}</span></td>
+      <td class="w"><input class="bmemo" data-bmemo="${x.r.owner}" value="${esc(x.memo)}" placeholder="예) 반차 공유 방식 참고" ${NOTE_ERR || VIEW_YEAR ?"disabled":""}></td>
+      <td><div class="acts2"><button class="ibtn" data-pv="team|${x.r.owner}">팀 규칙</button><button class="ibtn" data-pv="leader|${x.r.owner}">팀장 소개</button>${x.C.k ? `<button class="ibtn" data-rcheck="${x.r.owner}">점검 결과</button>` : ""}</div></td></tr>`).join("")}
+    </tbody></table></div>` : `<div class="empty">조건에 맞는 팀이 없습니다.</div>`;
+  el.innerHTML = h;
+}
+async function noteSet(owner, star, memo){
+  const cur = NOTES.get(owner) || {owner, star:false, memo:""};
+  const nx = {...cur, star: star==null ? cur.star : star, memo: memo==null ? cur.memo : memo}; NOTES.set(owner, nx);
+  try { await rpc("gr_admin_note_set", {p_owner: owner, p_star: nx.star, p_memo: nx.memo}); }
+  catch(e){ if(e.message==="auth"){ expired(); return; } NOTES.set(owner, cur); toast("저장하지 못했습니다"); }
+}
+document.addEventListener("click", async e=>{
+  const c = sel => e.target.closest(sel);
+  if(c("[data-bstar]")){ BSTAR = !BSTAR; renderBest(); return; }
+  const st = c("[data-bstarset]"); if(st && !NOTE_ERR && !VIEW_YEAR){ const o = st.dataset.bstarset; await noteSet(o, !(NOTES.get(o)||{}).star, null); renderBest(); return; }
+});
+document.addEventListener("change", e=>{ const t = e.target;
+  if(t.id==="bdiv"){ BDIV = t.value; renderBest(); } if(t.id==="bsort"){ BSORT = t.value; renderBest(); }
+  if(t.dataset && t.dataset.bmemo){ noteSet(t.dataset.bmemo, null, t.value.trim()); toast("메모를 저장했습니다"); }
+});
+document.addEventListener("input", e=>{ if(e.target.id==="bq"){ BQ = e.target.value; const pos = e.target.selectionStart; renderBest(); const q = $("#bq"); if(q){ q.focus(); try { q.setSelectionRange(pos, pos); } catch(x){} } } });
 
 /* ===== 엑셀 다운로드 (한 파일 · 시트 여러 개) ===== */
 function xlsxAll(){
@@ -1167,9 +1347,25 @@ function xlsxAll(){
     T._next.forEach(x=>nxRows.push([str(T.info && T.info.name) || r.dept, r.name, str(x), str(T.next && T.next.date), str(T.next && T.next.owner)])); });
   if(nxRows.length) add([["팀","팀장","다음에 정할 것","다음 회의","챙길 사람"], ...nxRows], "다음에 정할 것");
   add(long.map(r=>r.map(x=>x==="팀장 소개" ? "나는 이렇게 일해요" : x==="우리 팀 규칙" ? "우리는 이렇게 일해요" : x)), "응답별");
-  if(MEMBERS.length) add([["이름","팀","이메일","권한","뒤 4자리","접속","나는 이렇게 일해요","우리는 이렇게 일해요"],
-    ...MEMBERS.map(m=>{ const r = rowByEmail(m.email); return [m.name, m.team, m.email, m.role==="admin" ? "관리자" : "팀장", m.has_phone ? "등록" : "없음", m.joined ? "접속함" : "아직", r ? pstatus(r,"leader")[0] : "작성 전", r ? pstatus(r,"team")[0] : "작성 전"]; })], "접속자");
-  XLSX.writeFile(wb, `함께일하는법_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}.xlsx`);
+  // 우수 사례 후보 · 셀프 점검 (회차별 · 규칙별)
+  const B = rows.map(bestRow).filter(Boolean);
+  if(B.length) add([["후보(★)","본부","팀","팀장","최근 회차","최근 회차 응답","잘 지킴(%)","지킴: 잘+가끔(%)","지난 회차 대비(%p)","전체 응답","규칙 수","직접 정한 주제","우리 팀 한 줄","관리자 메모"],
+    ...B.sort((a,b)=>(b.star-a.star) || ((b.last?b.last.good:-1)-(a.last?a.last.good:-1))).map(x=>[x.star?"★":"", x.div, x.tn, x.r.name, x.last ? x.last.k + "회차" : "", x.last ? x.last.n : "", x.last ? x.last.good : "", x.last ? x.last.keep : "", x.delta==null ? "" : x.delta, x.resp, x.nRules, x.own.join(" · "), x.extra, x.memo])], "우수 사례 후보");
+  const ckR = [], ckI = [];
+  rows.forEach(r=>{ const C = cycles(r); if(!C) return; const tn = teamName(r) || r.dept, dv = divOf(r);
+    C.rounds.forEach(x=>{ const A = ckAgg(x.list), t = A.tot, n = t.good+t.some+t.bad+t.change;
+      ckR.push([dv, tn, r.name, x.k + "회차", ymd(x.due), x.n, n ? pct(t.good,n) : "", n ? pct(t.some,n) : "", n ? pct(t.bad,n) : "", n ? pct(t.change,n) : "", A.memos.join(" / ")]);
+      A.items.forEach(o=>ckI.push([dv, tn, r.name, x.k + "회차", o.g, o.s, o.good, o.some, o.bad, o.change])); }); });
+  if(ckR.length) add([["본부","팀","팀장","회차","점검일","응답 수","잘 지킴(%)","가끔 어긋남(%)","잘 안 됨(%)","바꾸고 싶음(%)","남긴 의견"], ...ckR], "셀프 점검(회차별)");
+  if(ckI.length) add([["본부","팀","팀장","회차","분류","규칙","잘 지킴","가끔 어긋남","잘 안 됨","바꾸고 싶음"], ...ckI], "셀프 점검(규칙별)");
+  if(HIST.length){ const yr = []; const lastGood = r => { const C = cycles(r), ok = C ? C.rounds.filter(x=>x.n >= CHK_MIN) : []; const L = ok[ok.length-1]; return L ? [L.k + "회차", L.good] : ["",""]; };
+    YEARS().slice().reverse().forEach(y=>histRows(y).forEach(r=>yr.push([y, r.name, r.email, r._div||"", teamName(r) || r.dept, r.submitted.leader ? "완료" : "", r.submitted.team ? "완료" : "", ...lastGood(r), r._star ? "★" : "", r._memo||""])));
+    CUR_ROWS.forEach(r=>{ if(!r.submitted) return; const nt = NOTES.get(r.owner) || {}; const C = cycles(r), ok = C ? C.rounds.filter(x=>x.n >= CHK_MIN) : [], L = ok[ok.length-1];
+      yr.push(["올해", r.name, r.email, divOfCur(r), teamName(r) || r.dept, r.submitted.leader ? "완료" : "", r.submitted.team ? "완료" : "", L ? L.k + "회차" : "", L ? L.good : "", nt.star ? "★" : "", nt.memo||""]); });
+    add([["연도","팀장","이메일","본부","팀","나는 이렇게 일해요","우리는 이렇게 일해요","최근 점검 회차","잘 지킴(%)","후보(★)","관리자 메모"], ...yr.sort((a,b)=>a[2].localeCompare(b[2]) || String(a[0]).localeCompare(String(b[0])))], "연도별 이력"); }
+  if(MEMBERS.length) add([["이름","본부","팀","이메일","권한","뒤 4자리","접속","나는 이렇게 일해요","우리는 이렇게 일해요"],
+    ...MEMBERS.map(m=>{ const r = rowByEmail(m.email); return [m.name, m.division||"", m.team, m.email, m.role==="admin" ? "관리자" : "팀장", m.has_phone ? "등록" : "없음", m.joined ? "접속함" : "아직", r ? pstatus(r,"leader")[0] : "작성 전", r ? pstatus(r,"team")[0] : "작성 전"]; })], "접속자");
+  XLSX.writeFile(wb, `함께일하는법_${VIEW_YEAR ? VIEW_YEAR + "년기록_" : ""}${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}.xlsx`);
 }
 
 function start(){

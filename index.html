@@ -63,6 +63,7 @@ p,li,.note,.help,small{text-wrap:pretty}
 .path .who{font-size:14.5px;color:var(--ink2)}
 .path .pwhy{font-size:17px;font-weight:600;color:var(--ink);margin:2px 0 4px}
 .path .when .pst{margin-left:8px}
+.carry{border:1px solid var(--accent);border-left:5px solid var(--accent);background:#fff;border-radius:10px;padding:12px 16px;margin:0 0 16px;display:grid;gap:4px;font-size:15.5px}.carry span{color:var(--ink2);font-size:14.5px}
 .period{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:16px}
 .period b{color:var(--accent-ink)}
 .path ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--ink);display:flex;flex-direction:column;gap:2px}
@@ -1006,8 +1007,9 @@ header .wsall{border:0;cursor:pointer}
 .opt.sel .ed.ed-c .fl,.opt.sel .ed.ed-c .why{flex:1 1 100%;margin-top:0}
 .opt.sel .ed.ed-c .pv{margin-top:4px!important}
 @media (max-width:640px){ .opt.sel .ed.ed-c .fl,.opt.sel .ed.ed-c .why{width:100%} }
-.opt.sel input.why{margin:0!important;padding:10px 12px!important;border:1.5px solid var(--line)!important;border-radius:10px!important;background:#fff!important;font-size:15px;width:100%;box-sizing:border-box}
-.opt.sel input.why:focus{border-color:var(--brand,#652D8D)!important;outline:0}
+.opt.sel .why,.opt.sel .kwin{resize:none;line-height:1.5;overflow:hidden}
+.opt.sel textarea.why,.opt.sel input.why{margin:0!important;padding:10px 12px!important;border:1.5px solid var(--line)!important;border-radius:10px!important;background:#fff!important;font-size:15px;width:100%;box-sizing:border-box}
+.opt.sel textarea.why:focus,.opt.sel input.why:focus{border-color:var(--brand,#652D8D)!important;outline:0}
 .period.ok .pdue{color:var(--ink2);font-size:15px}
 .opt.sel .ed.ed-c .cs{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--ink2);margin:-2px 0 6px}
 .opt.sel .ed.ed-c .cs .edgo.sm{padding:5px 12px;font-size:14px;flex:none}
@@ -1072,7 +1074,7 @@ html.big body{zoom:1.15}
   .opt.sel .ed.ed-c > *{flex:0 0 auto!important;width:100%!important;max-width:100%;min-width:0}
   .opt.sel .ed.ed-c .cs{flex-wrap:wrap}
   .opt.sel .ed{min-width:0;max-width:100%}
-  .opt.sel input.why{min-width:0}
+  .opt.sel input.why,.opt.sel textarea.why{min-width:0}
 }
 .nbtn .ml{display:none}
 @media (max-width:640px){
@@ -1090,6 +1092,13 @@ html.big body{zoom:1.15}
 /* iOS 사파리: 16px보다 작은 입력칸을 누르면 화면이 확대되는 문제 방지 */
 @media (max-width:640px){ input, textarea, select{font-size:16px!important} }
 .homewhy{margin-bottom:24px}
+.kwc{display:block;margin:-2px 0 6px;font-size:13px;color:var(--ink3);text-align:right}.kwc.long{color:#A4521B}
+.homelink{border:2px solid var(--accent);border-radius:14px;padding:18px 22px;margin:0 0 18px;background:#fff;display:grid;gap:12px}
+.homelink .hlh{display:grid;gap:3px}.homelink .hlh b{font-size:19px;color:var(--accent-ink)}.homelink .hlh span{font-size:15px;color:var(--ink2)}
+.homelink .lrow{display:flex;gap:8px;flex-wrap:wrap}.homelink .lrow input{flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#F7F5F9}
+.homelink .hlst{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-size:15.5px}
+.homelink .hlst small{color:var(--ink3);font-size:14px}.homelink .hlst.muted{color:var(--ink2);font-size:14.5px}
+@media (max-width:640px){ .homelink{padding:14px 16px}.homelink .lrow .pbtn,.homelink .lrow .nbtn{flex:1} }
 /* 홈 카드: 가로형 */
 .pinfo{display:flex;flex-direction:column;gap:6px;min-width:0}
 .prow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1400,6 +1409,8 @@ function partEmpty(p){
   const T = S.team; return !Object.values(T.dec).some(d=>d.sel.length || str(d.other).trim()) && !T.rnr.length && !T.flex.length && !T.topics.length && !T.extra.trim();
 }
 let SUB = {leader:null, team:null};   // 부분별 마지막 작성 완료 {at, sig}
+let CARRY = null;   // 지난 해 보관본이 있으면 그 연도 (작년 내용을 채워 두었다는 안내)
+const carryNote = () => CARRY && !SUB.leader ? `<div class="carry"><b>${esc(CARRY)}년에 작성하신 내용을 채워 두었습니다.</b><span>일하는 방식이 바뀐 부분만 고친 뒤 [작성 완료]를 눌러 주세요. 우리 팀 규칙은 새 팀과 새로 정합니다.</span></div>` : "";
 function partState(p){ const s = SUB[p]; if(!s) return partEmpty(p) ? "none" : "draft"; return s.sig === partSig(p) ? "done" : "dirty"; }
 const STATE_LABEL = {none:"작성 전", draft:"작성 중", done:"작성 완료", dirty:"작성 완료"};
 
@@ -1560,14 +1571,15 @@ function pickBody(key){
       <div class="ed ed-c">
         <div class="cs"><span>${esc(it.text)}</span><button class="edgo sm" data-edopen="${it.id}">문장 고치기</button></div>
         <label class="fl" for="wy-${it.id}"><b>이유</b><em>선택 · 전체본에 함께 나옵니다</em></label>
-        <input class="why" id="wy-${it.id}" data-why="${key}|${it.id}" value="${esc(it.reason)}" placeholder="예) ${esc((WHY_EX[key]||{})[kw] || "이렇게 하면 서로 편해서요.")}"></div></div>` : `<div class="opt sel">${head}
+        <textarea class="why" rows="1" id="wy-${it.id}" data-why="${key}|${it.id}" placeholder="예) ${esc((WHY_EX[key]||{})[kw] || "이렇게 하면 서로 편해서요.")}">${esc(it.reason)}</textarea></div></div>` : `<div class="opt sel">${head}
       <div class="ed">
         <label class="fl" for="kw-${it.id}"><b>핵심 문구</b><em>요약본에 굵게</em></label>
-        <input class="kwin" id="kw-${it.id}" data-kw="${key}|${it.id}" maxlength="20" value="${esc(it.kw)}" placeholder="${own ? "예) 메일 제목에 요점" : "짧게 (20자 이내)"}">
+        <textarea class="kwin" rows="1" id="kw-${it.id}" data-kw="${key}|${it.id}" placeholder="${own ? "예) 메일 제목에 요점" : "짧게 (20자 안팎)"}">${esc(it.kw)}</textarea>
+        <span class="kwc ${str(it.kw).length > 20 ? "long" : ""}" id="kwc-${it.id}">${str(it.kw).length}자${str(it.kw).length > 20 ? " · 요약본에서는 짧을수록 잘 보입니다" : ""}</span>
         <label class="fl" for="tx-${it.id}"><b>구체적인 내용</b><em>요약본에 작게</em></label>
         <textarea rows="1" id="tx-${it.id}" data-it="${key}|${it.id}" placeholder="${own ? "예) 메일 제목에 요점을 한 줄로 적어주세요." : "내용 입력"}">${esc(it.text)}</textarea>
         <label class="fl" for="wy-${it.id}"><b>이유</b><em>전체본에만 · 선택</em></label>
-        <input class="why" id="wy-${it.id}" data-why="${key}|${it.id}" value="${esc(it.reason)}" placeholder="예) ${esc((own ? WHY_OWN[key] : (WHY_EX[key]||{})[kw]) || "이렇게 하면 서로 편해서요.")}">
+        <textarea class="why" rows="1" id="wy-${it.id}" data-why="${key}|${it.id}" placeholder="예) ${esc((own ? WHY_OWN[key] : (WHY_EX[key]||{})[kw]) || "이렇게 하면 서로 편해서요.")}">${esc(it.reason)}</textarea>
         ${own ? "" : `<div class="edfoot"><button class="lnk" data-edreset="${key}|${it.id}" ${edChanged(it) ? "" : "hidden"}>원래 문장으로 되돌리기</button><button class="lnk" data-edclose="${it.id}">접기</button></div>`}</div></div>`;
   const cards = P.options.map(o=>{ const it = list.find(x=>x.src===o.s);
     if(!it) return `<button class="opt" data-opt="${key}|${esc(o.k)}" aria-pressed="false"><span class="ck" aria-hidden="true"></span><span class="k">${esc(o.k)}</span><span class="s">${esc(o.s)}</span></button>`;
@@ -1596,7 +1608,7 @@ const talkBox = t => `<section class="talk" aria-label="이야기해 볼 질문"
 
 /* 워크샵: 팀장님 소개 요약 (함께 보기) */
 function leaderBrief(){
-  const L = S.leader, rows = ["report","meeting","comm","delegate","promise"].map(k=>[PICKS[k].label, filled(L.picks[k]).map(i=>(i.kw || i.text).slice(0,30))]).filter(r=>r[1].length);
+  const L = S.leader, rows = ["report","meeting","comm","delegate","promise"].map(k=>[PICKS[k].label, filled(L.picks[k]).map(i=>(str(i.kw).trim() || i.text.trim()))]).filter(r=>r[1].length);
   if(!SUB.leader || !rows.length) return "";
   return `<section class="brief"><div class="bh"><h3>${esc(leadWho(L.info))}의 일하는 방식</h3><button class="nbtn ghost sm" data-brief>요약본 크게 보기</button></div>
     <dl>${rows.map(([l,v])=>`<div><dt>${l}</dt><dd>${v.map(x=>esc(x)).join(" · ")}</dd></div>`).join("")}</dl></section>`;
@@ -1700,29 +1712,58 @@ function periodInfo(){
   return {t, left: Math.round((end - t0)/864e5)};
 }
 function renderHome(m){
-  const cur = !SUB.leader ? "leader" : !SUB.team ? "team" : null, P = periodInfo();
+  const cur = !SUB.leader ? "leader" : !SUB.team ? "team" : null, P = periodInfo(), allDone = !!(SUB.leader && SUB.team);
   const dday = !P || P.left===null ? "" : P.left > 0 ? `마감까지 ${P.left}일` : P.left===0 ? "오늘 마감" : "마감일이 지났습니다";
   m.innerHTML = `
     <h1 class="q hq">2027년, 우리 팀의 기준을 먼저 세워 봅시다</h1>
+    ${allDone ? `<details class="whymore homewhy-x"><summary>이 활동의 취지 보기</summary>` : ""}
     <div class="why4 whyfull homewhy">
       <p>2027년 본격적인 팀 운영을 앞두고, 우리 팀만의 기준을 먼저 세워보려 합니다.</p>
       <p>세계 유수의 기업들이 자랑하는 멋진 조직문화나 운영 방식이 과연 우리 현장에도 그대로 정답일까요?<br><b class="whyb">거창한 외부의 성공 사례보다 중요한 것은, 지금 우리가 일하는 방식에 대해 사전에 명확히 약속하고 이를 끝까지 지키려는 모습입니다.</b></p>
       <p>조직이 새 판을 짜고 함께 달리다 보면 서로의 일하는 스타일을 파악하는 데 적지 않은 시간과 시행착오가 발생합니다. 그 시간을 줄이는 가장 빠른 방법은 직책자께서 먼저 “나는 이렇게 팀을 운영하고 일합니다”라는 기준을 투명하게 꺼내 보이는 것입니다.</p>
       <p>본 툴은 직책자님만의 운영 원칙과 보고·회의 기준을 정리하고, 이를 팀원들과 함께 논의해 우리 팀만의 공식적인 약속으로 합의할 수 있도록 돕기 위해 마련되었습니다. 2027년 출발선에 서기 전, 팀원들과 호흡을 맞추는 가장 든든한 준비의 시간으로 활용해 주시기 바랍니다.</p>
     </div>
-  ${P ? (SUB.leader ? `<div class="period ok"><b>✓ 사전 과제 제출 완료</b><span class="pdue">제출 기한 : ${esc(P.t)}</span></div>`
+    ${allDone ? `</details>` : ""}
+  ${allDone ? `<div class="homelink" id="homelink">${homeLinkHtml()}</div>` : P ? (SUB.leader ? `<div class="period ok"><b>✓ 사전 과제 제출 완료</b><span class="pdue">제출 기한 : ${esc(P.t)}</span></div>`
         : `<div class="period"><b>사전 과제 제출 기한</b><span>${esc(P.t)}</span>${dday?`<span class="dday ${P.left!==null && P.left<=3?"soon":""}">${dday}</span>`:""}</div>`) : ""}
+  ${carryNote()}
   <div class="paths">
     ${(SUB.leader ? ["leader","team"] : ["leader"]).map((k,i)=>{ const f = FLOWS[k], st = partState(k);
       return `<div class="pcard"><button class="path ${cur===k?"cur":""}" data-start="${k}"><span class="pinfo"><span class="when">${i+1}단계 · ${f.when} · ${f.who}</span>
         <span class="prow"><b>${f.name}</b><span class="pst2 s-${st}">${st==="done"||st==="dirty" ? "✓ " : ""}${STATE_LABEL[st]}</span></span>
         <span class="pwhy">${f.why}</span></span><span class="go ${cur===k?"":"sub"}">${({none:"시작하기", draft:"이어서 쓰기"})[st] || "보기 · 고치기"}</span></button>
-        ${k==="team" && SUB.team ? `<div class="quick"><button class="nbtn ghost sm" data-homecopy>팀원에게 보낼 링크 복사</button><button class="nbtn ghost sm" data-homeprint>요약본 인쇄 · PDF</button></div><div class="qmsg" id="qmsg" hidden></div>` : ""}</div>`; }).join("")}
+        ${k==="team" && SUB.team ? `<div class="quick"><button class="nbtn ghost sm" data-homeprint>요약본 인쇄 · PDF</button></div>` : ""}</div>`; }).join("")}
   </div>
   ${!SUB.leader ? `<p class="lock">사전 과제를 작성 완료하면 <b>2단계 ‘우리는 이렇게 일해요’</b>가 열립니다. 목표설정 워크샵 날 팀원들과 함께 진행합니다.</p>` : ""}
   <p class="helplink">처음이세요? <button data-help>이용 안내 보기</button> · <a href="manual.pdf" target="_blank" rel="noopener" style="color:var(--accent-ink);font-weight:700">작성 설명서(PDF)</a></p>
   ${cur ? `<p class="note" style="margin-top:18px">입력한 내용은 자동 저장됩니다. 작성을 마치면 마지막 화면에서 <b>작성 완료</b>를 눌러 주세요.</p>` : ""}`;
   if(SUB.team) loadMyToken();
+}
+/* 홈 · 모두 완료 후: 우리 팀 전용 링크 + 셀프 점검 상태 */
+let HLV = null, HLV_BUSY = false;
+function homeChk(){
+  if(!HLV || !HLV.team) return null;
+  const months = +(S.team.review||3) || 3, a = HLV.team.first || HLV.team.at, now = Date.now(); let k = 0, cur = null, next = null;
+  for(let i=1;i<=60;i++){ const d = addMonths(a, months*i); if(!d) break; const d0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()); if(d0.getTime() > now){ next = d0; break; } k = i; cur = d0; }
+  const n = cur ? (HLV.checks||[]).filter(c=>new Date(c.at).getTime() >= cur.getTime()).length : 0;
+  return {k, cur, next, n};
+}
+function homeLinkHtml(){
+  const u = MYTOK ? linkUrl(MYTOK) : "", C = homeChk();
+  let st = "";
+  if(C && C.k){
+    st = `<div class="hlst"><span>${C.n >= CHK_MIN ? `<b>셀프 점검 ${C.k}회차 결과 공개</b> · 응답 ${C.n}명` : `<b>셀프 점검 ${C.k}회차 진행 중</b> · 점검일 ${ymd(C.cur)} · 응답 ${C.n}명 <small>(${CHK_MIN}명부터 결과 공개)</small>`}${C.next ? ` <small>· 다음 점검일 ${ymd(C.next)}</small>` : ""}</span>
+      <button class="nbtn ghost sm" data-homeres ${MYTOK?"":"disabled"}>결과 보기</button></div>`;
+  } else if(C && C.next) st = `<div class="hlst muted"><span>첫 셀프 점검일 <b>${ymd(C.next)}</b> · 그날부터 팀원이 이 링크에서 익명으로 점검합니다</span></div>`;
+  return `<div class="hlh"><b>우리 팀 전용 링크</b><span>팀원에게 공유하세요. 로그인 없이 팀 규칙과 팀장 소개를 보고, 셀프 점검도 이 링크에서 합니다.</span></div>
+    ${MYTOK ? `<div class="lrow"><input readonly value="${esc(u)}" aria-label="우리 팀 전용 링크"><button class="pbtn" data-linkcopy>링크 복사</button><button class="nbtn ghost" data-linkopen>팀원 화면으로 열기</button></div>`
+      : MYTOK_ERR ? `<div class="err">${esc(MYTOK_ERR)}</div>` : `<p class="lnote">링크를 불러오는 중…</p>`}
+    ${st}`;
+}
+async function loadHomeChk(){
+  if(HLV_BUSY || !MYTOK) return; HLV_BUSY = true;
+  try { HLV = await rpcAnon("gr_link_view", {p_token: MYTOK}) || null; } catch(e){ HLV = null; }
+  HLV_BUSY = false; const b = document.getElementById("homelink"); if(b) b.innerHTML = homeLinkHtml();
 }
 function renderIntro(m){
   if(S.flow==="leader"){
@@ -1747,6 +1788,7 @@ function renderIntro(m){
 <circle cx="82" cy="28" r="9" fill="#B49CCB"/><path d="M66 56c0-10 7-18 16-18s16 8 16 18z" fill="#B49CCB"/>
 <circle cx="118" cy="28" r="9" fill="#8E6BB0"/><path d="M102 56c0-10 7-18 16-18s16 8 16 18z" fill="#8E6BB0"/></svg></div><figcaption><span><em>Step 2</em> 목표설정 워크샵</span><b>팀원들과 이야기 나누며 우리 팀 방식 정하기</b></figcaption></figure>
     </div>
+    ${carryNote()}
     <div class="ready">
       <p class="rq">우리 팀만의 문화를 만들 준비되셨나요?</p>
       <p class="rs">잘 쓰려고 고민하지 않으셔도 됩니다. 평소 모습 그대로면 충분합니다.</p>
@@ -2137,9 +2179,12 @@ document.addEventListener("input", e=>{
   if(d.li){ S.leader.info[d.li] = t.value; return save(); }
   if(d.ti){ S.team.info[d.ti] = t.value; return save(); }
   if(d.it){ const [k,id] = d.it.split("|"), it = S.leader.picks[k].find(x=>x.id===id); if(it){ it.text = t.value; edSync(k, it); } grow(t); return save(); }
-  if(d.kw){ const [k,id] = d.kw.split("|"), it = S.leader.picks[k].find(x=>x.id===id); if(it){ it.kw = t.value; edSync(k, it); } return save(); }
+  if((d.kw || d.why) && /\n/.test(t.value)){ const p0 = t.selectionStart; t.value = t.value.replace(/\s*\n\s*/g, " "); try { t.setSelectionRange(p0, p0); } catch(x){} }
+  if(d.kw){ const [k,id] = d.kw.split("|"), it = S.leader.picks[k].find(x=>x.id===id); if(it){ it.kw = t.value; edSync(k, it); }
+    if(t.tagName==="TEXTAREA") grow(t);
+    const kc = document.getElementById("kwc-" + id); if(kc){ const n = t.value.length; kc.className = "kwc" + (n > 20 ? " long" : ""); kc.textContent = `${n}자` + (n > 20 ? " · 요약본에서는 짧을수록 잘 보입니다" : ""); } return save(); }
   if(d.kw){ const [k,id] = d.kw.split("|"), it = S.leader.picks[k].find(x=>x.id===id); if(it) it.kw = t.value; return save(); }
-  if(d.why){ const [k,id] = d.why.split("|"), it = S.leader.picks[k].find(x=>x.id===id); if(it){ it.reason = t.value; const pv = $("#pv-"+id); if(pv) pv.innerHTML = pvHtml(it); } return save(); }
+  if(d.why){ const [k,id] = d.why.split("|"), it = S.leader.picks[k].find(x=>x.id===id); if(it){ it.reason = t.value; const pv = $("#pv-"+id); if(pv) pv.innerHTML = pvHtml(it); } if(t.tagName==="TEXTAREA") grow(t); return save(); }
   if(d.dother){ decOf(d.dother).other = t.value; t.closest(".dq").classList.toggle("done", !!t.value.trim()); liveCount(); return save(); }
   if(d.dtext){ decOf(d.dtext).other = t.value; t.closest(".dq").classList.toggle("done", !!t.value.trim()); liveCount(); return save(); }
   if(d.memo){ S.team.memo[d.memo] = t.value; grow(t); return save(); }
@@ -2164,7 +2209,8 @@ function addPeople(){
 document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return;
   const o = $("#ovl"); if(o && !o.hidden){ closeOverlay(); return; }
   const wm = $("#wsMenu"); if(wm && !wm.hidden){ wm.hidden = true; return; } });
-document.addEventListener("keydown", e=>{ if(e.target && e.target.id==="t-addp" && e.key==="Enter" && !e.isComposing){ e.preventDefault(); addPeople(); } });
+document.addEventListener("keydown", e=>{ if(e.target && e.target.id==="t-addp" && e.key==="Enter" && !e.isComposing){ e.preventDefault(); addPeople(); }
+  if(e.target && e.target.matches && e.target.matches("textarea.kwin, textarea.why") && e.key==="Enter"){ e.preventDefault(); } });
 /* 되돌리기 알림 (지운 것을 바로 되살리기) */
 let UNDO_FN = null, UNDO_T = 0;
 function showUndo(msg, fn){
@@ -2197,7 +2243,7 @@ function showHelp(){
       <li>결과에서 다시 점검할 때(1·3·6개월 후)를 고르고 ${b("작성 완료")}를 누르면 서약서가 나타납니다.</li></ul>
     <h3>5. 워크샵 이후</h3>
     <ul><li>같은 팀 링크에 팀 규칙과 팀장 소개가 함께 보입니다. 팀원에게 다시 공유해 주세요.</li>
-      <li><b>점검일</b>(작성 완료일 + 정한 1·3·6개월)부터 팀원 링크에서 익명 셀프 점검을 할 수 있고, 3명 이상 응답하면 결과가 보입니다.</li>
+      <li><b>점검일</b>(처음 작성 완료일 + 정한 1·3·6개월)부터 팀원 링크에서 익명 셀프 점검을 할 수 있고, 같은 주기마다 반복됩니다. 3명 이상 응답하면 그 회차 결과가 보입니다.</li>
       <li>점검일에 팀장님께 안내 메일이 가고, 1주 뒤에도 응답이 3명 미만이면 다시 안내해 드립니다.</li></ul>
     ${CONTACT ? `<p class="hc">문의 · ${esc(CONTACT)}</p>` : ""}
   </article>`, "이용 안내");
@@ -2259,9 +2305,11 @@ function linkBoxHtml(){
 </div>`;
 }
 async function loadMyToken(){
+  if(MYTOK){ const h = document.getElementById("homelink"); if(h && !HLV) loadHomeChk(); }
   if(MYTOK || !sess || PREVIEW_PART || LINK_TOKEN) return;
   try { MYTOK = await rpc("gr_my_token", {}); MYTOK_ERR = ""; } catch(e){ if(e.message!=="auth") MYTOK_ERR = "링크를 만들지 못했습니다. 잠시 후 다시 열어 주세요."; }
   const b = document.getElementById("linkbox"); if(b) b.innerHTML = linkBoxHtml();
+  const h = document.getElementById("homelink"); if(h){ h.innerHTML = homeLinkHtml(); if(!HLV) loadHomeChk(); }
 }
 function checkItems(){
   const it = [];
@@ -2276,16 +2324,19 @@ function checkItems(){
   if(S.team.extra.trim()) it.push({g:"우리 팀 한 줄", s:"우리 팀 한 줄", v:S.team.extra});
   return it;
 }
-/* 셀프 점검: 팀원 각자 익명으로 · 지금 규칙(마지막 작성 완료) 이후 응답을 모아서 보여줌 */
+/* 셀프 점검: 팀원 각자 익명으로 · 반복 점검
+   점검일 = 처음 작성 완료일 + k × 주기(1·3·6개월). k회차 점검은 그 점검일 0시부터 다음 점검일 전까지 */
 const CHK_MIN = 3;
-const chkKey = () => "gr_chk_" + LINK_TOKEN + "_" + (LV && LV.team ? LV.team.at : "");
-const chkDone = () => { try { return !!localStorage.getItem(chkKey()); } catch(e){ return false; } };
-function chkRound(){ const t0 = LV && LV.team ? String(LV.team.at) : ""; return (LV.checks||[]).filter(c=>String(c.at) >= t0); }
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 function chkWhen(){
-  const months = +(S.team.review||3), due = addMonths(LV.team.at, months), now = Date.now();
-  const d0 = due ? new Date(due.getFullYear(), due.getMonth(), due.getDate()) : null;   // 점검일 0시부터 열림
-  return {months, due, open: !!(d0 && now >= d0.getTime())};
+  const months = +(S.team.review||3) || 3, a = LV && LV.team ? (LV.team.first || LV.team.at) : null, now = Date.now();
+  let k = 0, due = null, next = null;
+  for(let i=1;i<=60;i++){ const d = addMonths(a, months*i); if(!d) break; const d0 = day0(d); if(d0.getTime() > now){ next = d0; break; } k = i; due = d0; }
+  return {months, k, due: due || next, cur: due, next, open: k >= 1};
 }
+const chkKey = () => { const W = chkWhen(); return "gr_chk_" + LINK_TOKEN + "_" + (LV && LV.team ? (LV.team.first || LV.team.at) : "") + "_" + W.k; };
+const chkDone = () => { try { return !!localStorage.getItem(chkKey()); } catch(e){ return false; } };
+function chkRound(){ const W = chkWhen(); if(!W.cur) return []; const t0 = W.cur.getTime(); return (LV.checks||[]).filter(c=>new Date(c.at).getTime() >= t0); }
 function chkResult(list){
   if(list.length < CHK_MIN) return `<p class="cres-wait">${list.length}명 참여 · ${CHK_MIN}명 이상 참여하면 결과가 보입니다.</p>`;
   const items = checkItems(), cnt = {};
@@ -2299,7 +2350,7 @@ function chkResult(list){
 function checkSection(){
   const W = chkWhen(), list = chkRound(), mine = chkDone() || !!CHK.sent;
   let h = `<section class="chk" id="chkSec"><h2>셀프 점검</h2>
-    <p class="csub">팀원 각자 규칙이 잘 지켜지는지 고릅니다. 이름은 남지 않습니다. · 점검일 ${W.due ? ymd(W.due) : "-"} (${W.months}개월마다)</p>`;
+    <p class="csub">팀원 각자 규칙이 잘 지켜지는지 고릅니다. 이름은 남지 않습니다. · ${W.k ? `${W.k}회차 점검일 ${ymd(W.cur)}` : `첫 점검일 ${W.due ? ymd(W.due) : "-"}`} (${W.months}개월마다${W.next && W.k ? ` · 다음 ${ymd(W.next)}` : ""})</p>`;
   if(mine) h += `<p class="cdone">✓ 이 기기에서 점검에 참여했습니다.</p>`;
   else if(!W.open) h += `<p class="cwait">셀프 점검은 ${W.due ? ymd(W.due) : "점검일"}부터 참여할 수 있습니다.</p>`;
   else if(!CHK.open) h += `<button class="pbtn cgo" data-chk-toggle>셀프 점검하기 (5분)</button>`;
@@ -2311,7 +2362,7 @@ function checkSection(){
       ${CHK.err ? `<div class="err" style="margin-top:10px">${esc(CHK.err)}</div>` : ""}
       <div class="cact"><button class="nbtn ghost" data-chk-toggle>닫기</button><button class="sbtn" data-chk-send ${CHK.busy?"disabled":""}>${CHK.busy ? "보내는 중…" : "점검 보내기"}</button></div>`;
   }
-  if(W.open || list.length) h += `<div class="cresw"><h3>지금까지 결과</h3>${chkResult(list)}</div>`;
+  if(W.open || list.length) h += `<div class="cresw"><h3>${W.k ? `${W.k}회차 ` : ""}결과</h3>${chkResult(list)}</div>`;
   return h + `</section>`;
 }
 function renderLink(m){
@@ -2324,7 +2375,7 @@ function renderLink(m){
   h += `<div class="eyebrow">우리 팀 전용 링크</div><h1 class="q">${esc(tname)}${josa(tname,"이","가")} 함께 일하는 방식</h1>
     <p class="lead">${who ? `${esc(who)}` : ""}${hasT ? `${who ? " · " : ""}팀 규칙 ${ymd(new Date(LV.team.at))}` : ""}</p>`;
   if(!hasT && !hasL){ m.innerHTML = h + `<p class="note">아직 작성 완료된 내용이 없습니다.</p>`; return; }
-  if(hasT){ const W = chkWhen(); if(W.open && !chkDone() && !CHK.sent) h += `<div class="cnotice"><div><b>규칙 점검 기간입니다</b><span>점검일 ${ymd(W.due)} · 팀원 각자 5분이면 됩니다.</span></div><button class="pbtn" data-chk-jump>점검하러 가기</button></div>`; }
+  if(hasT){ const W = chkWhen(); if(W.open && W.cur && Date.now() - W.cur.getTime() < 30*864e5 && !chkDone() && !CHK.sent) h += `<div class="cnotice"><div><b>규칙 점검 기간입니다</b><span>${W.k}회차 점검일 ${ymd(W.cur)} · 팀원 각자 5분이면 됩니다.</span></div><button class="pbtn" data-chk-jump>점검하러 가기</button></div>`; }
   if(!hasL) S.flow = "team"; if(!hasT) S.flow = "leader";
   h += `<div class="ltabs">${hasT && hasL ? `<div class="seg2" role="group" aria-label="볼 내용"><button data-lflow="team" aria-pressed="${S.flow==="team"}">팀 규칙</button><button data-lflow="leader" aria-pressed="${S.flow==="leader"}">팀장 소개</button></div>` : "<span></span>"}
     <button class="pbtn" data-print>인쇄용 요약본 · PDF</button></div>`;
@@ -2353,11 +2404,12 @@ async function linkBoot(){
     $("#main").innerHTML = `<div class="eyebrow">우리 팀 전용 링크</div><h1 class="q">링크를 열 수 없습니다</h1><p class="lead">${esc(msg)}</p>`; };
   if(!apiReady()) return fail("서버 연결 설정이 되어 있지 않습니다. 담당자에게 문의해 주세요.");
   try { LV = await rpcAnon("gr_link_view", {p_token: LINK_TOKEN}) || {}; }
-  catch(e){ return fail(e.message==="network" ? errText("network") : "링크가 변경되었거나 잘못 복사되었습니다. 팀장님께 새 링크를 요청해 주세요."); }
+  catch(e){ return fail(e.message==="network" ? errText("network") : e.message==="closed" ? "지난 해 팀 규칙 링크라 닫혔습니다. 올해 우리 팀 링크는 팀장님께 요청해 주세요." : "링크가 변경되었거나 잘못 복사되었습니다. 팀장님께 새 링크를 요청해 주세요."); }
   S = fromData({leader: LV.leader && LV.leader.data, team: LV.team && LV.team.data});
   S.flow = LV.team && LV.team.data ? "team" : "leader"; S.step = FLOWS[S.flow].steps.length - 1; S.team.view = S.leader.view = "poster";
   document.body.dataset.auth = "in"; document.title = (S.team.info.name.trim() || LV.dept || "우리 팀") + " · 함께 일하는 법";
   render();
+  if(location.hash === "#chk") setTimeout(()=>{ const sct = document.getElementById("chkSec"); if(sct) sct.scrollIntoView({block:"start"}); }, 200);
 }
 document.addEventListener("click", e=>{
   const c = sel => e.target.closest(sel);
@@ -2370,6 +2422,7 @@ document.addEventListener("click", e=>{
       try { await navigator.clipboard.writeText(u); b.textContent = "복사됨"; setTimeout(()=>{ b.textContent = "팀원에게 보낼 링크 복사"; }, 1500); }
       catch(x){ msg.hidden = false; msg.innerHTML = `<input readonly value="${esc(u)}" aria-label="팀원에게 보낼 링크">`; msg.querySelector("input").select(); } })(); return; }
   if(c("[data-homeprint]")){ HOMEPRINT = true; S.flow = "team"; S.step = F().steps.length-1; S.team.view = "poster"; save(); render(); setTimeout(doPrint, 500); return; }
+  if(c("[data-homeres]")){ save(); try { sessionStorage.setItem("gr_from_me","1"); } catch(x){} window.open(linkUrl(MYTOK) + "#chk", "_blank"); return; }
   if(c("[data-linkopen]")){ save(); try { sessionStorage.setItem("gr_from_me","1"); } catch(x){} window.open(linkUrl(MYTOK), "_blank"); return; }
   if(!LINK_TOKEN) return;
   const lf = c("[data-lflow]"); if(lf){ S.flow = lf.dataset.lflow; S.step = FLOWS[S.flow].steps.length - 1; render(); return; }
@@ -2481,7 +2534,7 @@ $("#authForm").addEventListener("submit", async ev=>{
 function signOut(msg){
   sess = null; try { localStorage.removeItem(SESS_KEY); } catch(e){}
   if(TM.running) pauseT();
-  S = blank(); SUB = {leader:null, team:null}; lastSavedSig = ""; clearTimeout(saveT); lastErr = ""; MYTOK = null; MYTOK_ERR = "";
+  S = blank(); SUB = {leader:null, team:null}; CARRY = null; lastSavedSig = ""; clearTimeout(saveT); lastErr = ""; MYTOK = null; MYTOK_ERR = "";
   setAmode("login"); showAuth(msg, "bad");
 }
 async function logout(){ if(fullSig() !== lastSavedSig) await saveServer(); signOut(); $("#authMsg").hidden = true; }
@@ -2495,8 +2548,9 @@ async function enterApp(){
     catch(e){ if(e.status===401 || e.status===403 || e.status===404){ signOut("로그인 정보가 바뀌었습니다. 다시 로그인해 주세요."); return; } }
     const r = await rpc("gr_mine", {}) || {};
     try { GUIDES = (await rpc("gr_guides", {})) || {}; } catch(e){ GUIDES = {}; }
-    S = fromData(r.data); applyUI();
+    S = fromData(r.data); applyUI(); CARRY = r.carry || null;
     try { const me = await rpc("gr_my_member", {}) || {};
+      if(CARRY && me.team && !(r.submitted && r.submitted.leader)) S.leader.info.dept = me.team;   // 새 해: 바뀐 팀으로
       if(me.name && !S.leader.info.name.trim()) S.leader.info.name = me.name;
       if(me.team && !S.leader.info.dept.trim()) S.leader.info.dept = me.team;
       if(me.team && !S.team.info.name.trim()) S.team.info.name = me.team; } catch(e){}
