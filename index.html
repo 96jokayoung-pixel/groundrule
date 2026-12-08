@@ -1776,6 +1776,21 @@ function renderIntro(m){
       <p>팀장님이 먼저 <b>“나는 이렇게 일합니다.”</b>를 보여 주시면, 서로를 파악하는 시간과 시행착오가 줄어듭니다.</p>
       <p>정리한 내용은 목표설정 워크샵에서 팀원들과 논의해 <b>우리 팀의 공식 약속</b>이 됩니다.</p>
     </div>
+    <div class="flow2">
+      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="0" width="200" height="120" rx="14" fill="#F4F0F8"/>
+<circle cx="62" cy="44" r="13" fill="#652D8D"/><path d="M38 98c0-15 11-27 24-27s24 12 24 27z" fill="#652D8D"/>
+<rect x="104" y="26" width="62" height="74" rx="8" fill="#fff" stroke="#D9CFE5"/>
+<rect x="114" y="40" width="34" height="5" rx="2.5" fill="#652D8D"/><rect x="114" y="54" width="42" height="4" rx="2" fill="#D9CFE5"/><rect x="114" y="65" width="38" height="4" rx="2" fill="#D9CFE5"/><rect x="114" y="76" width="30" height="4" rx="2" fill="#D9CFE5"/>
+<circle cx="160" cy="30" r="11" fill="#A8CE37"/><path d="M155 30l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption><span><em>Step 1</em> 지금</span><b>팀장님이 편한 보고·회의·연락 방식 적기</b></figcaption></figure>
+      <div class="farr" aria-hidden="true">→</div>
+      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="0" width="200" height="120" rx="14" fill="#F4F0F8"/>
+<rect x="56" y="58" width="88" height="34" rx="10" fill="#fff" stroke="#D9CFE5"/>
+<rect x="84" y="66" width="32" height="18" rx="3" fill="#A8CE37"/>
+<circle cx="40" cy="52" r="10" fill="#652D8D"/><path d="M22 92c0-12 8-21 18-21s18 9 18 21z" fill="#652D8D"/>
+<circle cx="160" cy="52" r="10" fill="#8E6BB0"/><path d="M142 92c0-12 8-21 18-21s18 9 18 21z" fill="#8E6BB0"/>
+<circle cx="82" cy="28" r="9" fill="#B49CCB"/><path d="M66 56c0-10 7-18 16-18s16 8 16 18z" fill="#B49CCB"/>
+<circle cx="118" cy="28" r="9" fill="#8E6BB0"/><path d="M102 56c0-10 7-18 16-18s16 8 16 18z" fill="#8E6BB0"/></svg></div><figcaption><span><em>Step 2</em> 목표설정 워크샵</span><b>팀원들과 이야기 나누며 우리 팀 방식 정하기</b></figcaption></figure>
+    </div>
     ${carryNote()}
     <div class="ready">
       <p class="rq">우리 팀만의 문화를 만들 준비되셨나요?</p>
@@ -1790,6 +1805,11 @@ function renderIntro(m){
       <li>단계마다 <b>팀원 의견을 먼저</b> 듣고, 팀장님 의견은 마지막에 말씀해 주세요.</li>
       <li>결론이 나지 않은 질문은 비워 두면 <b>‘다음에 정할 것’</b>에 모입니다.</li>
     </ul>
+    <div class="flow3">
+      ${SUB.leader ? `<figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" rx="14" fill="#F4F0F8"/><circle cx="58" cy="42" r="13" fill="#652D8D"/><path d="M34 98c0-15 11-27 24-27s24 12 24 27z" fill="#652D8D"/><rect x="96" y="30" width="72" height="40" rx="10" fill="#fff" stroke="#D9CFE5"/><rect x="106" y="42" width="44" height="5" rx="2.5" fill="#652D8D"/><rect x="106" y="54" width="34" height="4" rx="2" fill="#D9CFE5"/><path d="M104 70l-8 12 18-12z" fill="#fff" stroke="#D9CFE5"/><circle cx="130" cy="96" r="7" fill="#B49CCB"/><circle cx="150" cy="96" r="7" fill="#8E6BB0"/><circle cx="170" cy="96" r="7" fill="#B49CCB"/></svg></div><figcaption><span><em>Step 1</em></span><b>팀장님 소개 듣기</b></figcaption></figure><div class="farr" aria-hidden="true">→</div>` : ""}
+      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" rx="14" fill="#F4F0F8"/><rect x="56" y="58" width="88" height="34" rx="10" fill="#fff" stroke="#D9CFE5"/><rect x="84" y="66" width="32" height="18" rx="3" fill="#A8CE37"/><circle cx="40" cy="52" r="10" fill="#652D8D"/><path d="M22 92c0-12 8-21 18-21s18 9 18 21z" fill="#652D8D"/><circle cx="160" cy="52" r="10" fill="#8E6BB0"/><path d="M142 92c0-12 8-21 18-21s18 9 18 21z" fill="#8E6BB0"/><circle cx="82" cy="28" r="9" fill="#B49CCB"/><path d="M66 56c0-10 7-18 16-18s16 8 16 18z" fill="#B49CCB"/><circle cx="118" cy="28" r="9" fill="#8E6BB0"/><path d="M102 56c0-10 7-18 16-18s16 8 16 18z" fill="#8E6BB0"/></svg></div><figcaption><span><em>Step ${SUB.leader ? 2 : 1}</em></span><b>함께 정하기</b></figcaption></figure><div class="farr" aria-hidden="true">→</div>
+      <figure><div class="fimg"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" rx="14" fill="#F4F0F8"/><rect x="62" y="16" width="76" height="92" rx="8" fill="#fff" stroke="#D9CFE5"/><rect x="74" y="30" width="40" height="6" rx="3" fill="#652D8D"/><rect x="74" y="46" width="52" height="4" rx="2" fill="#D9CFE5"/><rect x="74" y="56" width="46" height="4" rx="2" fill="#D9CFE5"/><rect x="74" y="66" width="50" height="4" rx="2" fill="#D9CFE5"/><rect x="74" y="76" width="38" height="4" rx="2" fill="#D9CFE5"/><circle cx="136" cy="96" r="14" fill="#A8CE37"/><path d="M129 96l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption><span><em>Step ${SUB.leader ? 3 : 2}</em></span><b>결과 확인</b></figcaption></figure>
+    </div>
     ${S.team.ws ? `<div class="wsrow"><button class="nbtn ghost sm" data-wsstart>남은 시간 다시 재기</button></div>` : ""}`;
   }
 }
